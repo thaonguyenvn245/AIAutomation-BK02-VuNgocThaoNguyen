@@ -1,6 +1,6 @@
 # Kế hoạch Appium Android cho module USER (BK02)
 
-Trạng thái: **kế hoạch, chưa chạy trên thiết bị**. Locator và hành vi app lấy từ khảo sát ngày 26-09-2026 và 20-10-2026 trong [requirements USER Mobile](input/requirements/user/mobile/requirements_user_mobile.md). Server đã đổi từ đó, nên cần kiểm lại bằng Appium Inspector trước khi viết code.
+Trạng thái: **kế hoạch, chưa chạy trên thiết bị**. Locator và hành vi app lấy từ khảo sát ngày 26-09-2026 và 20-10-2026 trong [requirements USER Mobile](requirements/_book-api/user/mobile/requirements_user_mobile.md). Server đã đổi từ đó, nên cần kiểm lại bằng Appium Inspector trước khi viết code.
 
 ## 1. Môi trường
 
@@ -28,18 +28,18 @@ Trạng thái: **kế hoạch, chưa chạy trên thiết bị**. Locator và h�
 E2E_KEEP_USER=1 npm run test:e2e
 ```
 
-Lệnh này tạo một user, cập nhật hồ sơ trên Web và ghi `test-results/e2e-user-created.json` (`id`, `email`, `name`, `phone`, `address`). Mật khẩu là `TEST_PASSWORD` trong `src/api/authClient.ts`, không ghi vào file.
+Lệnh này tạo một user, cập nhật hồ sơ trên Web và ghi `reports/e2e-user-created.json` (`id`, `email`, `name`, `phone`, `address`). Mật khẩu là `TEST_USER_PASSWORD` trong `.env`, không ghi vào file.
 
 - Không bật `E2E_KEEP_USER=1` thì user bị xoá ngay sau test.
-- Chạy Appium **trước** khi chạy lượt Playwright khác: lượt không bật cờ sẽ dọn user này và xoá `test-results/`.
-- Chạy xong Appium thì dọn bằng `npm run test:e2e`.
-- Kiểm `keptForAppium === true` ở đầu lượt Appium, nếu không thì dừng.
+- Lượt Playwright sau ghi đè file này, nên chạy Appium trước.
+- Chạy xong Appium thì dọn bằng `npm run cleanup`.
+- Kiểm `keptForAndroid === true` ở đầu lượt Appium, nếu không thì dừng.
 
 ```ts
 import { readFileSync } from 'node:fs';
 
-const { user, keptForAppium } = JSON.parse(readFileSync('test-results/e2e-user-created.json', 'utf8'));
-if (!keptForAppium) throw new Error('Chạy lại: E2E_KEEP_USER=1 npm run test:e2e');
+const { user, keptForAndroid } = JSON.parse(readFileSync('reports/e2e-user-created.json', 'utf8'));
+if (!keptForAndroid) throw new Error('Chạy lại: E2E_KEEP_USER=1 npm run test:e2e');
 ```
 
 ## 3. Cách chọn phần tử
@@ -102,7 +102,7 @@ User trong artifact ký hiệu là `E2E`. Trong TC 121, 130 và 116, dữ liệu
 
 TC 134, 135, 136 và 140 kỳ vọng bị chặn ngay trên app. Nếu app cho tạo, ghi FAIL và dọn user qua API. Dùng email có tiền tố `BK02_PREFIX`.
 
-Tài khoản đăng nhập app: tạo trước qua API với tiền tố `BK02_PREFIX`, **không** dùng tiền tố `${BK02_PREFIX}e2e_` để `E2E` và tài khoản đăng nhập không lẫn nhau. Cách đơn giản là đăng nhập bằng chính `E2E` cho TC 108 và 144, và dùng tài khoản thứ hai khi cần xem `E2E` như người khác.
+Tài khoản đăng nhập app: tạo trước qua API với tiền tố `BK02_PREFIX`, **không** dùng tiền tố chứa `_e2e_` để `E2E` và tài khoản đăng nhập không lẫn nhau. Cách đơn giản là đăng nhập bằng chính `E2E` cho TC 108 và 144, và dùng tài khoản thứ hai khi cần xem `E2E` như người khác.
 
 ### Đợt 2: lỗi đã biết và phần chưa kiểm chứng
 
@@ -136,4 +136,4 @@ mobile/
 
 Đặt ID ở đầu tên test, ví dụ `[BK_USER_TC_121] Tìm kiếm theo từ khoá`.
 
-Dọn dữ liệu trong `after` bằng `AuthClient.deleteUsersByPrefix()`, không xoá qua giao diện.
+Dọn dữ liệu trong `after` bằng `deleteTestUser()` trong `src/setup/cleanup.ts`, không xoá qua giao diện.

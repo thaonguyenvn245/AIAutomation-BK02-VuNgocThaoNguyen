@@ -1,5 +1,7 @@
 # Kiểm kê đầu vào BK02 — test case Book API
 
+> Tài liệu của chặng kiểm kê, trước khi tái cấu trúc ngày 01-01-2027. Thư mục `docs/input/` nhắc bên dưới nay là `docs/testcases/_book-api/` và `docs/requirements/_book-api/`. Kết quả mới nhất ở [final-report.md](final-report.md).
+
 Ngày kiểm kê: 31-12-2026. Số liệu đếm từ các dòng TC trong `docs/input/`, không lấy từ con số ghi ở file tổng hợp.
 
 ## 1. Kết luận
@@ -36,13 +38,13 @@ Bảng này tính theo tài liệu gốc, trong đó các TC lỗi đã biết �
 
 | Nền tảng | File trong `docs/input/` | Số TC | Critical | High | Medium | Low |
 |---|---|---:|---:|---:|---:|---:|
-| API | [part_01_api_dang_ky_dang_nhap.md](input/auth/api/parts/part_01_api_dang_ky_dang_nhap.md) | 25 | 3 | 18 | 4 | 0 |
-| API | [part_02_api_phien_ho_so.md](input/auth/api/parts/part_02_api_phien_ho_so.md) | 25 | 3 | 19 | 3 | 0 |
-| Web | [part_01_web_dang_nhap.md](input/auth/web/parts/part_01_web_dang_nhap.md) | 32 | 5 | 12 | 11 | 4 |
-| Web | [part_02_web_dang_ky.md](input/auth/web/parts/part_02_web_dang_ky.md) | 31 | 2 | 13 | 11 | 5 |
-| Web | [part_03_web_ho_so.md](input/auth/web/parts/part_03_web_ho_so.md) | 22 | 2 | 12 | 6 | 2 |
-| Android | [part_01_mobile_danh_sach.md](input/user/mobile/parts/part_01_mobile_danh_sach.md) | 31 | 0 | 9 | 20 | 2 |
-| Android | [part_02_mobile_them_sua_xoa.md](input/user/mobile/parts/part_02_mobile_them_sua_xoa.md) | 22 | 4 | 14 | 4 | 0 |
+| API | [part_01_api_dang_ky_dang_nhap.md](testcases/_book-api/auth/api/parts/part_01_api_dang_ky_dang_nhap.md) | 25 | 3 | 18 | 4 | 0 |
+| API | [part_02_api_phien_ho_so.md](testcases/_book-api/auth/api/parts/part_02_api_phien_ho_so.md) | 25 | 3 | 19 | 3 | 0 |
+| Web | [part_01_web_dang_nhap.md](testcases/_book-api/auth/web/parts/part_01_web_dang_nhap.md) | 32 | 5 | 12 | 11 | 4 |
+| Web | [part_02_web_dang_ky.md](testcases/_book-api/auth/web/parts/part_02_web_dang_ky.md) | 31 | 2 | 13 | 11 | 5 |
+| Web | [part_03_web_ho_so.md](testcases/_book-api/auth/web/parts/part_03_web_ho_so.md) | 22 | 2 | 12 | 6 | 2 |
+| Android | [part_01_mobile_danh_sach.md](testcases/_book-api/user/mobile/parts/part_01_mobile_danh_sach.md) | 31 | 0 | 9 | 20 | 2 |
+| Android | [part_02_mobile_them_sua_xoa.md](testcases/_book-api/user/mobile/parts/part_02_mobile_them_sua_xoa.md) | 22 | 4 | 14 | 4 | 0 |
 
 ## 3. ID theo mức ưu tiên
 
@@ -80,7 +82,7 @@ Mục này ghi theo tài liệu gốc. Hiện trạng khi chạy thật: API ở
 
 **F-19:** khi thiếu `email`, server tự dùng giá trị mặc định `user@example.com` thay vì báo thiếu field.
 
-**Vì sao vẫn xếp là lỗi đã biết:** `AMB-BK-AUTH-03` được chốt ngày 25-09-2026 là "Lỗi cần báo", kèm yêu cầu bỏ trạng thái chờ và gắn `@KnownBug` F-19 cho hai TC này. Kỳ vọng của TC không đổi. Xem [impact_DEMO-AMB-2509.md](input/requirements/auth/impact/impact_DEMO-AMB-2509.md) và [REQUIREMENTS_AUTH_SUMMARY.md](input/requirements/auth/REQUIREMENTS_AUTH_SUMMARY.md).
+**Vì sao vẫn xếp là lỗi đã biết:** `AMB-BK-AUTH-03` được chốt ngày 25-09-2026 là "Lỗi cần báo", kèm yêu cầu bỏ trạng thái chờ và gắn `@KnownBug` F-19 cho hai TC này. Kỳ vọng của TC không đổi. Xem [impact_DEMO-AMB-2509.md](requirements/_book-api/auth/impact/impact_DEMO-AMB-2509.md) và [REQUIREMENTS_AUTH_SUMMARY.md](requirements/_book-api/auth/REQUIREMENTS_AUTH_SUMMARY.md).
 
 **Lưu ý:**
 - Nếu lọc tự động theo tag `@KnownBug`, hai TC này sẽ bị bỏ sót.
@@ -132,7 +134,7 @@ Tổng: API 7 · Web 5 · Android 5, cộng 2 TC F-19 là 19.
 
 ## 6. Kết quả chạy thật phần API (31-12-2026)
 
-Chạy [tests/api/auth.spec.ts](../tests/api/auth.spec.ts) trên `https://book.anhtester.com` với 3 worker: 66/66 test đạt. Trong đó 59 test phủ đủ 50 TC API gốc, 7 test kiểm quyền sở hữu giữa Account A và Account B (`BK02_OWN_01` đến `BK02_OWN_07`, không có TC gốc trong module AUTH).
+Chạy [tests/api/auth.spec.ts](../src/tests/api/auth/) trên `https://book.anhtester.com` với 3 worker: 66/66 test đạt. Trong đó 59 test phủ đủ 50 TC API gốc, 7 test kiểm quyền sở hữu giữa Account A và Account B (`BK02_OWN_01` đến `BK02_OWN_07`, không có TC gốc trong module AUTH).
 
 Spec hiện hành khác bản 19-09-2026 mà TC gốc dựa vào.
 
@@ -170,7 +172,7 @@ Vậy trong 9 TC API lỗi đã biết, hiện còn 1 TC lỗi. Các TC vẫn gi
 
 ## 7. Kết quả chạy thật phần Web (01-01-2027)
 
-Chạy [tests/web/auth-ui.spec.ts](../tests/web/auth-ui.spec.ts) trên `https://book.anhtester.com` bằng Chromium với 3 worker: 52/52 test đạt, phủ 49 trên 85 TC Web. TC 131 được tính đạt vì là lỗi dự kiến.
+Chạy [tests/web/auth-ui.spec.ts](../src/tests/web/auth/) trên `https://book.anhtester.com` bằng Chromium với 3 worker: 52/52 test đạt, phủ 49 trên 85 TC Web. TC 131 được tính đạt vì là lỗi dự kiến.
 
 | Nhóm | Đã tự động hoá |
 |---|---|

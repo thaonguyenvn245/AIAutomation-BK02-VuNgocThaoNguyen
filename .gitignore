@@ -1,4 +1,6 @@
 .env
+node_modules/
+reports/
 test-results/
 playwright-report/
-node_modules/
+.DS_Store

@@ -1,19 +1,30 @@
 {
-  "name": "bk02-playwright",
+  "name": "aiautomation-bk02-vungocthaonguyen",
   "version": "1.0.0",
   "private": true,
+  "description": "BK02 - Kiem thu tu dong API, Web va E2E cho AnhTester Book",
   "scripts": {
     "test": "playwright test",
     "test:api": "playwright test --project=api",
     "test:web": "playwright test --project=web",
     "test:e2e": "playwright test --project=e2e",
-    "report": "playwright show-report",
+    "test:smoke": "playwright test --grep @Smoke",
+    "report": "allure generate --clean reports/allure-results && allure open reports/allure-report",
+    "report:generate": "allure generate --clean reports/allure-results",
+    "report:html": "playwright show-report reports/html",
+    "cleanup": "node --import tsx src/setup/cleanup-cli.ts",
+    "rtm": "node --import tsx src/setup/sync-traceability.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
+    "allure": "^3.34.1",
+    "allure-js-commons": "^3.17.0",
+    "allure-playwright": "^3.17.0",
     "dotenv": "^18.0.10",
-    "typescript": "^7.1.2"
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
+    "zod": "^4.6.7"
   }
 }

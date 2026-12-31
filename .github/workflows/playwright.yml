@@ -1,0 +1,57 @@
+name: Playwright
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # 08:00 thứ Hai hằng tuần (giờ Việt Nam). Chạy thưa vì hệ thống demo dùng chung.
+    - cron: '0 1 * * 1'
+
+permissions:
+  contents: read
+
+# Không để nhiều lượt CI cùng dồn tải lên demo.
+concurrency:
+  group: book-demo
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: API + Web + E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BK02_API_URL: https://book.anhtester.com
+      WORKERS: ${{ vars.WORKERS || '5' }}
+      # Không bắt buộc: để trống thì mỗi lượt tự sinh mật khẩu cho tài khoản test.
+      TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+      TEST_USER_NEW_PASSWORD: ${{ secrets.TEST_USER_NEW_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Cache trình duyệt
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - name: Tạo report Allure
+        if: ${{ !cancelled() }}
+        run: npm run report:generate
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: reports
+          path: |
+            reports/
+            !reports/test-artifacts/
+          retention-days: 30

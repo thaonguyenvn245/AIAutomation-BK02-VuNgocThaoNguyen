@@ -1,0 +1,5 @@
+[
+  { "label": "full", "title": "đủ trường", "name": "Auto Auth API Full", "phone": "0912345678", "address": "12 Tràng Tiền" },
+  { "label": "min", "title": "chỉ trường bắt buộc", "name": "Auto Auth API Min" },
+  { "label": "vn", "title": "Unicode và emoji", "name": "Nguyễn Thị Ánh 😀", "address": "Số 5, ngõ 12 — Hà Nội" }
+]

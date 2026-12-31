@@ -1,0 +1,6 @@
+{
+  "register": ["khong-phai-email", "auto_auth@", "@auto.test", "auto@auth@auto.test", "auto auth@auto.test", "' OR 1=1--"],
+  "login": ["khong-phai-email", "auto_auth@", "@auto.test", "auto@auth@auto.test"],
+  "webForm": ["khong-phai-email", "auto_auth@", "@auto.test", "a@b@auto.test", "auto auth@auto.test"],
+  "profile": ["khong-phai-email", "auto_auth@"]
+}
