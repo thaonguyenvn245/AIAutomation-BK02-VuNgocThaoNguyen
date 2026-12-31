@@ -1,6 +1,6 @@
 # AIAutomation-BK02-VuNgocThaoNguyen
 
-[![Playwright](https://github.com/thaonguyenvn245/AiAuto/actions/workflows/playwright.yml/badge.svg)](https://github.com/thaonguyenvn245/AiAuto/actions/workflows/playwright.yml)
+[![Playwright](https://github.com/thaonguyenvn245/AIAutomation-BK02-VuNgocThaoNguyen/actions/workflows/playwright.yml/badge.svg)](https://github.com/thaonguyenvn245/AIAutomation-BK02-VuNgocThaoNguyen/actions/workflows/playwright.yml)
 
 Kiểm thử tự động API, Web và E2E cho [AnhTester Book](https://book.anhtester.com) bằng Playwright + TypeScript.
 Đề tài **BK02** · Học viên **Vũ Ngọc Thảo Nguyên** · Mã dữ liệu `Nguyen01` (tài khoản chính), `Nguyen02` (tài khoản phụ).

@@ -2,7 +2,7 @@ import { test } from '@playwright/test';
 import * as allure from 'allure-js-commons';
 import { logger } from './logger';
 
-export const REPO_URL = 'https://github.com/thaonguyenvn245/AiAuto';
+export const REPO_URL = 'https://github.com/thaonguyenvn245/AIAutomation-BK02-VuNgocThaoNguyen';
 const BUG_DIR = 'docs/bugs/_book-api';
 
 /** Mỗi lỗi trỏ tới file bug trong repo. */
