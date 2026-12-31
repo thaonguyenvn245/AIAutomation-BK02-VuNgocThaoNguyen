@@ -23,6 +23,7 @@ Không retry, không skip. "Lỗi dự kiến" là test đang fail đúng triệ
 | ≥ 2 TC `@KnownBug` có link bug | 14 TC, gồm `BK_AUTH_TC_062` và `BK_AUTH_TC_075` | Đạt |
 | PASS 2 lần liên tiếp, song song | Mục 1 | Đạt |
 | API tối đa 3 luồng | Mục 1 | Đạt |
+| GitHub Actions xanh trên `main`, tải được report | [Lượt 53015432574](https://github.com/thaonguyenvn245/AiAuto/actions/runs/53015432574), artifact `reports` | Đạt |
 | Không còn dữ liệu test | 0 người dùng, 0 sách mang `BK02_Nguyen01_`, `BK02_Nguyen02_` sau lượt 2 | Đạt |
 
 ## 3. TC `@KnownBug`
