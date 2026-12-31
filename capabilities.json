@@ -1,0 +1,12 @@
+{
+  "android": {
+    "platformName": "Android",
+    "appium:automationName": "UiAutomator2",
+    "appium:deviceName": "BK02_API_34",
+    "appium:appPackage": "com.anhtester.book",
+    "appium:appActivity": ".MainActivity",
+    "appium:noReset": true,
+    "appium:newCommandTimeout": 120,
+    "appium:disableWindowAnimation": true
+  }
+}

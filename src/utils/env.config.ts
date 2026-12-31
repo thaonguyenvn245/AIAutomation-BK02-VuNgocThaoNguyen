@@ -21,8 +21,9 @@ export const config = {
   /** Mật khẩu của tài khoản do test tự tạo. Để trống trong .env thì mỗi lượt chạy tự sinh. */
   userPassword: process.env.TEST_USER_PASSWORD as string,
   newUserPassword: process.env.TEST_USER_NEW_PASSWORD as string,
-  /** Bật để giữ lại user của luồng E2E cho bước Android. */
-  keepE2eUser: process.env.E2E_KEEP_USER === '1',
+  appiumPort: positiveInt('APPIUM_PORT', 4723),
+  /** Để trống thì Appium tự chọn thiết bị đang kết nối. */
+  androidUdid: process.env.ANDROID_UDID,
 };
 
 function positiveInt(name: string, fallback: number): number {

@@ -4,11 +4,13 @@
   "private": true,
   "description": "BK02 - Kiem thu tu dong API, Web va E2E cho AnhTester Book",
   "scripts": {
-    "test": "playwright test",
+    "test": "playwright test --project=api --project=web --project=e2e",
     "test:api": "playwright test --project=api",
     "test:web": "playwright test --project=web",
     "test:e2e": "playwright test --project=e2e",
-    "test:smoke": "playwright test --grep @Smoke",
+    "test:mobile": "playwright test --project=mobile",
+    "test:all": "playwright test",
+    "test:smoke": "npm test -- --grep @Smoke",
     "report": "allure generate --clean reports/allure-results && allure open reports/allure-report",
     "report:generate": "allure generate --clean reports/allure-results",
     "report:html": "playwright show-report reports/html",
@@ -22,9 +24,12 @@
     "allure": "^3.34.1",
     "allure-js-commons": "^3.17.0",
     "allure-playwright": "^3.17.0",
+    "appium": "^4.2.0",
+    "appium-uiautomator2-driver": "^10.13.4",
     "dotenv": "^18.0.10",
     "tsx": "^4.23.18",
     "typescript": "^7.1.2",
+    "webdriverio": "^10.3.0",
     "zod": "^4.6.7"
   }
 }

@@ -1,16 +1,10 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
-import path from 'node:path';
 import address from '../../../../test-data/auth/address.json';
 import { MessageSchema } from '../../../api/models/auth.model';
 import { expect, test } from '../../../fixtures/web.fixture';
 import { expectResponse } from '../../../utils/apiAssert';
-import { config, REPORTS_DIR } from '../../../utils/env.config';
 import { act, arrange, assert } from '../../../utils/step';
 import { tc } from '../../../utils/tcCatalog';
 import { TestDataGenerator } from '../../../utils/TestDataGenerator';
-
-/** Dữ liệu bàn giao cho bước Android. */
-const ARTIFACT = path.join(REPORTS_DIR, 'e2e-user-created.json');
 
 test.describe('E2E - API và Web', () => {
   test(
@@ -42,16 +36,6 @@ test.describe('E2E - API và Web', () => {
       await assert('API: dữ liệu khớp với Web', () => {
         expect(found).toHaveLength(1);
         expect(found[0]).toMatchObject({ email: user.email, name: updated.name, phone: updated.phone, address: fullAddress });
-      });
-      await act('Xuất dữ liệu bàn giao cho Android', async () => {
-        const body = JSON.stringify(
-          { baseURL: config.baseURL, keptForAndroid: config.keepE2eUser, user: { id: found[0]!.id, email: user.email, name: updated.name, phone: updated.phone, address: fullAddress } },
-          null,
-          2,
-        );
-        mkdirSync(REPORTS_DIR, { recursive: true });
-        writeFileSync(ARTIFACT, body);
-        await test.info().attach('e2e-user-created.json', { body, contentType: 'application/json' });
       });
     },
   );

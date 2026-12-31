@@ -218,7 +218,11 @@ test.describe('Web - Phiên đăng nhập', () => {
       await expect(page).toHaveURL(/\/sign-in/);
     });
     await act('Mở trang User', () => managementPage.openUsers());
-    await assert('Ở vai trò khách: không có New user', () => expect(managementPage.newUserButton).toHaveCount(0));
+    await assert('Ở vai trò khách: avatar không có chữ cái, không có New user', async () => {
+      await expect(managementPage.accountButton).toBeVisible();
+      await expect(managementPage.accountButton).toHaveText('');
+      await expect(managementPage.newUserButton).toHaveCount(0);
+    });
   });
 
   for (const path of ['/user-management/my-profile', '/user-management/setting-account']) {

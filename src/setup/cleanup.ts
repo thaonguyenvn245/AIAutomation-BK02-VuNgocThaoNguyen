@@ -51,9 +51,9 @@ export async function findLeftoverBooks(prefix: string): Promise<string[]> {
   return books.map(({ name }) => name).filter((name) => name.toLowerCase().startsWith(prefix.toLowerCase()));
 }
 
-/** Xoá mọi tài khoản mang tiền tố, trừ những email được giữ lại. Ném lỗi nếu còn sót. */
-export async function cleanupByPrefix(prefix: string, keepEmail: (email: string) => boolean = () => false): Promise<number> {
-  const targets = (await findByPrefix(prefix)).filter(({ email }) => !keepEmail(email));
+/** Xoá mọi tài khoản mang tiền tố. Ném lỗi nếu còn sót. */
+export async function cleanupByPrefix(prefix: string): Promise<number> {
+  const targets = await findByPrefix(prefix);
   const failed: string[] = [];
   for (const { email } of targets) {
     if (!(await deleteAccount(email, [config.userPassword, config.newUserPassword]))) failed.push(email);

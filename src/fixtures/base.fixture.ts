@@ -107,19 +107,16 @@ export const test = base.extend<BaseFixtures>({
     // Chạy cả khi test fail.
     if (created.length > 0) {
       await step('Dọn tài khoản do test tạo', async () => {
-        for (const user of created) if (!isKeptForAndroid(user)) await deleteTestUser(user);
+        for (const user of created) await deleteTestUser(user);
       });
     }
   },
 });
 
-function isKeptForAndroid({ email }: TestUser): boolean {
-  return config.keepE2eUser && email.includes('_e2e_');
-}
-
 /** Ảnh trạng thái cuối cho MỌI test có giao diện, kể cả PASS. Lưu vào report và reports/screenshots/. */
-export async function attachFinalScreenshot(screenshot: Buffer, testInfo: TestInfo): Promise<void> {
-  const name = testInfo.status === 'passed' ? 'trang_thai_cuoi_cua_test' : 'trang_thai_khi_that_bai';
+export async function attachFinalScreenshot(screenshot: Buffer, testInfo: TestInfo, platform = ''): Promise<void> {
+  const state = testInfo.status === 'passed' ? 'trang_thai_cuoi_cua_test' : 'trang_thai_khi_that_bai';
+  const name = platform ? `${state}_${platform}` : state;
   await testInfo.attach(name, { body: screenshot, contentType: 'image/png' });
   const folder = path.join(REPORTS_DIR, 'screenshots');
   mkdirSync(folder, { recursive: true });

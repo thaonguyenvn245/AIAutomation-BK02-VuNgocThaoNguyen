@@ -2,7 +2,7 @@
 
 Trước khi bàn giao:
 1. `npm run typecheck`
-2. `npm test` hai lần liên tiếp đều xanh
+2. `npm run test:all` hai lần liên tiếp đều xanh (bật emulator trước)
 3. `npm run rtm`
 4. `npm run cleanup -- --check` báo 0
 5. Cập nhật `docs/final-report.md` bằng số của lượt chạy thật

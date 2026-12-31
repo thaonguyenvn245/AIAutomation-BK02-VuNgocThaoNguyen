@@ -159,7 +159,7 @@ function writeMatrix(outcomes: Map<string, Outcome>, startedAt: Date, total: num
 |---|---:|---:|---:|
 ${summary.join('\n')}
 
-Android chưa thực hiện.
+Android chạy trên emulator ở máy cá nhân, không chạy trên CI.
 
 ## 2. Chuỗi truy vết của TC đã tự động
 

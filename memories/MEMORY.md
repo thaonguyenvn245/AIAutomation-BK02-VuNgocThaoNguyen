@@ -13,7 +13,8 @@
 | Chạy trên Firefox, WebKit | [framework/chay-test-da-trinh-duyet.md](framework/chay-test-da-trinh-duyet.md) |
 | Hỏi "vì sao code như thế này" | [framework/nguon-goc-va-lich-su.md](framework/nguon-goc-va-lich-su.md) |
 | Tìm TC, số lượng TC | [testcases/nguon-tc.md](testcases/nguon-tc.md) |
+| Biết TC nào chọn, TC nào loại | [docs/automation-case-selection.md](../docs/automation-case-selection.md) |
 | Dùng lệnh, script | [toolkit/lenh-va-script.md](toolkit/lenh-va-script.md) |
 | Bàn giao, làm báo cáo | [workflow/ban-giao-va-bao-cao.md](workflow/ban-giao-va-bao-cao.md) |
-| Làm phần Android | [mobile/app-book-appium.md](mobile/app-book-appium.md) |
+| Viết, chạy test Android | [mobile/app-book-appium.md](mobile/app-book-appium.md) |
 | Cách làm việc với chủ dự án | [user/quy-uoc-lam-viec.md](user/quy-uoc-lam-viec.md) |

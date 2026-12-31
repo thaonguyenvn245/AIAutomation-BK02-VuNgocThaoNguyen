@@ -1,0 +1,8 @@
+{
+  "required": [
+    { "tcId": "BK_USER_TC_134", "field": "name", "label": "Name", "message": "Name is required." },
+    { "tcId": "BK_USER_TC_135", "field": "email", "label": "Email", "message": "Email is required." },
+    { "tcId": "BK_USER_TC_136", "field": "password", "label": "Password", "message": "Password is required." }
+  ],
+  "emails": ["khong-phai-email", "auto_mobile@", "@auto.test", "auto@mobile@auto.test"]
+}

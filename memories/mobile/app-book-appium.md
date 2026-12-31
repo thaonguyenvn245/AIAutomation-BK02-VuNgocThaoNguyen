@@ -1,9 +1,20 @@
 # App Book trên Android
 
-**Chưa có code và chưa chạy lần nào.** Kế hoạch: [docs/android-appium-plan.md](../../docs/android-appium-plan.md).
+Khảo sát và chạy thật ngày 01-01-2027: emulator `BK02_API_34` (Android 14, 1080×2400), app `com.anhtester.book` 1.0, Appium cài trong project.
 
-Cần nhớ khi bắt đầu:
-- App Hybrid Capacitor, chỉ thấy context `NATIVE_APP`. Dùng accessibility id và UiSelector; `data-testid` của web không dùng được.
-- Khởi động lại app trước mỗi TC mở hộp thoại vì lỗi cũ còn dính (`REQ-BK-USER-124`).
-- Sửa và khoá user đang lỗi theo tài liệu (`REQ-BK-USER-129`), thêm user chưa kiểm chứng.
-- Server nay chỉ cho tự sửa, tự xoá chính mình, nên `BK_USER_TC_152`, `153`, `155` không đạt được theo dữ liệu gốc.
+## Cây phần tử
+- App Hybrid Capacitor. Máy này thấy cả context `WEBVIEW_com.anhtester.book`, nhưng test chỉ dùng `NATIVE_APP`.
+- `content-desc` gần như trống. Chữ nằm ở `text`. Nút phân trang có text `Go to page 2`, `Go to next page`.
+- Ô nhập có `hint` ổn định (`Name`, `Email`, `Password Confirmation`, `Search user (…)`). `UiSelector` không lọc được theo `hint` nên dùng XPath thuộc tính.
+- `resource-id` dạng `_r_xx_` tự sinh, đổi mỗi lần. Dùng được: `add-filter`, `clear-filter`, `remove`, `dialog-delete-cancel`, `dialog-delete-action`, `address-division`, `address-ward`, `address`.
+- Phần tử ngoài màn hình không có trong cây, phải vuốt tới (`swipeUntil`).
+- Toast không có trong cây. Kiểm qua danh sách hoặc API.
+
+## Hành vi
+- **Thêm user chạy được**: hộp thoại đóng, danh sách có user mới, đăng nhập được bằng tài khoản đó. Tài liệu gốc ghi chưa kiểm chứng.
+- Sửa hoặc xoá tài khoản người khác không có tác dụng. Server trả 403 cho cả hai theo quy tắc mới, nên không kết luận được `REQ-BK-USER-129` đã sửa hay chưa.
+- `setValue` của Appium kích hoạt được tìm kiếm và lọc, không cần gõ từng phím.
+
+## Chạy
+- Bật emulator trước, rồi `npm run test:mobile`. Appium server tự khởi động nếu chưa có.
+- Mỗi test xoá dữ liệu app và đăng nhập lại, mất khoảng 12–25 giây.

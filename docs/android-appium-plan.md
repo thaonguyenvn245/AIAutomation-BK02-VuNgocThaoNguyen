@@ -1,6 +1,8 @@
 # Kế hoạch Appium Android cho module USER (BK02)
 
-Trạng thái: **kế hoạch, chưa chạy trên thiết bị**. Locator và hành vi app lấy từ khảo sát ngày 26-09-2026 và 20-10-2026 trong [requirements USER Mobile](requirements/_book-api/user/mobile/requirements_user_mobile.md). Server đã đổi từ đó, nên cần kiểm lại bằng Appium Inspector trước khi viết code.
+> **Đã thực hiện ngày 01-01-2027.** Đây là kế hoạch ban đầu, giữ lại để đối chiếu. Code ở `src/screens/`, `src/tests/mobile/`. Những gì khác kế hoạch: xem [app-book-appium.md](../memories/mobile/app-book-appium.md). Cờ `E2E_KEEP_USER` ở mục 2 đã bỏ vì E2E nay chạy cả ba nền tảng trong một test.
+
+Trạng thái lúc viết: **kế hoạch, chưa chạy trên thiết bị**. Locator và hành vi app lấy từ khảo sát ngày 26-09-2026 và 20-10-2026 trong [requirements USER Mobile](requirements/_book-api/user/mobile/requirements_user_mobile.md). Server đã đổi từ đó, nên cần kiểm lại bằng Appium Inspector trước khi viết code.
 
 ## 1. Môi trường
 

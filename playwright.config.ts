@@ -31,6 +31,15 @@ export default defineConfig({
     // API không vượt quá 3 luồng, kể cả khi WORKERS lớn hơn.
     { name: 'api', testDir: './src/tests/api', workers: Math.min(config.workers, 3) },
     { name: 'web', testDir: './src/tests/web', use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 } } },
-    { name: 'e2e', testDir: './src/tests/e2e', use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 } } },
+    { name: 'e2e', testDir: './src/tests/e2e', testIgnore: '**/*.android.spec.ts', use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 } } },
+    // Cần emulator hoặc máy thật. Một thiết bị chỉ chạy được một luồng.
+    {
+      name: 'mobile',
+      testDir: './src/tests',
+      testMatch: ['mobile/**/*.spec.ts', 'e2e/**/*.android.spec.ts'],
+      workers: 1,
+      timeout: 240_000,
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 } },
+    },
   ],
 });
