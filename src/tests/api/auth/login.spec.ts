@@ -5,19 +5,13 @@ import type { ApiResult } from '../../../api/models/http.model';
 import { expect, test } from '../../../fixtures/base.fixture';
 import { deleteTestUser } from '../../../setup/cleanup';
 import { cookiesOf, expectFieldError, expectResponse } from '../../../utils/apiAssert';
-import { knownBug, specChanged } from '../../../utils/knownBug';
+import { deviation, knownBug } from '../../../utils/knownBug';
 import { act, arrange, assert } from '../../../utils/step';
 import { tc } from '../../../utils/tcCatalog';
 import { TestDataGenerator } from '../../../utils/TestDataGenerator';
 
+/** Câu app trả hiện nay cho email sai và mật khẩu sai, lệch với TC gốc. */
 const REJECTED = 'Invalid email or password.';
-
-/** Email sai và mật khẩu sai trả cùng một lỗi, để không lộ email nào đã đăng ký. */
-function expectLoginRejected(result: ApiResult): void {
-  expectResponse(result, 401, FieldErrorSchema);
-  expect(result.body).toEqual({ msg: REJECTED, fields: { email: [REJECTED], password: [REJECTED] } });
-  expect(result.setCookies).toEqual([]);
-}
 
 test.describe('API - Đăng nhập', () => {
   test(...tc('BK_AUTH_TC_069', 'Đăng nhập thành công trả đủ msg, accessToken, exp'), async ({ auth, data }) => {
@@ -80,24 +74,33 @@ test.describe('API - Đăng nhập', () => {
     ['thừa dấu cách cuối', (password: string) => `${password} `],
   ] as const) {
     test(...tc('BK_AUTH_TC_073', `Sai mật khẩu bị từ chối: ${label}`), async ({ auth, data }) => {
-      await specChanged('400 `Invalid password.`', `401 \`${REJECTED}\``);
       const { email, password } = await arrange('Tạo tài khoản', () => data.createUser('a'));
       const result = await act(`Đăng nhập với mật khẩu ${label}`, () => auth.login({ email, password: change(password) }));
-      await assert('401, không mở phiên', () => expectLoginRejected(result));
+      await assert('Không mở phiên', () => expect(result.setCookies).toEqual([]));
+      await deviation(result.status === 401 && result.body.msg === REJECTED);
+      await assert('400 Invalid password. đúng nguyên văn', () => {
+        expect(result.status).toBe(400);
+        expect(result.body).toEqual({ msg: 'Invalid password.', fields: { password: ['Invalid password, please try again.'] } });
+      });
     });
   }
 
   test(...tc('BK_AUTH_TC_074', 'Email chưa đăng ký hoặc tài khoản đã xoá bị từ chối'), async ({ auth, data }) => {
-    await specChanged('404 `User not found.`', `401 \`${REJECTED}\``);
-    const [never, deleted] = await arrange('Chuẩn bị email chưa đăng ký và tài khoản vừa xoá', async () => {
+    const variants = await arrange('Chuẩn bị email chưa đăng ký và tài khoản vừa xoá', async () => {
       const user = await data.createUser('c');
       expect(await deleteTestUser(user)).toBe(true);
       return [data.newUser('none'), user];
     });
-    for (const { email, password } of [never!, deleted!]) {
-      const result = await act(`Đăng nhập ${email}`, () => auth.login({ email, password }));
-      await assert('401, không mở phiên', () => expectLoginRejected(result));
-    }
+    const results: ApiResult[] = [];
+    for (const { email, password } of variants) results.push(await act(`Đăng nhập ${email}`, () => auth.login({ email, password })));
+    await assert('Không mở phiên', () => results.forEach((result) => expect(result.setCookies).toEqual([])));
+    await deviation(results.every((result) => result.status === 401 && result.body.msg === REJECTED));
+    await assert('404 User not found. đúng nguyên văn', () => {
+      for (const result of results) {
+        expect(result.status).toBe(404);
+        expect(result.body).toEqual({ msg: 'User not found.', fields: { email: ['Email not found, please register.'] } });
+      }
+    });
   });
 
   // F-19: thiếu `email` thì server đăng nhập bằng user@example.com thay vì báo thiếu field.
@@ -161,14 +164,19 @@ test.describe('API - Đăng nhập', () => {
 
   for (const { label, value, repeat = 1 } of attacks.loginPasswords as { label: string; value: unknown; repeat?: number }[]) {
     test(...tc('BK_AUTH_TC_081', `Chuỗi tấn công ở password không vượt được đăng nhập: ${label}`), async ({ auth, data }) => {
-      await specChanged('400 `Invalid password.` hoặc 422', `401 \`${REJECTED}\` hoặc 422`);
       const { email } = await arrange('Tạo tài khoản', () => data.createUser('a'));
       const password = typeof value === 'string' ? value.repeat(repeat) : value;
       const result = await act('Đăng nhập với chuỗi tấn công', () => auth.login({ email, password }));
-      await assert('Bị từ chối, không có token, không lộ chi tiết nội bộ', () => {
-        if (result.status === 401) expectLoginRejected(result);
-        else expectFieldError(result, 'password');
+      await assert('Không có token, không lộ chi tiết nội bộ', () => {
+        expect(result.accessToken).toBe('');
         expect(JSON.stringify(result.body)).not.toMatch(/prisma|stack|node_modules/i);
+      });
+      await deviation(result.status === 401 && result.body.msg === REJECTED);
+      await assert('400 Invalid password. hoặc 422 Invalid data.', () => {
+        expect([
+          [400, 'Invalid password.'],
+          [422, 'Invalid data.'],
+        ]).toContainEqual([result.status, result.body.msg]);
       });
     });
   }

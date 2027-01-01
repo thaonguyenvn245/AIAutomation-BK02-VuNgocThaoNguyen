@@ -1,10 +1,10 @@
 import invalidEmails from '../../../../test-data/auth/invalid-emails.json';
-import { FieldErrorSchema, MessageSchema, ProfileUpdatedSchema, TokenSchema } from '../../../api/models/auth.model';
+import { MessageSchema, ProfileUpdatedSchema, TokenSchema } from '../../../api/models/auth.model';
 import type { ApiResult } from '../../../api/models/http.model';
 import { expect, test } from '../../../fixtures/base.fixture';
 import { expectFieldError, expectResponse } from '../../../utils/apiAssert';
 import { config } from '../../../utils/env.config';
-import { knownBug, specChanged } from '../../../utils/knownBug';
+import { deviation, knownBug } from '../../../utils/knownBug';
 import { act, arrange, assert } from '../../../utils/step';
 import { tc } from '../../../utils/tcCatalog';
 
@@ -66,14 +66,15 @@ test.describe('API - Hồ sơ và đổi mật khẩu', () => {
   });
 
   test(...tc('BK_AUTH_TC_104', 'Mật khẩu cũ bị từ chối sau khi đổi'), async ({ auth, data }) => {
-    await specChanged('400 `Invalid password.`', '401 `Invalid email or password.`');
     const user = await arrange('Tạo tài khoản', () => data.createUser('e'));
     const { accessToken } = await arrange('Đăng nhập', () => data.login(user));
     await knownBug('F16', hasF16(await act('Đổi mật khẩu', () => auth.changePassword(accessToken, user.password, config.newUserPassword))));
     const result = await act('Đăng nhập bằng mật khẩu cũ', () => auth.login({ email: user.email, password: user.password }));
-    await assert('401', () => {
-      expectResponse(result, 401, FieldErrorSchema);
-      expect(result.body.msg).toBe('Invalid email or password.');
+    await assert('Mật khẩu cũ không mở được phiên', () => expect(result.accessToken).toBe(''));
+    await deviation(result.status === 401 && result.body.msg === 'Invalid email or password.');
+    await assert('400 Invalid password.', () => {
+      expect(result.status).toBe(400);
+      expect(result.body.msg).toBe('Invalid password.');
     });
   });
 

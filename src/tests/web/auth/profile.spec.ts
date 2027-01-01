@@ -7,7 +7,7 @@ import type { ChangePasswordPage } from '../../../pages/ChangePasswordPage';
 import type { LoginPage } from '../../../pages/LoginPage';
 import type { ProfilePage } from '../../../pages/ProfilePage';
 import { config } from '../../../utils/env.config';
-import { knownBug, specChanged } from '../../../utils/knownBug';
+import { deviation, knownBug } from '../../../utils/knownBug';
 import { act, arrange, assert } from '../../../utils/step';
 import { tc } from '../../../utils/tcCatalog';
 
@@ -83,16 +83,15 @@ test.describe('Web - My Profile', () => {
     });
   }
 
-  for (const [label, value, message] of [['bỏ trống', '', 'Name is required.'], ['chỉ có khoảng trắng', '   ', 'Name must not be blank.']] as const) {
+  for (const [label, value] of [['bỏ trống', ''], ['chỉ có khoảng trắng', '   ']] as const) {
     test(...tc('BK_AUTH_TC_178', `My Profile: Name ${label} bị chặn`), async ({ data, loginPage, profilePage }) => {
-      if (value) await specChanged('`Name is required.` khi chỉ có khoảng trắng', `\`${message}\``);
       await openProfile(data, loginPage, profilePage);
       const requests = profilePage.recordRequests('/api/profile');
       await act(`Lưu với Name ${label}`, () => profilePage.updateName(value));
-      await assert('Báo lỗi dưới ô, không gửi request', async () => {
-        await expect(profilePage.nameError).toHaveText(message);
-        expect(requests).toHaveLength(0);
-      });
+      const shown = await profilePage.getText(profilePage.nameError, { name: 'lỗi dưới ô Name' });
+      await assert('Không gửi request', () => expect(requests).toHaveLength(0));
+      if (value) await deviation(shown === 'Name must not be blank.');
+      await assert('Lỗi dưới ô là Name is required.', () => expect(shown).toBe('Name is required.'));
     });
   }
 
@@ -109,13 +108,13 @@ test.describe('Web - My Profile', () => {
   }
 
   test(...tc('BK_AUTH_TC_188', 'Đổi Email sang email của tài khoản khác bị từ chối'), async ({ page, data, loginPage, profilePage, dashboardPage }) => {
-    await specChanged('thông báo `Email already exists.`', 'dưới ô Email: `Email is already in use.`');
     const other = await arrange('Tạo Account B', () => data.createUser('web2', { account: 'B' }));
     const mine = await openProfile(data, loginPage, profilePage);
     const response = await act('Đổi email thành email của B', () => profilePage.waitForApi('PATCH', '/api/profile', () => profilePage.updateEmail(other.email)));
-    await assert('422, báo lỗi dưới ô Email, vẫn ở My Profile', async () => {
+    // TC gốc chưa chốt vị trí thông báo (dưới ô hay nổi), nên đọc ở cả hai chỗ.
+    const message = await profilePage.getText(profilePage.emailError.or(profilePage.toast(/already/)).first(), { name: 'thông báo trùng email' });
+    await assert('Bị từ chối, vẫn ở My Profile', async () => {
       expect(response.status()).toBe(422);
-      await expect(profilePage.emailError).toHaveText('Email is already in use.');
       await expect(page).toHaveURL(/my-profile/);
     });
     await act('Về Dashboard và mở menu tài khoản', async () => {
@@ -123,6 +122,8 @@ test.describe('Web - My Profile', () => {
       await dashboardPage.openAccountMenu();
     });
     await assert('Menu vẫn hiện email cũ', () => expect(dashboardPage.accountText(mine.email)).toBeVisible());
+    await deviation(message === 'Email is already in use.');
+    await assert('Thông báo là Email already exists.', () => expect(message).toBe('Email already exists.'));
   });
 
   test(...tc('BK_AUTH_TC_192', 'My Profile chỉ hiển thị dữ liệu của tài khoản đang đăng nhập'), async ({ data, loginPage, profilePage }) => {
@@ -169,18 +170,17 @@ test.describe('Web - Đổi mật khẩu', () => {
   });
 
   test(...tc('BK_AUTH_TC_182', 'Old Password sai thì không đổi được mật khẩu'), async ({ page, data, loginPage, passwordPage, dashboardPage }) => {
-    await specChanged('toast `Invalid data.`', 'toast `Old password is incorrect.` (400)');
     const user = await openProfile(data, loginPage, passwordPage);
     await act('Đổi mật khẩu với Old Password sai', () => passwordPage.change('Sai@00000', config.newUserPassword));
-    await assert('Báo lỗi, vẫn ở My Profile', async () => {
-      await expect(passwordPage.toast('Old password is incorrect.')).toBeVisible();
-      await expect(page).toHaveURL(/my-profile/);
-    });
+    const message = await passwordPage.getText(passwordPage.toast(/Invalid data\.|Old password is incorrect\./), { name: 'thông báo lỗi' });
+    await assert('Vẫn ở My Profile', () => expect(page).toHaveURL(/my-profile/));
     await act('Đăng xuất, đăng nhập lại bằng mật khẩu cũ', async () => {
       await passwordPage.logout();
       await loginPage.loginAs(user);
     });
     await assert('Mật khẩu cũ còn dùng được', () => expect(dashboardPage.welcomeHeading(user.name)).toBeVisible());
+    await deviation(message === 'Old password is incorrect.');
+    await assert('Thông báo là Invalid data.', () => expect(message).toBe('Invalid data.'));
   });
 
   test(...tc('BK_AUTH_TC_183', 'Sau một lần bị từ chối, sửa lại rồi Save Profile vẫn gửi được'), async ({ page, data, loginPage, passwordPage }) => {
@@ -207,17 +207,16 @@ test.describe('Web - Đổi mật khẩu', () => {
   });
 
   test(...tc('BK_AUTH_TC_185', 'Sau khi đổi, mật khẩu cũ bị từ chối'), async ({ page, data, loginPage, passwordPage }) => {
-    await specChanged('toast `Invalid password.`', 'toast `Invalid email or password.`');
     const user = await openProfile(data, loginPage, passwordPage);
     await changePassword(passwordPage, user);
     await act('Đăng nhập bằng mật khẩu cũ', async () => {
       await loginPage.open();
       await loginPage.submit(user.email, user.password);
     });
-    await assert('Bị từ chối, vẫn ở Sign in', async () => {
-      await expect(loginPage.toast('Invalid email or password.')).toBeVisible();
-      await expect(page).toHaveURL(/\/sign-in/);
-    });
+    const message = await loginPage.getText(loginPage.toast(/Invalid password\.|Invalid email or password\./), { name: 'thông báo lỗi' });
+    await assert('Vẫn ở Sign in', () => expect(page).toHaveURL(/\/sign-in/));
+    await deviation(message === 'Invalid email or password.');
+    await assert('Thông báo là Invalid password.', () => expect(message).toBe('Invalid password.'));
   });
 
   test(...tc('BK_AUTH_TC_186', 'Sau khi đổi, mật khẩu mới đăng nhập được'), async ({ data, loginPage, passwordPage, dashboardPage }) => {

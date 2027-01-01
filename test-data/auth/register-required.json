@@ -1,5 +1,5 @@
 [
-  { "tcId": "BK_AUTH_TC_148", "field": "name", "label": "Name", "variants": [{ "value": "", "message": "Name is required." }, { "value": "   ", "message": "Name must not be blank." }] },
+  { "tcId": "BK_AUTH_TC_148", "field": "name", "label": "Name", "variants": [{ "value": "", "message": "Name is required." }, { "value": "   ", "message": "Name is required." }] },
   { "tcId": "BK_AUTH_TC_149", "field": "email", "label": "Email", "variants": [{ "value": "", "message": "Email is required." }] },
   { "tcId": "BK_AUTH_TC_150", "field": "password", "label": "Password", "variants": [{ "value": "", "message": "Password is required." }] },
   { "tcId": "BK_AUTH_TC_151", "field": "confirmation", "label": "Password Confirmation", "variants": [{ "value": "", "message": "Password confirmation is required." }] }

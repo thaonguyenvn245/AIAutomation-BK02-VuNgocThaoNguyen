@@ -33,9 +33,15 @@ export async function knownBug(key: keyof typeof KNOWN_BUGS, reproduced: boolean
   test.fail(reproduced, title);
 }
 
-/** Dùng khi ứng dụng đã đổi hành vi sau lúc TC gốc được viết. Kỳ vọng gốc được ghi lại trong report. */
-export async function specChanged(original: string, current: string): Promise<void> {
-  const text = `TC gốc: ${original} → hiện hành: ${current}`;
-  test.info().annotations.push({ type: 'spec-changed', description: text });
-  await allure.parameter('Kỳ vọng đã đổi', text);
+export const DEVIATION_REPORT = 'docs/reviews/2027-01-01-review-testcases.md';
+
+/**
+ * App trả khác Expected của TC gốc. Assert vẫn giữ đúng Expected gốc, không sửa theo app.
+ * Gọi ngay trước assertion bị lệch, sau khi đã kiểm các phần còn đúng, để lỗi khác vẫn làm test đỏ.
+ * `observed` là đúng hành vi lệch đã ghi trong báo cáo review: đúng thì lỗi dự kiến, khác thì FAIL thật.
+ */
+export async function deviation(observed: boolean): Promise<void> {
+  await allure.issue(`${REPO_URL}/blob/main/${DEVIATION_REPORT}`, 'Lệch Expected của TC gốc (báo cáo review)');
+  test.info().annotations.push({ type: observed ? 'deviation' : 'deviation-gone', description: DEVIATION_REPORT });
+  test.fail(observed, 'App lệch Expected của TC gốc, xem báo cáo review');
 }

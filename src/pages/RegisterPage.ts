@@ -34,6 +34,10 @@ export class RegisterPage extends BasePage {
     return { name, email, password, confirmation: password };
   }
 
+  divisionOption(name: string | RegExp) {
+    return this.page.getByRole('option', typeof name === 'string' ? { name, exact: true } : { name });
+  }
+
   async open(): Promise<void> {
     await this.navigate('/sign-up');
     await this.submitButton.waitFor();

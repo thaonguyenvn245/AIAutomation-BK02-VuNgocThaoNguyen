@@ -6,7 +6,7 @@
 | Dọn dữ liệu lỗi 400 | Server lỗi tạm thời trong vài giây | Bước dọn và bước tìm user thử lại bằng `expect().toPass()`. Không áp dụng cho request đang được kiểm |
 | Không dọn được user bằng token của A | Server đổi: chỉ tự xoá được chính mình | Đăng nhập từng tài khoản rồi tự xoá |
 | Tài khoản khoá không dọn được | Khoá thì không đăng nhập được, mà chỉ chủ mới xoá được | Không tạo tài khoản khoá. Vì vậy chưa làm `BK_AUTH_TC_134` |
-| 10 TC API và 10 TC Web đỏ dù app đúng | App đổi sau khi TC được viết (19-09-2026) | `specChanged()`, danh sách ở `docs/final-report.md` |
+| 10 TC API và 10 TC Web đỏ dù app đúng | App đổi sau khi TC được viết (19-09-2026) | Giữ assert Expected gốc, đánh dấu `deviation()`, ghi vào báo cáo review TC |
 | `Password` khớp cả `Password Confirmation` | `getByRole` so khớp một phần | `exact: true` |
 | Không thấy lỗi trùng email ở My Profile | Lỗi hiện dưới ô, không phải thông báo nổi | Assert `emailError` |
 | Android: lượt chạy treo nhiều phút, vài test đỏ | Máy Mac ngủ do gập nắp | Để mở nắp, cắm sạc, chạy bằng `caffeinate -i` |

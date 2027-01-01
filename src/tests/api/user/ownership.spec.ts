@@ -1,10 +1,9 @@
-import { FieldErrorSchema, MeSchema, MessageSchema, ProfileUpdatedSchema } from '../../../api/models/auth.model';
+import { FieldErrorSchema, MeSchema, ProfileUpdatedSchema } from '../../../api/models/auth.model';
 import type { TestData } from '../../../fixtures/base.fixture';
 import { expect, test } from '../../../fixtures/base.fixture';
 import type { AuthClient } from '../../../api/AuthClient';
 import { expectResponse } from '../../../utils/apiAssert';
-import { config } from '../../../utils/env.config';
-import { specChanged } from '../../../utils/knownBug';
+import { deviation } from '../../../utils/knownBug';
 import { act, arrange, assert } from '../../../utils/step';
 import { tc } from '../../../utils/tcCatalog';
 
@@ -23,27 +22,32 @@ async function createAccounts(auth: AuthClient, data: TestData) {
 }
 
 test.describe('API - Quyền sở hữu tài khoản', () => {
-  test(...tc('BK_USER_TC_076', 'Account B không sửa được tài khoản của Account A'), async ({ auth, users, data }) => {
-    await specChanged('200, B sửa được A', '403, chỉ chủ tài khoản được sửa');
+  test(...tc('BK_USER_TC_076', 'Account B sửa được người dùng do Account A tạo (thiết kế theo TC gốc)'), async ({ auth, users, data }) => {
     const { userA, tokenA, tokenB, profileA } = await createAccounts(auth, data);
-    for (const body of [{ name: `${userA.name} hacked` }, { email: data.newUser('hacked').email }, { password: config.newUserPassword }]) {
-      const result = await act(`B sửa ${Object.keys(body)} của A`, () => users.update(profileA.id, body, { token: tokenB }));
-      await assert('403', () => expectResponse(result, 403, MessageSchema));
-    }
-    await assert('Hồ sơ và mật khẩu của A không đổi', async () => {
-      expect((await auth.me({ token: tokenA })).body).toEqual(profileA);
-      await data.login(userA);
+    const newName = `${userA.name} bola`;
+    const result = await act('B sửa tên của A', () => users.update(profileA.id, { name: newName, email: userA.email }, { token: tokenB }));
+    const after = await act('Đọc lại hồ sơ của A', () => auth.me({ token: tokenA }));
+    await assert('Nếu bị từ chối thì dữ liệu của A không đổi', () => {
+      if (result.status === 403) expect(after.body).toEqual(profileA);
+    });
+    await deviation(result.status === 403);
+    await assert('200 và name đã đổi', () => {
+      expect(result.status).toBe(200);
+      expect(after.body.name).toBe(newName);
     });
   });
 
-  test(...tc('BK_USER_TC_081', 'Account B không xoá được tài khoản của Account A'), async ({ auth, users, data }) => {
-    await specChanged('200, B xoá được A', '403, chỉ chủ tài khoản được xoá');
-    const { userA, tokenB, profileA } = await createAccounts(auth, data);
+  test(...tc('BK_USER_TC_081', 'Account B xoá được người dùng do Account A tạo (thiết kế theo TC gốc)'), async ({ auth, users, data }) => {
+    const { tokenB, profileA } = await createAccounts(auth, data);
     const result = await act('B xoá A', () => users.delete(profileA.id, { token: tokenB }));
-    await assert('403 và A vẫn còn', async () => {
-      expectResponse(result, 403, MessageSchema);
-      expect((await users.get(profileA.id)).status).toBe(200);
-      await data.login(userA);
+    const after = await act('Đọc lại A', () => users.get(profileA.id));
+    await assert('Nếu bị từ chối thì A vẫn còn', () => {
+      if (result.status === 403) expect(after.status).toBe(200);
+    });
+    await deviation(result.status === 403);
+    await assert('200 rồi 404', () => {
+      expect(result.status).toBe(200);
+      expect(after.status).toBe(404);
     });
   });
 

@@ -4,7 +4,7 @@ import nameLength from '../../../../test-data/auth/name-length.json';
 import requiredFields from '../../../../test-data/auth/register-required.json';
 import { expect, test } from '../../../fixtures/web.fixture';
 import { RegisterPage } from '../../../pages/RegisterPage';
-import { knownBug, specChanged } from '../../../utils/knownBug';
+import { deviation, knownBug } from '../../../utils/knownBug';
 import { act, arrange, assert } from '../../../utils/step';
 import { tc } from '../../../utils/tcCatalog';
 
@@ -41,16 +41,25 @@ test.describe('Web - Đăng ký', () => {
   });
 
   test(...tc('BK_AUTH_TC_145', 'Đăng ký đầy đủ mọi ô, địa chỉ tách lại đúng ở My Profile'), async ({ data, registerPage, loginPage, profilePage }) => {
-    await specChanged('Division `Cao Bằng`', '`Tỉnh Cao Bằng`');
+    // TC gốc chọn Division `Cao Bằng`. Danh sách hiện nay là `Tỉnh Cao Bằng`.
+    const division = 'Cao Bằng';
+    await arrange('Mở Sign up và danh sách Division', async () => {
+      await registerPage.open();
+      await registerPage.type(registerPage.division, division, { name: 'ô "Division"' });
+      await registerPage.divisionOption(/Cao Bằng/).waitFor();
+    });
+    await deviation((await registerPage.divisionOption(division).count()) === 0);
+    await assert('Có lựa chọn Cao Bằng', () => expect(registerPage.divisionOption(division)).toBeVisible({ timeout: 3_000 }));
+
     const user = data.newUser('full', { phone: address.phone });
     await arrange('Mở Sign up và điền đủ mọi ô', async () => {
       await registerPage.open();
-      await registerPage.fill({ ...requiredForm(user), phone: address.phone, division: address.division, ward: address.ward, address: address.street });
+      await registerPage.fill({ ...requiredForm(user), phone: address.phone, division, ward: address.ward, address: address.street });
     });
     const response = await act('Bấm Register', () => registerPage.waitForApi('POST', '/api/register', () => registerPage.submit()));
     await assert('Địa chỉ gửi đi là chuỗi ghép 3 ô', () => {
       const body = response.request().postDataJSON();
-      expect(body.address).toBe(`${address.street}, ${address.ward}, ${address.division}`);
+      expect(body.address).toBe(`${address.street}, ${address.ward}, ${division}`);
       expect(body).not.toHaveProperty('password_confirmation');
     });
     await act('Đăng nhập và mở My Profile', async () => {
@@ -58,7 +67,7 @@ test.describe('Web - Đăng ký', () => {
       await profilePage.open();
     });
     await assert('Địa chỉ và điện thoại đúng như đã nhập', async () => {
-      await expect(profilePage.division).toHaveValue(address.division);
+      await expect(profilePage.division).toHaveValue(division);
       await expect(profilePage.ward).toHaveValue(address.ward);
       await expect(profilePage.address).toHaveValue(address.street);
       await expect(profilePage.phone).toHaveValue(address.phone);
@@ -82,16 +91,18 @@ test.describe('Web - Đăng ký', () => {
   for (const { tcId, field, label, variants } of requiredFields) {
     for (const { value, message } of variants) {
       test(...tc(tcId, `Sign up: ${label} ${value ? 'chỉ có khoảng trắng' : 'bỏ trống'} bị chặn`), async ({ page, data, registerPage }) => {
-        if (value) await specChanged('`Name is required.` khi chỉ có khoảng trắng', `\`${message}\``);
         const requests = registerPage.recordRequests('/api/register');
         const form = { ...requiredForm(data.newUser('blank')), [field]: value };
         await arrange('Mở trang Sign up', () => registerPage.open());
         await act('Đăng ký', () => registerPage.register(form));
-        await assert('Báo lỗi dưới ô, không gửi request', async () => {
-          await expect(registerPage[`${field}Error` as 'nameError']).toHaveText(message);
+        const error = registerPage[`${field}Error` as 'nameError'];
+        const shown = await registerPage.getText(error, { name: 'lỗi dưới ô' });
+        await assert('Vẫn ở Sign up, không gửi request', async () => {
           await expect(page).toHaveURL(/\/sign-up/);
           expect(requests).toHaveLength(0);
         });
+        if (value) await deviation(shown === 'Name must not be blank.');
+        await assert(`Lỗi dưới ô là ${message}`, () => expect(shown).toBe(message));
       });
     }
   }

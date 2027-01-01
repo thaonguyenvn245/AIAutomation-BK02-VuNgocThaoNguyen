@@ -1,9 +1,10 @@
 import registerProfiles from '../../../../test-data/auth/register-profiles.json';
 import { MeSchema, MessageSchema, TokenSchema } from '../../../api/models/auth.model';
+import type { ApiResult } from '../../../api/models/http.model';
 import { expect, test } from '../../../fixtures/base.fixture';
 import { deleteTestUser } from '../../../setup/cleanup';
 import { cookiesOf, expectFieldError, expectResponse } from '../../../utils/apiAssert';
-import { knownBug, specChanged } from '../../../utils/knownBug';
+import { deviation, knownBug } from '../../../utils/knownBug';
 import { act, arrange, assert } from '../../../utils/step';
 import { tc } from '../../../utils/tcCatalog';
 
@@ -96,27 +97,27 @@ test.describe('API - Đăng xuất', () => {
   });
 
   test(...tc('BK_AUTH_TC_088', 'Đăng xuất không có token bị từ chối'), async ({ auth }) => {
-    await specChanged('401, body `{}`', '401, body có `msg`');
     const options = await arrange('Không gửi header Authorization', () => ({}));
     const result = await act('Đăng xuất', () => auth.logout(options));
-    await assert('401', () => {
-      expectResponse(result, 401, MessageSchema);
-      expect(result.body.msg).toBe(INVALID_HEADER);
-    });
+    await assert('401', () => expect(result.status).toBe(401));
+    await deviation(result.body.msg === INVALID_HEADER);
+    await assert('Body là object rỗng', () => expect(result.body).toEqual({}));
   });
 
   test(...tc('BK_AUTH_TC_089', 'Đăng xuất với token không hợp lệ bị từ chối'), async ({ auth, data }) => {
-    await specChanged('401, body `{}`', '401, body có `msg`');
     const { accessToken } = await arrange('Tạo tài khoản và đăng nhập', async () => data.login(await data.createUser('a')));
+    const results: ApiResult[] = [];
     for (const [label, authorization] of [
       ['chuỗi rác', JUNK_BEARER],
       ['chữ ký bị sửa', `Bearer ${tamperJwt(accessToken, 2)}`],
       ['thiếu tiền tố Bearer', accessToken],
       ['sai scheme', 'Basic YWJjOmRlZg=='],
     ] as const) {
-      const result = await act(`Đăng xuất với ${label}`, () => auth.logout({ authorization }));
-      await assert('401', () => expectResponse(result, 401, MessageSchema));
+      results.push(await act(`Đăng xuất với ${label}`, () => auth.logout({ authorization })));
     }
+    await assert('Mọi biến thể 401', () => results.forEach((result) => expect(result.status).toBe(401)));
+    await deviation(results.every((result) => typeof result.body.msg === 'string'));
+    await assert('Body là object rỗng', () => results.forEach((result) => expect(result.body).toEqual({})));
   });
 
   test(...tc('BK_AUTH_TC_090', 'Sau đăng xuất, refetchToken của phiên đó không làm mới được token'), async ({ auth, data }) => {
@@ -176,17 +177,19 @@ test.describe('API - Thông tin người dùng', () => {
   });
 
   test(...tc('BK_AUTH_TC_095', 'Lấy thông tin với token không hợp lệ bị từ chối'), async ({ auth, data }) => {
-    await specChanged('401 `Unauthorized`', '401, spec không cố định câu chữ của `msg`');
     const { accessToken } = await arrange('Tạo tài khoản và đăng nhập', async () => data.login(await data.createUser('a')));
+    const results: ApiResult[] = [];
     for (const [label, token] of [
       ['chuỗi rác', 'abc.def.ghi'],
       ['chữ ký bị sửa', tamperJwt(accessToken, 2)],
       ['payload bị sửa', tamperJwt(accessToken, 1)],
       ['thuật toán none', 'eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJ4In0.'],
     ] as const) {
-      const result = await act(`Đọc hồ sơ với ${label}`, () => auth.me({ token }));
-      await assert('401, không trả dữ liệu', () => expectResponse(result, 401, MessageSchema));
+      results.push(await act(`Đọc hồ sơ với ${label}`, () => auth.me({ token })));
     }
+    await assert('Mọi biến thể 401, không trả dữ liệu', () => results.forEach((result) => expectResponse(result, 401, MessageSchema)));
+    await deviation(results.every((result) => result.body.msg !== 'Unauthorized'));
+    await assert('msg là Unauthorized', () => results.forEach((result) => expect(result.body.msg).toBe('Unauthorized')));
   });
 
   test(...tc('BK_AUTH_TC_096', 'Token chỉ được nhận qua header, không qua cookie'), async ({ auth, data }) => {
@@ -199,7 +202,6 @@ test.describe('API - Thông tin người dùng', () => {
   });
 
   test(...tc('BK_AUTH_TC_097', 'Token của tài khoản đã bị xoá không còn dùng được'), async ({ auth, data }) => {
-    await specChanged('401 `User no longer exists`', '401, spec không cố định câu chữ của `msg`');
     const user = await arrange('Tạo tài khoản', () => data.createUser('d'));
     const { accessToken } = await arrange('Đăng nhập', () => data.login(user));
     await assert('Token dùng được trước khi xoá', async () => expect((await auth.me({ token: accessToken })).body.email).toBe(user.email));
@@ -208,5 +210,7 @@ test.describe('API - Thông tin người dùng', () => {
       return auth.me({ token: accessToken });
     });
     await assert('401', () => expectResponse(result, 401, MessageSchema));
+    await deviation(result.body.msg !== 'User no longer exists');
+    await assert('msg là User no longer exists', () => expect(result.body.msg).toBe('User no longer exists'));
   });
 });

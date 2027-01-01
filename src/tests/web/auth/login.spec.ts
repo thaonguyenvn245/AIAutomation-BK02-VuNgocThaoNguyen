@@ -1,13 +1,15 @@
 import attacks from '../../../../test-data/auth/attack-strings.json';
 import invalidEmails from '../../../../test-data/auth/invalid-emails.json';
 import { expect, test } from '../../../fixtures/web.fixture';
-import { knownBug, specChanged } from '../../../utils/knownBug';
+import { deviation, knownBug } from '../../../utils/knownBug';
 import { act, arrange, assert } from '../../../utils/step';
 import { tc } from '../../../utils/tcCatalog';
 import { TestDataGenerator } from '../../../utils/TestDataGenerator';
 
 const PROTECTED_URL = '/book-management/handle?name=Create-new-book';
+/** Câu app trả hiện nay, lệch với TC gốc. */
 const REJECTED = 'Invalid email or password.';
+const LOGIN_ERRORS = /Invalid password\.|User not found\.|Invalid email or password\./;
 
 test.describe('Web - Đăng nhập', () => {
   test(...tc('BK_AUTH_TC_109', 'Trang Sign in hiển thị đủ thành phần và đúng trạng thái mặc định'), async ({ loginPage }) => {
@@ -60,20 +62,20 @@ test.describe('Web - Đăng nhập', () => {
   });
 
   test(...tc('BK_AUTH_TC_114', 'Menu tài khoản hiện đúng tài khoản và đủ mục'), async ({ data, loginPage, dashboardPage }) => {
-    await specChanged('menu `Home` · `Profile` · `Settings`', 'có thêm `My orders` (chức năng đặt hàng)');
     const user = await arrange('Tạo tài khoản và đăng nhập', async () => {
       const created = await data.createUser('web');
       await loginPage.loginAs(created);
       return created;
     });
     await act('Mở menu tài khoản', () => dashboardPage.openAccountMenu());
-    await assert('Đúng tên, email, các mục và nút Logout', async () => {
+    await assert('Đúng tên, email, nút Logout, không có Exit app', async () => {
       await expect(dashboardPage.accountText(user.name)).toBeVisible();
       await expect(dashboardPage.accountText(user.email)).toBeVisible();
-      await expect(dashboardPage.menuItems).toHaveText(['Home', 'Profile', 'My orders', 'Settings']);
       await expect(dashboardPage.logoutButton).toBeVisible();
       await expect(dashboardPage.accountText('Exit app')).toHaveCount(0);
     });
+    await deviation((await dashboardPage.menuItems.allInnerTexts()).join('|') === 'Home|Profile|My orders|Settings');
+    await assert('Đúng ba mục Home, Profile, Settings', () => expect(dashboardPage.menuItems).toHaveText(['Home', 'Profile', 'Settings'], { timeout: 3_000 }));
   });
 
   for (const [id, missing] of [['BK_AUTH_TC_116', 'Email'], ['BK_AUTH_TC_117', 'Password']] as const) {
@@ -109,27 +111,27 @@ test.describe('Web - Đăng nhập', () => {
     ['thừa khoảng trắng cuối', (password: string) => `${password} `],
   ] as const) {
     test(...tc('BK_AUTH_TC_122', `Sai mật khẩu bị từ chối: ${label}`), async ({ page, data, loginPage }) => {
-      await specChanged('toast `Invalid password.`', `toast \`${REJECTED}\``);
       const user = await arrange('Tạo tài khoản qua API', () => data.createUser('web'));
       await arrange('Mở trang Sign in', () => loginPage.open());
       await act('Đăng nhập với mật khẩu sai', () => loginPage.submit(user.email, change(user.password)));
-      await assert('Báo lỗi, vẫn ở Sign in, không có lỗi dưới ô', async () => {
-        await expect(loginPage.toast(REJECTED)).toBeVisible();
+      const message = await loginPage.getText(loginPage.toast(LOGIN_ERRORS), { name: 'thông báo lỗi' });
+      await assert('Vẫn ở Sign in, không có lỗi dưới ô', async () => {
         await expect(page).toHaveURL(/\/sign-in/);
         await expect(loginPage.passwordError).toHaveCount(0);
       });
+      await deviation(message === REJECTED);
+      await assert('Thông báo là Invalid password.', () => expect(message).toBe('Invalid password.'));
     });
   }
 
   test(...tc('BK_AUTH_TC_123', 'Email chưa đăng ký bị từ chối'), async ({ page, data, loginPage }) => {
-    await specChanged('toast `User not found.`', `toast \`${REJECTED}\``);
     const user = data.newUser('notfound');
     await arrange('Mở trang Sign in', () => loginPage.open());
     await act('Đăng nhập bằng email chưa đăng ký', () => loginPage.submit(user.email, user.password));
-    await assert('Báo lỗi, vẫn ở Sign in', async () => {
-      await expect(loginPage.toast(REJECTED)).toBeVisible();
-      await expect(page).toHaveURL(/\/sign-in/);
-    });
+    const message = await loginPage.getText(loginPage.toast(LOGIN_ERRORS), { name: 'thông báo lỗi' });
+    await assert('Vẫn ở Sign in', () => expect(page).toHaveURL(/\/sign-in/));
+    await deviation(message === REJECTED);
+    await assert('Thông báo là User not found.', () => expect(message).toBe('User not found.'));
   });
 
   for (const [label, change] of [['viết hoa toàn bộ', (email: string) => email.toUpperCase()], ['hoa lẫn thường', TestDataGenerator.mixedCase]] as const) {
@@ -142,7 +144,6 @@ test.describe('Web - Đăng nhập', () => {
 
   for (const [index, password] of attacks.webPasswords.entries()) {
     test(...tc('BK_AUTH_TC_139', `Chuỗi tấn công ở Password không mở được phiên: ${index === 0 ? 'SQLi' : 'XSS'}`), async ({ page, data, loginPage }) => {
-      await specChanged('toast `Invalid password.`', `toast \`${REJECTED}\``);
       const dialogs: string[] = [];
       page.on('dialog', async (dialog) => {
         dialogs.push(dialog.message());
@@ -151,11 +152,13 @@ test.describe('Web - Đăng nhập', () => {
       const user = await arrange('Tạo tài khoản qua API', () => data.createUser('web'));
       await arrange('Mở trang Sign in', () => loginPage.open());
       await act('Đăng nhập với chuỗi tấn công', () => loginPage.submit(user.email, password));
-      await assert('Bị từ chối, không có hộp thoại alert', async () => {
-        await expect(loginPage.toast(REJECTED)).toBeVisible();
+      const message = await loginPage.getText(loginPage.toast(LOGIN_ERRORS), { name: 'thông báo lỗi' });
+      await assert('Vẫn ở Sign in, không có hộp thoại alert', async () => {
         await expect(page).toHaveURL(/\/sign-in/);
         expect(dialogs).toEqual([]);
       });
+      await deviation(message === REJECTED);
+      await assert('Thông báo là Invalid password.', () => expect(message).toBe('Invalid password.'));
     });
   }
 });
