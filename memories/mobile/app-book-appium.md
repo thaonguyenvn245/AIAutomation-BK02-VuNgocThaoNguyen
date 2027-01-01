@@ -10,6 +10,8 @@ Khảo sát và chạy thật ngày 01-01-2027: emulator `BK02_API_34` (Android 
 - Phần tử ngoài màn hình không có trong cây, phải vuốt tới (`swipeUntil`).
 - Toast không có trong cây. Kiểm qua danh sách hoặc API.
 
+- Kiểm lại bằng Appium MCP: 26 locator đều đúng, xem [biên bản](../../docs/mobile-survey-appium-mcp.md).
+
 ## Hành vi
 - **Thêm user chạy được**: hộp thoại đóng, danh sách có user mới, đăng nhập được bằng tài khoản đó. Tài liệu gốc ghi chưa kiểm chứng.
 - Sửa hoặc xoá tài khoản người khác không có tác dụng. Server trả 403 cho cả hai theo quy tắc mới, nên không kết luận được `REQ-BK-USER-129` đã sửa hay chưa.
