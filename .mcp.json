@@ -1,5 +1,15 @@
 {
   "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.88",
+        "--isolated",
+        "--viewport-size=1920,1080",
+        "--output-dir=reports/playwright-mcp"
+      ]
+    },
     "appium-mcp": {
       "command": "npx",
       "args": ["-y", "appium-mcp@3.28.0"],
