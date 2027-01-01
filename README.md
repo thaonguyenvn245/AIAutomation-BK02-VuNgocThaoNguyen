@@ -98,6 +98,27 @@ reports/        Mọi output khi chạy, không commit
 - Chỉ tạo, sửa, xoá tài khoản do chính test tạo. Kiểm dữ liệu sót: `npm run cleanup -- --check`.
 - Test Web trả dữ liệu rỗng cho các API **thống kê ở Dashboard** và bỏ ảnh bìa sách, vì chúng làm server quá tải khi chạy song song. Request của AUTH vẫn tới server thật.
 
+## Các mục đã chạy và kiểm tra (01-01-2027)
+
+Do AI (Claude Code) chạy trên máy học viên, theo yêu cầu của học viên. Học viên tự chạy lại: chưa ghi nhận.
+
+| Mục | Cách kiểm | Kết quả |
+|---|---|---|
+| Kiểm kiểu TypeScript | `npm run typecheck` | Không lỗi |
+| API (55 TC) | `npm test`, 2 lượt liên tiếp, 3 luồng | 82 test, không có test đỏ ngoài dự kiến |
+| Web (49 TC) | `npm test`, 2 lượt liên tiếp | 75 test, không có test đỏ ngoài dự kiến |
+| E2E API → Web | `npm test`, 2 lượt liên tiếp | 1 test, đạt |
+| Android (17 TC) và E2E ba nền tảng | `npm run test:mobile`, 2 lượt liên tiếp trên emulator Android 14 | 24 test, không có test đỏ ngoài dự kiến |
+| Lỗi chập chờn khi mở app Android | So cách mở app cũ và mới qua Appium, đếm trong logcat | Trước 5/5 lần có nguy cơ, sau 0/8. Hai lượt chạy sau đó không gặp |
+| Locator Android | Appium MCP | [26 locator đều đúng](docs/mobile-survey-appium-mcp.md) |
+| 20 TC lệch bản gốc | Assert theo Expected gốc | App trả khác, [chờ xác nhận](docs/reviews/2027-01-01-review-testcases.md) |
+| `@KnownBug` | Assert theo Expected gốc | TC 080, 131, 141 còn lỗi, [có bug report](docs/bugs/_book-api/README.md) |
+| Dữ liệu test còn sót | `npm run cleanup -- --check` | 0 người dùng, 0 sách |
+| Truy vết REQ → TC → kết quả | `npm run rtm` | 121 TC, 130 cặp REQ-TC, không đứt |
+| Report Allure | `npm run report:generate` | Tạo được, có ảnh ở đầu trang |
+| Mật khẩu, token trong repo | Quét nội dung thay đổi trước khi push | Chỉ có mật khẩu mẫu nằm sẵn trong bộ TC được cấp |
+| CI GitHub Actions | Push lên `main` | [Xanh, report tải được](https://github.com/thaonguyenvn245/AIAutomation-BK02-VuNgocThaoNguyen/actions/runs/53072440945) |
+
 ## AI sinh gì, đã kiểm và sửa gì
 
 AI dùng: Claude Code. Cột "AI tự kiểm, sửa" là việc AI làm. Cột "Học viên" ghi việc học viên đã giao và quyết định trong quá trình làm, chưa phải là học viên tự chạy lại để kiểm kết quả.

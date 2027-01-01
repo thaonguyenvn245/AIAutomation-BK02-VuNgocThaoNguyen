@@ -29,6 +29,9 @@ jobs:
       # Không bắt buộc: để trống thì mỗi lượt tự sinh mật khẩu cho tài khoản test.
       TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
       TEST_USER_NEW_PASSWORD: ${{ secrets.TEST_USER_NEW_PASSWORD }}
+      # Hai tài khoản cố định của học viên: bước dọn dữ liệu không bao giờ xoá chúng.
+      USER_A_EMAIL: ${{ secrets.USER_A_EMAIL }}
+      USER_B_EMAIL: ${{ secrets.USER_B_EMAIL }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
