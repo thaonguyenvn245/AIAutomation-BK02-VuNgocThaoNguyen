@@ -102,6 +102,8 @@ reports/        Mọi output khi chạy, không commit
 
 | Mục | Cách kiểm | Kết quả |
 |---|---|---|
+| **Học viên tự chạy lại** API, Web, E2E | `npm test`, 01-01-2027 09:32 | 158 test trong 1,5 phút: 129 đạt đúng Expected gốc, 27 lệch TC gốc, 2 lỗi đã biết, 0 đỏ ngoài dự kiến |
+| **Học viên tự mở report** | `npm run report`, 01-01-2027 09:35 | Report Allure tạo và mở được |
 | Kiểm kiểu TypeScript | `npm run typecheck` | Không lỗi |
 | API (55 TC) | `npm test`, 2 lượt liên tiếp, 3 luồng | 82 test, không có test đỏ ngoài dự kiến |
 | Web (49 TC) | `npm test`, 2 lượt liên tiếp | 75 test, không có test đỏ ngoài dự kiến |

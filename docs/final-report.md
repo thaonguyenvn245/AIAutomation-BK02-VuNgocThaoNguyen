@@ -13,6 +13,7 @@ API, Web, E2E (`npm test`) và Android (`npm run test:mobile`) chạy thành hai
 | Android | 1 | 08:37 | 24 | 23 | 0 | 1 | 0 | 9.5 phút | 1 |
 | Android | 2 | 08:46 | 24 | 23 | 0 | 1 | 0 | 9.5 phút | 1 |
 
+- **Học viên chạy lại** `npm test` lúc 09:32 (không gồm Android): 158 test trong 1,5 phút, số đạt, lệch và lỗi đã biết giống hai lượt trên.
 - **Pass rate:** 152/152 test, không tính lỗi dự kiến. Trên toàn bộ: 152/182 test, 98/121 TC đạt đúng Expected gốc.
 - **Lỗi dự kiến:** test đang fail đúng triệu chứng đã ghi, assert giữ nguyên. Gồm lỗi đã biết (TC_080, TC_131, TC_141) và 20 TC lệch ở mục 4.
 - Không retry, không skip.
