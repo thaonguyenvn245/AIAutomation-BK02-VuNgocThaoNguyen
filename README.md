@@ -12,13 +12,27 @@ Kiểm thử tự động API, Web, Android và E2E cho [AnhTester Book](https:/
 | Android | 17 TC (16 High, 1 Critical) | USER |
 | E2E | 2 kịch bản | API → Web → Android, và API → Web |
 
-**Số liệu lượt chạy gần nhất (01-01-2027):** 182 test, đạt 182/182 trong khoảng 10 phút, 2 lượt liên tiếp. 3 test là lỗi dự kiến (TC 080, 131, 141). Không retry, không skip.
+**Số liệu lượt chạy gần nhất (01-01-2027), 2 lượt liên tiếp cho kết quả như nhau:**
+
+| | Test | TC |
+|---|---:|---:|
+| Tổng | 182 | 121 |
+| Đạt đúng Expected gốc | 152 | 98 |
+| App lệch Expected gốc, chờ xác nhận ([danh sách](docs/reviews/2027-01-01-review-testcases.md)) | 27 | 20 |
+| `@KnownBug` còn lỗi (TC 080, 131, 141) | 3 | 3 |
+| Đỏ ngoài dự kiến, chập chờn, skip | 0 | 0 |
+
+**Pass rate: 152/152 (100%)** khi không tính lỗi dự kiến. Tính trên toàn bộ test: 152/182 (84%). Thời gian: API, Web, E2E khoảng 2–3 phút; Android khoảng 10 phút.
 
 ![Report Allure](docs/images/allure-report.png)
 
+Ảnh gộp lượt API, Web, E2E và lượt Android. Allure đếm cả lỗi dự kiến là "Passed", nên số 182 trong ảnh gồm 30 test không đạt Expected gốc ở bảng trên.
+
 Kết quả và giới hạn: [docs/final-report.md](docs/final-report.md) · Truy vết: [REQ → TC → script → kết quả](docs/traceability/_book-api/traceability_matrix.md) · Bug: [docs/bugs](docs/bugs/_book-api/README.md)
 
-Thêm: [TC chọn và loại](docs/automation-case-selection.md) · [Review code](docs/reviews/2027-01-01-review-code.md) · [Bảo trì](docs/maintenance/2027-01-01-bao-tri.md) · [Đã chỉnh bộ Skills](.claude/CUSTOMIZATION.md)
+RTM module: [AUTH](docs/traceability/_book-api/auth/traceability_matrix_auth.md) · [USER](docs/traceability/_book-api/user/traceability_matrix_user.md)
+
+Thêm: [TC chọn và loại](docs/automation-case-selection.md) · [Review bộ TC: 20 TC lệch bản gốc](docs/reviews/2027-01-01-review-testcases.md) · [Khảo sát Appium MCP](docs/mobile-survey-appium-mcp.md) · [Review code](docs/reviews/2027-01-01-review-code.md) · [Bảo trì](docs/maintenance/2027-01-01-bao-tri.md) · [Đã chỉnh bộ Skills](.claude/CUSTOMIZATION.md)
 
 ## Cần có trước
 - Node.js 22 trở lên và npm
@@ -86,18 +100,18 @@ reports/        Mọi output khi chạy, không commit
 
 ## AI sinh gì, đã kiểm và sửa gì
 
-AI dùng: Claude Code. Cột "AI tự kiểm, sửa" là việc AI làm. Cột "Học viên" chỉ ghi việc học viên thật sự đã làm, "chưa ghi" nghĩa là chưa có.
+AI dùng: Claude Code. Cột "AI tự kiểm, sửa" là việc AI làm. Cột "Học viên" ghi việc học viên đã giao và quyết định trong quá trình làm, chưa phải là học viên tự chạy lại để kiểm kết quả.
 
-| Chặng | AI sinh | AI tự kiểm, sửa | Học viên kiểm, sửa |
+| Chặng | AI sinh | AI tự kiểm, sửa | Học viên giao việc, quyết định |
 |---|---|---|---|
-| 0. Bộ kit | `CLAUDE.md`, rules, commands, skill | Viết lại theo Playwright TS và app Book, ghi ở `.claude/CUSTOMIZATION.md` | chưa ghi |
-| 1. Memories | 13 file kiến thức | Cập nhật theo lỗi gặp thật | chưa ghi |
-| 2. Chọn case | Danh sách TC chọn và loại | Đối chiếu để mọi TC trong gói đều được tính | chưa ghi |
+| 0. Bộ kit | `CLAUDE.md`, rules, commands, skill | Viết lại theo Playwright TS và app Book, ghi ở `.claude/CUSTOMIZATION.md` | Gửi yêu cầu chặng này của đề, yêu cầu bổ sung phần thiếu |
+| 1. Memories | 13 file kiến thức | Cập nhật theo lỗi gặp thật | Gửi yêu cầu chặng này của đề, yêu cầu bổ sung phần thiếu |
+| 2. Chọn case | Danh sách TC chọn và loại | Đối chiếu để mọi TC trong gói đều được tính | Yêu cầu làm sau khi hỏi mức điểm từng chặng |
 | 3. Framework | Client API, Page/Screen Object, fixture | Phát hiện lộ token và mật khẩu test trong report, đã che | Đối chiếu repo với cấu trúc nộp bài, phát hiện thiếu nhiều mục, yêu cầu làm lại |
-| 4. Script | Test API, Web, Android, E2E | Khảo sát trang và app thật. Đổi assert của 20 TC theo hành vi hiện hành, có ghi kỳ vọng gốc. Bỏ mã TC tự đặt | Đặt mã dữ liệu `Nguyen01`/`Nguyen02`, yêu cầu xem file và dòng đã đổi; yêu cầu làm đủ Android |
-| 5. Review code | Báo cáo review | Bắt được `TC_160` sai luồng, một assert ở `TC_137` có thể đạt giả | chưa ghi |
-| 6. Chạy, xử lý đỏ | Phân tích lỗi, bug report | Tìm ra Dashboard làm server quá tải, giảm tải thay vì bật retry. Máy ngủ làm test Android đỏ giả | chưa ghi |
-| 7. Bảo trì | Ghi chú trước/sau | Lấy từ hai thay đổi xảy ra thật | chưa ghi |
-| 8. Report, CI | Allure, GitHub Actions | Sửa link bug bị đảo, kiểm CI xanh | Đổi tên repo đúng quy ước |
-| 9. Truy vết | RTM sinh tự động | Kiểm không có REQ bị đứt. Chưa cập nhật 3 RTM module được cấp | chưa ghi |
+| 4. Script | Test API, Web, Android, E2E | Khảo sát trang và app thật, kiểm lại locator Android bằng Appium MCP sau khi viết script. Bỏ mã TC tự đặt. Từng đổi assert của 20 TC theo app, sau đó trả về Expected gốc | Đặt mã `Nguyen01`/`Nguyen02`, yêu cầu xem dòng đã đổi, yêu cầu làm Android, yêu cầu bổ sung Appium MCP nếu đề có ghi, **yêu cầu trả 20 TC về Expected gốc theo quy định của đề** |
+| 5. Review code | Báo cáo review | Bắt được `TC_160` sai luồng, một assert ở `TC_137` có thể đạt giả | Yêu cầu làm chặng này sau khi hỏi mức điểm |
+| 6. Chạy, xử lý đỏ | Phân tích lỗi, bug report | Tìm ra Dashboard làm server quá tải, giảm tải thay vì bật retry. Máy ngủ làm test Android đỏ giả. Sửa lỗi chập chờn khi mở app Android (`resetApp()`) | Hỏi lý do lượt chạy lâu |
+| 7. Bảo trì | Ghi chú trước/sau | Lấy từ hai thay đổi xảy ra thật | Yêu cầu làm chặng này sau khi hỏi mức điểm |
+| 8. Report, CI | Allure, GitHub Actions | Sửa link bug bị đảo, kiểm CI xanh | Tạo repo trên GitHub, đổi tên đúng quy ước, yêu cầu push |
+| 9. Truy vết | RTM sinh tự động, cột Automation Script | Kiểm không có REQ bị đứt, không đổi cột gốc. Đã cập nhật RTM module AUTH và USER; BOOK ngoài gói | Đối chiếu yêu cầu chuỗi truy vết của đề |
 | 10. Trình bày | README, báo cáo | Lấy số liệu từ hai lượt chạy thật | Đưa yêu cầu và thang điểm của đề để đối chiếu lại |

@@ -1,15 +1,23 @@
 # Báo cáo tổng kết BK02
 
-Số liệu lấy từ hai lượt chạy liên tiếp trên máy, gồm cả Android trên emulator (`npm run test:all`). Truy vết từng TC: [traceability_matrix.md](traceability/_book-api/traceability_matrix.md).
+Số liệu lấy từ các lượt chạy thật trên máy ngày 01-01-2027, Android chạy trên emulator. Truy vết từng TC: [traceability_matrix.md](traceability/_book-api/traceability_matrix.md).
 
 ## 1. Hai lượt chạy liên tiếp
 
-| Lượt | Bắt đầu (+07) | Đạt | API · Web · E2E · Android | Thời gian | Test chạy cùng lúc, tối đa | Riêng API | Lỗi dự kiến |
-|---|---|---|---|---|---:|---:|---|
-| 1 | 01-01-2027 06:50 | 182/182 | 82 · 75 · 1 · 24 | 9.9 phút | 5 | 3 | TC_080, TC_131, TC_141 |
-| 2 | 01-01-2027 07:00 | 182/182 | 82 · 75 · 1 · 24 | 10.6 phút | 5 | 3 | TC_080, TC_131, TC_141 |
+API, Web, E2E (`npm test`) và Android (`npm run test:mobile`) chạy thành hai đợt riêng, mỗi đợt 2 lượt liên tiếp. RTM và report Allure gộp từ lượt 2 của mỗi đợt.
 
-Không retry, không skip. "Lỗi dự kiến" là test đang fail đúng triệu chứng của bug đã ghi, assert giữ nguyên.
+| Đợt | Lượt | Bắt đầu (+07) | Test | Đạt | Lệch TC gốc | Lỗi đã biết | Đỏ ngoài dự kiến | Thời gian | Chạy cùng lúc, tối đa |
+|---|---|---|---:|---:|---:|---:|---:|---|---|
+| API · Web · E2E | 1 | 07:53 | 158 | 129 | 27 | 2 | 0 | 2.0 phút | 5, riêng API 3 |
+| API · Web · E2E | 2 | 07:55 | 158 | 129 | 27 | 2 | 0 | 2.7 phút | 5, riêng API 3 |
+| Android | 1 | 08:37 | 24 | 23 | 0 | 1 | 0 | 9.5 phút | 1 |
+| Android | 2 | 08:46 | 24 | 23 | 0 | 1 | 0 | 9.5 phút | 1 |
+
+- **Pass rate:** 152/152 test, không tính lỗi dự kiến. Trên toàn bộ: 152/182 test, 98/121 TC đạt đúng Expected gốc.
+- **Lỗi dự kiến:** test đang fail đúng triệu chứng đã ghi, assert giữ nguyên. Gồm lỗi đã biết (TC_080, TC_131, TC_141) và 20 TC lệch ở mục 4.
+- Không retry, không skip.
+
+**Lượt Android đỏ trước đó:** lúc 08:01 và 08:13, hai lượt có test đỏ hoặc treo ở bước mở app (`BK_USER_TC_130`, `134`, `140`, `159`). Nguyên nhân là framework xoá dữ liệu khi app chưa đóng hẳn, Android giết nhầm tiến trình vừa mở. Đã sửa ở `resetApp()` trong [mobile.fixture.ts](../src/fixtures/mobile.fixture.ts), không đổi assert. Hai lượt trong bảng chạy sau khi sửa. Chi tiết: [lỗi đã gặp](../memories/framework/loi-da-gap-va-cach-sua.md).
 
 ## 2. Đối chiếu yêu cầu
 
@@ -31,32 +39,11 @@ Không retry, không skip. "Lỗi dự kiến" là test đang fail đúng triệ
 - **Còn lỗi:** `BK_USER_TC_141` ([bug](bugs/_book-api/user/mobile/BUG_user_1798740004_TC141.md), Android), `BK_AUTH_TC_080` ([bug](bugs/_book-api/auth/api/BUG_auth_1798740001_TC080.md)) và `BK_AUTH_TC_131` ([bug](bugs/_book-api/auth/web/BUG_auth_1798740002_TC131.md)).
 - **Không còn tái hiện, test đạt thật:** `062`, `075` (F-19, [bug](bugs/_book-api/auth/api/BUG_auth_1798740003_TC062.md)), `090`, `098`, `099`, `102`, `103`, `104`, `154`, `176`, `183`, `190`. Xem [danh mục bug](bugs/_book-api/README.md).
 
-## 4. TC có kỳ vọng khác TC gốc
+## 4. TC lệch bản gốc
 
-20 TC API và Web được kiểm theo hành vi hiện hành, vì ứng dụng đã đổi sau khi bộ TC được viết. Các TC này **không** đạt theo kỳ vọng nguyên bản, và cần người phụ trách bộ TC xác nhận.
+20 TC API và Web giữ đúng Expected gốc nhưng app trả khác, vì ứng dụng đã đổi sau khi bộ TC được viết. Các TC này **không đạt**: test được đánh dấu lỗi dự kiến và không tính vào pass rate. Từng TC, Expected gốc và hành vi hiện nay: [báo cáo review](reviews/2027-01-01-review-testcases.md). Cần người phụ trách bộ TC xác nhận.
 
-| TC | Nền tảng | Kỳ vọng gốc | Kiểm hiện nay |
-|---|---|---|---|
-| `BK_AUTH_TC_073` | API | 400 `Invalid password.` | 401 `Invalid email or password.` |
-| `BK_AUTH_TC_074` | API | 404 `User not found.` | 401 `Invalid email or password.` |
-| `BK_AUTH_TC_081` | API | 400 `Invalid password.` hoặc 422 | 401 `Invalid email or password.` hoặc 422 |
-| `BK_AUTH_TC_088` | API | 401, body `{}` | 401, body có `msg` |
-| `BK_AUTH_TC_089` | API | 401, body `{}` | 401, body có `msg` |
-| `BK_AUTH_TC_095` | API | 401 `Unauthorized` | 401, spec không cố định câu chữ của `msg` |
-| `BK_AUTH_TC_097` | API | 401 `User no longer exists` | 401, spec không cố định câu chữ của `msg` |
-| `BK_AUTH_TC_104` | API | 400 `Invalid password.` | 401 `Invalid email or password.` |
-| `BK_AUTH_TC_114` | WEB | menu `Home` · `Profile` · `Settings` | có thêm `My orders` (chức năng đặt hàng) |
-| `BK_AUTH_TC_122` | WEB | toast `Invalid password.` | toast `Invalid email or password.` |
-| `BK_AUTH_TC_123` | WEB | toast `User not found.` | toast `Invalid email or password.` |
-| `BK_AUTH_TC_139` | WEB | toast `Invalid password.` | toast `Invalid email or password.` |
-| `BK_AUTH_TC_145` | WEB | Division `Cao Bằng` | `Tỉnh Cao Bằng` |
-| `BK_AUTH_TC_148` | WEB | `Name is required.` khi chỉ có khoảng trắng | `Name must not be blank.` |
-| `BK_AUTH_TC_178` | WEB | `Name is required.` khi chỉ có khoảng trắng | `Name must not be blank.` |
-| `BK_AUTH_TC_182` | WEB | toast `Invalid data.` | toast `Old password is incorrect.` (400) |
-| `BK_AUTH_TC_185` | WEB | toast `Invalid password.` | toast `Invalid email or password.` |
-| `BK_AUTH_TC_188` | WEB | thông báo `Email already exists.` | dưới ô Email: `Email is already in use.` |
-| `BK_USER_TC_076` | API | 200, B sửa được A | 403, chỉ chủ tài khoản được sửa |
-| `BK_USER_TC_081` | API | 200, B xoá được A | 403, chỉ chủ tài khoản được xoá |
+Ở những TC này, phần sau assertion bị lệch không được kiểm. Rõ nhất là `BK_AUTH_TC_145`.
 
 ## 5. Giới hạn
 
