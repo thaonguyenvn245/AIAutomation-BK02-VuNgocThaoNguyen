@@ -1,6 +1,6 @@
 # Ma trận truy vết BK02: REQ → TC → script → kết quả
 
-> Sinh bằng `npm run rtm` từ `reports/results.json`, không sửa tay. Lượt chạy: 01-01-2027, 2027-01-01T00:55:19.372Z, 182 test, 121 TC ID, 0 TC FAIL.
+> Sinh bằng `npm run rtm` từ `reports/results.json`, không sửa tay. Lượt chạy: 01-01-2027, 2027-01-01T15:09:15.966Z, 184 test, 123 TC ID, 0 TC FAIL.
 
 - **✅ PASS**: đạt. **🐞 Lỗi đã biết**: test đang fail đúng triệu chứng của bug đã ghi, không sửa assert.
 - **⚠️ Lệch TC gốc**: app trả khác Expected của TC. Assert giữ đúng Expected gốc, test được tính là lỗi dự kiến, không tính vào pass rate. Chi tiết: [báo cáo review](../../reviews/2027-01-01-review-testcases.md).
@@ -11,7 +11,7 @@
 |---|---:|---:|---:|
 | API | 55/107 | 6/8 | 41/67 |
 | Web | 49/135 | 8/13 | 37/61 |
-| Android | 17/128 | 1/9 | 16/61 |
+| Android | 19/128 | 3/9 | 16/61 |
 
 Android chạy trên emulator ở máy cá nhân, không chạy trên CI.
 
@@ -145,6 +145,8 @@ Android chạy trên emulator ở máy cá nhân, không chạy trên CI.
 | REQ-BK-USER-23 | Menu của dòng người khác cho Edit và Delete | [BK_USER_TC_145](../../testcases/_book-api/user/mobile/parts/part_01_mobile_danh_sach.md) | Android | High | [user-list.spec.ts](../../../src/tests/mobile/user/user-list.spec.ts) | ✅ PASS | — |
 | REQ-BK-USER-01 | Không cần đăng nhập vẫn xem được danh sách người dùng | [BK_USER_TC_150](../../testcases/_book-api/user/mobile/parts/part_01_mobile_danh_sach.md) | Android | High | [user-list.spec.ts](../../../src/tests/mobile/user/user-list.spec.ts) | ✅ PASS | — |
 | REQ-BK-USER-19 | Khách không có nút tạo và nút thao tác dòng | [BK_USER_TC_151](../../testcases/_book-api/user/mobile/parts/part_01_mobile_danh_sach.md) | Android | High | [user-list.spec.ts](../../../src/tests/mobile/user/user-list.spec.ts) | ✅ PASS | — |
+| REQ-BK-USER-129 | Update user trên Android lưu thành công | [BK_USER_TC_152](../../testcases/_book-api/user/mobile/parts/part_02_mobile_them_sua_xoa.md) | Android | Critical | [user-dialog.spec.ts](../../../src/tests/mobile/user/user-dialog.spec.ts) | 🐞 Lỗi đã biết | [REQ-BK-USER-129 (còn lỗi)](../../bugs/_book-api/README.md) |
+| REQ-BK-USER-42 | Xác nhận xoá gỡ người dùng khỏi danh sách | [BK_USER_TC_153](../../testcases/_book-api/user/mobile/parts/part_02_mobile_them_sua_xoa.md) | Android | Critical | [user-list.spec.ts](../../../src/tests/mobile/user/user-list.spec.ts) | ⚠️ Lệch TC gốc | — |
 | REQ-BK-USER-32 | Add user: mật khẩu xác nhận phải khớp | [BK_USER_TC_157](../../testcases/_book-api/user/mobile/parts/part_02_mobile_them_sua_xoa.md) | Android | High | [user-dialog.spec.ts](../../../src/tests/mobile/user/user-dialog.spec.ts) | ✅ PASS | — |
 | REQ-BK-USER-33 | Email đã tồn tại bị từ chối khi tạo người dùng | [BK_USER_TC_158](../../testcases/_book-api/user/mobile/parts/part_02_mobile_them_sua_xoa.md) | Android | High | [user-dialog.spec.ts](../../../src/tests/mobile/user/user-dialog.spec.ts) | ✅ PASS (2 biến thể) | — |
 | REQ-BK-USER-34 | Tạo người dùng thành công | [BK_USER_TC_159](../../testcases/_book-api/user/mobile/parts/part_02_mobile_them_sua_xoa.md) | Android | Critical | [user-dialog.spec.ts](../../../src/tests/mobile/user/user-dialog.spec.ts) | ✅ PASS | — |

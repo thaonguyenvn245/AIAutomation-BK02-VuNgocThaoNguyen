@@ -17,7 +17,7 @@ Riêng API AUTH chọn cả TC Medium vì chi phí thấp.
 |---|---:|---|
 | API AUTH | 50 | `BK_AUTH_TC_059`–`108`, toàn bộ |
 | Web AUTH | 49 | Toàn bộ 37 High, 8/9 Critical, và 4 TC `@KnownBug` Medium: `131`, `176`, `183`, `190` |
-| Android USER | 17 | `BK_USER_TC_108`, `116`, `121`, `130`, `134`, `135`, `136`, `140`, `141`, `144`, `145`, `150`, `151`, `157`, `158`, `159`, `160` |
+| Android USER | 19 | `BK_USER_TC_108`, `116`, `121`, `130`, `134`, `135`, `136`, `140`, `141`, `144`, `145`, `150`, `151`, `152`, `153`, `157`, `158`, `159`, `160` |
 | API USER | 5 | `BK_USER_TC_076`, `081`, `098`, `101`, `102`: quyền sở hữu giữa hai tài khoản, bổ sung ngoài gói |
 
 ## Loại: bị chặn
@@ -26,8 +26,9 @@ Riêng API AUTH chọn cả TC Medium vì chi phí thấp.
 |---|---|
 | `BK_AUTH_TC_134`, `135` | Cần tài khoản bị khoá. Tài khoản khoá không đăng nhập được, mà server chỉ cho chủ tài khoản tự xoá, nên sẽ để lại rác vĩnh viễn trên demo |
 | `BK_USER_TC_155` | Cùng lý do: test này khoá một tài khoản |
-| `BK_USER_TC_152`, `153` | TC sửa và xoá tài khoản **của người khác**. Server nay trả 403 cho cả hai, nên kỳ vọng của TC không còn đạt được dù app có sửa lỗi hay không. Cần người phụ trách bộ TC chốt lại |
 | `BK_USER_TC_139` | `@KnownBug` về giới hạn độ dài Name. Hành vi server đã đổi (chặn từ 192 ký tự), cần chốt lại triệu chứng lỗi trên app trước khi đánh dấu |
+
+`BK_USER_TC_152`, `153` ban đầu bị loại vì server không cho sửa, xoá tài khoản của người khác. Đã bổ sung: `152` còn đúng lỗi `REQ-BK-USER-129` (`@KnownBug`), `153` lệch Expected gốc.
 
 ## Loại: cần quan sát bằng mắt hoặc điều khiển thiết bị
 

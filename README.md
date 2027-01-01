@@ -9,30 +9,30 @@ Kiểm thử tự động API, Web, Android và E2E cho [AnhTester Book](https:/
 |---|---|---|
 | API | 55 TC (41 High, 6 Critical) | AUTH và quyền sở hữu tài khoản ở USER |
 | Web | 49 TC (37 High, 8 Critical) | AUTH |
-| Android | 17 TC (16 High, 1 Critical) | USER |
+| Android | 19 TC (16 High, 3 Critical) | USER |
 | E2E | 2 kịch bản | API → Web → Android, và API → Web |
 
 **Số liệu lượt chạy gần nhất (01-01-2027), 2 lượt liên tiếp cho kết quả như nhau:**
 
 | | Test | TC |
 |---|---:|---:|
-| Tổng | 182 | 121 |
+| Tổng | 184 | 123 |
 | Đạt đúng Expected gốc | 152 | 98 |
-| App lệch Expected gốc, chờ xác nhận ([danh sách](docs/reviews/2027-01-01-review-testcases.md)) | 27 | 20 |
-| `@KnownBug` còn lỗi (TC 080, 131, 141) | 3 | 3 |
+| App lệch Expected gốc, chờ xác nhận ([danh sách](docs/reviews/2027-01-01-review-testcases.md)) | 28 | 21 |
+| `@KnownBug` còn lỗi (TC 080, 131, 141, 152) | 4 | 4 |
 | Đỏ ngoài dự kiến, chập chờn, skip | 0 | 0 |
 
-**Pass rate: 152/152 (100%)** khi không tính lỗi dự kiến. Tính trên toàn bộ test: 152/182 (84%). Thời gian: API, Web, E2E khoảng 2–3 phút; Android khoảng 10 phút.
+**Pass rate: 152/152 (100%)** khi không tính lỗi dự kiến. Tính trên toàn bộ test: 152/184 (83%). Thời gian: API, Web, E2E khoảng 2–3 phút; cả bộ có Android khoảng 11 phút.
 
 ![Report Allure](docs/images/allure-report.png)
 
-Ảnh gộp lượt API, Web, E2E và lượt Android. Allure đếm cả lỗi dự kiến là "Passed", nên số 182 trong ảnh gồm 30 test không đạt Expected gốc ở bảng trên.
+Ảnh của lượt chạy đủ bộ lúc 22:09 (`npm run test:all`). Allure đếm cả lỗi dự kiến là "Passed", nên số 184 trong ảnh gồm 32 test không đạt Expected gốc ở bảng trên.
 
 Kết quả và giới hạn: [docs/final-report.md](docs/final-report.md) · Truy vết: [REQ → TC → script → kết quả](docs/traceability/_book-api/traceability_matrix.md) · Bug: [docs/bugs](docs/bugs/_book-api/README.md)
 
 RTM module: [AUTH](docs/traceability/_book-api/auth/traceability_matrix_auth.md) · [USER](docs/traceability/_book-api/user/traceability_matrix_user.md)
 
-Thêm: [TC chọn và loại](docs/automation-case-selection.md) · [Review bộ TC: 20 TC lệch bản gốc](docs/reviews/2027-01-01-review-testcases.md) · [Khảo sát Appium MCP](docs/mobile-survey-appium-mcp.md) · [Review code](docs/reviews/2027-01-01-review-code.md) · [Bảo trì](docs/maintenance/2027-01-01-bao-tri.md) · [Đã chỉnh bộ Skills](.claude/CUSTOMIZATION.md)
+Thêm: [TC chọn và loại](docs/automation-case-selection.md) · [Review bộ TC: 21 TC lệch bản gốc](docs/reviews/2027-01-01-review-testcases.md) · [Khảo sát Appium MCP](docs/mobile-survey-appium-mcp.md) · [Review code](docs/reviews/2027-01-01-review-code.md) · [Bảo trì](docs/maintenance/2027-01-01-bao-tri.md) · [Đã chỉnh bộ Skills](.claude/CUSTOMIZATION.md)
 
 ## Cần có trước
 - Node.js 22 trở lên và npm
@@ -91,7 +91,7 @@ reports/        Mọi output khi chạy, không commit
 - Locator chỉ nằm trong Page Object, theo thứ tự `getByRole` → `getByLabel` → `getByTestId`.
 - Mỗi test gồm các bước Arrange / Act / Assert, tên tiếng Việt.
 - Không hard sleep, không retry, không dùng chung tài khoản giữa các test.
-- Dữ liệu test mang tên `BK02_Nguyen01_<lượt chạy>_<nhãn>_<ngẫu nhiên>` và được xoá sau từng test.
+- Dữ liệu test mang tên `Nguyen01_a` (tài khoản A) hoặc `Nguyen02_b` (tài khoản B). Email kèm mã chống trùng, VD `nguyen01_a_k7q2x9f3a@auto.test`. Dữ liệu được xoá sau từng test.
 - Lỗi đã biết: `knownBug()` giữ nguyên assert, chỉ đánh dấu lỗi dự kiến khi đúng triệu chứng, và gắn link bug.
 
 ## Tôn trọng demo dùng chung
@@ -108,13 +108,13 @@ reports/        Mọi output khi chạy, không commit
 | API (55 TC) | `npm test`, 2 lượt liên tiếp, 3 luồng | 82 test, không có test đỏ ngoài dự kiến |
 | Web (49 TC) | `npm test`, 2 lượt liên tiếp | 75 test, không có test đỏ ngoài dự kiến |
 | E2E API → Web | `npm test`, 2 lượt liên tiếp | 1 test, đạt |
-| Android (17 TC) và E2E ba nền tảng | `npm run test:mobile`, 2 lượt liên tiếp trên emulator Android 14 | 24 test, không có test đỏ ngoài dự kiến |
+| Android (19 TC) và E2E ba nền tảng | `npm run test:mobile`, 2 lượt liên tiếp trên emulator Android 14 | 26 test, không có test đỏ ngoài dự kiến |
 | Lỗi chập chờn khi mở app Android | So cách mở app cũ và mới qua Appium, đếm trong logcat | Trước 5/5 lần có nguy cơ, sau 0/8. Hai lượt chạy sau đó không gặp |
 | Locator Android | Appium MCP | [26 locator đều đúng](docs/mobile-survey-appium-mcp.md) |
-| 20 TC lệch bản gốc | Assert theo Expected gốc | App trả khác, [chờ xác nhận](docs/reviews/2027-01-01-review-testcases.md) |
-| `@KnownBug` | Assert theo Expected gốc | TC 080, 131, 141 còn lỗi, [có bug report](docs/bugs/_book-api/README.md) |
+| 21 TC lệch bản gốc | Assert theo Expected gốc | App trả khác, [chờ xác nhận](docs/reviews/2027-01-01-review-testcases.md) |
+| `@KnownBug` | Assert theo Expected gốc | TC 080, 131, 141, 152 còn lỗi, [có bug report](docs/bugs/_book-api/README.md) |
 | Dữ liệu test còn sót | `npm run cleanup -- --check` | 0 người dùng, 0 sách |
-| Truy vết REQ → TC → kết quả | `npm run rtm` | 121 TC, 130 cặp REQ-TC, không đứt |
+| Truy vết REQ → TC → kết quả | `npm run rtm` | 123 TC, 132 cặp REQ-TC, không đứt |
 | Report Allure | `npm run report:generate` | Tạo được, có ảnh ở đầu trang |
 | Mật khẩu, token trong repo | Quét nội dung thay đổi trước khi push | Chỉ có mật khẩu mẫu nằm sẵn trong bộ TC được cấp |
 | CI GitHub Actions | Push lên `main` | [Xanh, report tải được](https://github.com/thaonguyenvn245/AIAutomation-BK02-VuNgocThaoNguyen/actions/runs/53072440945) |

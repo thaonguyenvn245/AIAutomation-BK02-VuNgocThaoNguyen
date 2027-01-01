@@ -1,6 +1,6 @@
 # Ma Trận Truy Vết (RTM) — Người dùng (`USER`) · hệ thống Book
 
-> **Tóm tắt:** 131/131 REQ đã có TC (100%) · **22/160 TC có script automation** · **lần chạy cuối 01-01-2027** · 15 TC `@KnownBug` chờ Dev sửa lỗi
+> **Tóm tắt:** 131/131 REQ đã có TC (100%) · **24/160 TC có script automation** · **lần chạy cuối 01-01-2027** · 15 TC `@KnownBug` chờ Dev sửa lỗi
 
 | Thông tin | Nội dung |
 |---|---|
@@ -18,17 +18,17 @@
 | Platform Coverage · Web | `▰▰▰▰▰▰▰▰▰▰` | 42/42 cặp REQ × nền tảng (100%) |
 | Platform Coverage · API | `▰▰▰▰▰▰▰▰▰▰` | 81/81 cặp REQ × nền tảng (100%) |
 | Platform Coverage · Android | `▰▰▰▰▰▰▰▰▰▰` | 50/50 cặp REQ × nền tảng (100%) |
-| Automation Coverage | `▰▱▱▱▱▱▱▱▱▱` | **22/160** TC (14%) |
+| Automation Coverage | `▰▱▱▱▱▱▱▱▱▱` | **24/160** TC (15%) |
 
 **Phân bổ REQ theo trạng thái:**
 
 | ✅ Đã automate | 🟣 Automate một phần | 🟡 Thủ công | 🟠 Chỉ checklist | 🔴 Chưa có TC | ⏭️ Loại trừ |
 |:-:|:-:|:-:|:-:|:-:|:-:|
-| 8 | 16 | 107 | 0 | 0 | 0 |
+| 8 | 18 | 105 | 0 | 0 | 0 |
 
 ## 2. Việc cần làm
 
-1. ▶️ **138 TC chưa có script**, chưa chạy trong gói BK02. Lý do loại: [automation-case-selection.md](../../../automation-case-selection.md)
+1. ▶️ **136 TC chưa có script**, chưa chạy trong gói BK02. Lý do loại: [automation-case-selection.md](../../../automation-case-selection.md)
 2. 🟡 **Xử lý TC lệch bản gốc:** [báo cáo review](../../../reviews/2027-01-01-review-testcases.md)
 
 ## 3. Ma trận chi tiết
@@ -118,7 +118,7 @@
 | REQ-BK-USER-38 | Để trống mật khẩu khi cập nhật thì mật khẩu không đổi | Web · API | BK_USER_TC_041, BK_USER_TC_072 | 🟡 Thủ công | — |
 | REQ-BK-USER-39 | Tắt Active for login đánh dấu người dùng Inactive | Web | BK_USER_TC_042, BK_USER_TC_049 | 🟡 Thủ công | — |
 | REQ-BK-USER-40 | Bật lại Active for login cho đăng nhập lại | Web | BK_USER_TC_043, BK_USER_TC_049 | 🟡 Thủ công | — |
-| REQ-BK-USER-129 | Update user trên Android lưu thành công | Android | BK_USER_TC_152, BK_USER_TC_155 | 🟡 Thủ công | — |
+| REQ-BK-USER-129 | Update user trên Android lưu thành công | Android | BK_USER_TC_152, BK_USER_TC_155 | 🟣 Automate một phần (1/2 TC) | [TC_152](../../../../src/tests/mobile/user/user-dialog.spec.ts) 🐞 Lỗi đã biết |
 
 ### 3.6. Xoá người dùng (STORY-BK-USER-06)
 
@@ -127,7 +127,7 @@
 | REQ ID | Yêu cầu | Nền tảng | TC IDs | Trạng thái | Automation: script và kết quả lần chạy cuối |
 |---|---|---|---|---|---|
 | REQ-BK-USER-41 | Xoá cần xác nhận | Web · Android | BK_USER_TC_014, BK_USER_TC_044, BK_USER_TC_117 | 🟡 Thủ công | — |
-| REQ-BK-USER-42 | Xác nhận xoá gỡ người dùng khỏi danh sách | Web · Android | BK_USER_TC_015, BK_USER_TC_049, BK_USER_TC_153 | 🟡 Thủ công | — |
+| REQ-BK-USER-42 | Xác nhận xoá gỡ người dùng khỏi danh sách | Web · Android | BK_USER_TC_015, BK_USER_TC_049, BK_USER_TC_153 | 🟣 Automate một phần (1/3 TC) | [TC_153](../../../../src/tests/mobile/user/user-list.spec.ts) ⚠️ Lệch TC gốc |
 
 ### 3.7. Danh sách · tìm kiếm · sắp xếp · phân trang — API (STORY-BK-USER-07)
 
@@ -269,8 +269,8 @@
 | BK_USER_TC_051 | API | Critical | Yes | — | Chưa |
 | BK_USER_TC_057 | API | Critical | Yes | — | Chưa |
 | BK_USER_TC_117 | Android | Critical | Yes | — | Chưa |
-| BK_USER_TC_152 | Android | Critical | Yes | `@KnownBug` | Chưa |
-| BK_USER_TC_153 | Android | Critical | Yes | — | Chưa |
+| BK_USER_TC_152 | Android | Critical | Yes | `@KnownBug` | [TC_152](../../../../src/tests/mobile/user/user-dialog.spec.ts) 🐞 Lỗi đã biết |
+| BK_USER_TC_153 | Android | Critical | Yes | — | [TC_153](../../../../src/tests/mobile/user/user-list.spec.ts) ⚠️ Lệch TC gốc |
 | BK_USER_TC_159 | Android | Critical | Yes | `@NeedsVerify` | [TC_159](../../../../src/tests/mobile/user/user-dialog.spec.ts) ✅ PASS |
 | BK_USER_TC_001 | Web | High | Yes | — | Chưa |
 | BK_USER_TC_002 | Web | High | Yes | — | Chưa |

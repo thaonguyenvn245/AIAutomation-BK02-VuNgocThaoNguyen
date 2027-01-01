@@ -26,5 +26,14 @@ Theo đề: **không sửa Expected của bộ TC được cấp, không sửa a
 | `BK_AUTH_TC_188` | `Email already exists.` | `Email is already in use.` | Cần chốt câu chữ |
 | `BK_USER_TC_076` | B sửa được người dùng do A tạo, 200 | 403 | Cập nhật TC: server đã thêm kiểm quyền sở hữu |
 | `BK_USER_TC_081` | B xoá được người dùng do A tạo, 200 | 403 | Cập nhật TC |
+| `BK_USER_TC_153` | Android: xoá được người dùng khác, bảng `No Data` | Thông báo `You can only delete your own account.`, người dùng vẫn còn | Cập nhật TC: cùng quy tắc quyền sở hữu với `081` |
 
-TC `@KnownBug` đang còn lỗi (`BK_AUTH_TC_080`, `131`, `BK_USER_TC_141`) xem [danh mục bug](../bugs/_book-api/README.md).
+TC `@KnownBug` đang còn lỗi (`BK_AUTH_TC_080`, `131`, `BK_USER_TC_141`, `152`) xem [danh mục bug](../bugs/_book-api/README.md).
+
+## Evidence
+
+`BK_USER_TC_153`: Account A xoá Account B trên app, người dùng vẫn còn trong danh sách.
+
+![Chỉ xoá được tài khoản của chính mình](evidence/TC153_chi_xoa_duoc_chinh_minh.png)
+
+Ảnh của các TC Web và response của các TC API nằm trong report Allure của từng lượt chạy.

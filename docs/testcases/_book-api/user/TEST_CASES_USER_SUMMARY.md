@@ -593,7 +593,7 @@ Phủ một phần: **Active → (đã xoá)** TC_153 · **Active → Inactive**
 
 | Nền tảng | Tổng TC | Đã tự động | Không chọn | ✅ PASS | ⚠️ Lệch TC gốc | 🐞 Lỗi đã biết | ❌ FAIL |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Android | 53 | 17 | 36 | 16 | 0 | 1 | 0 |
+| Android | 53 | 19 | 34 | 16 | 1 | 2 | 0 |
 | API | 57 | 5 | 52 | 3 | 2 | 0 | 0 |
 | Web | 50 | 0 | 50 | 0 | 0 | 0 | 0 |
 

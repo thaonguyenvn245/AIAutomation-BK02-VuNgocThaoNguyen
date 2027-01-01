@@ -1,8 +1,8 @@
 # Nguồn gốc và lịch sử
 
 - **31-12-2026**: kiểm kê bộ TC được cấp, dựng khung Playwright, viết 66 test API, 52 test Web, 1 luồng E2E.
-- **01-01-2027**: đổi tiền tố `BK02_HV_` sang `BK02_Nguyen01_` / `BK02_Nguyen02_`; tái cấu trúc theo yêu cầu nộp bài.
-- **01-01-2027**: đổi tên repo, thêm Android (17 TC) và E2E ba nền tảng, danh sách chọn TC, review code, ghi chú bảo trì.
+- **01-01-2027**: đổi tiền tố `BK02_HV_` sang `BK02_Nguyen01_` / `BK02_Nguyen02_`, rồi rút gọn: tên là `Nguyen01_a` / `Nguyen02_b`, chỉ email mang mã chống trùng. Test nào tìm theo tên thì phải đặt tên riêng; tái cấu trúc theo yêu cầu nộp bài.
+- **01-01-2027**: đổi tên repo, thêm Android (17 TC, sau bổ sung `152`, `153` thành 19) và E2E ba nền tảng, danh sách chọn TC, review code, ghi chú bảo trì.
 
 ## Quyết định còn hiệu lực
 

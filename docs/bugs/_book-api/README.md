@@ -9,6 +9,7 @@ Chỉ gồm bug do lượt chạy của dự án này xác nhận. Quy ước fi
 | [BUG_auth_1798740001_TC080](auth/api/BUG_auth_1798740001_TC080.md) | `BK_AUTH_TC_080` | F-03: cookie `accessToken` thiếu cờ bảo mật | Major |
 | [BUG_auth_1798740002_TC131](auth/web/BUG_auth_1798740002_TC131.md) | `BK_AUTH_TC_131` | `AMB-BK-AUTH-25`: mất query sau đăng nhập | Minor |
 | [BUG_user_1798740004_TC141](user/mobile/BUG_user_1798740004_TC141.md) | `BK_USER_TC_141` | `REQ-BK-USER-124`: Add user còn lỗi của lần trước (Android) | Minor |
+| [BUG_user_1798740005_TC152](user/mobile/BUG_user_1798740005_TC152.md) | `BK_USER_TC_152` | `REQ-BK-USER-129`: Update user báo `Error in processing request` (Android) | Major |
 
 ## Lỗi đã biết trong bộ TC, không còn tái hiện
 
