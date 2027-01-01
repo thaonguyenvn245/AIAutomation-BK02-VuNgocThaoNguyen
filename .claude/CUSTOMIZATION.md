@@ -13,4 +13,5 @@ Bộ kit gốc phục vụ nhiều stack (Playwright, Selenium, Appium, Java, Py
 | `generate-automation-from-testcases` | [commands/add-test.md](commands/add-test.md) | Rút gọn, bắt buộc kiểm hành vi thật trước khi viết |
 | `run-and-fix-tests`, `analyze-flaky-tests` | [commands/run-and-triage.md](commands/run-and-triage.md) | Gộp một lệnh, thêm loại "server quá tải" |
 | `create-bug-report` | [commands/create-bug.md](commands/create-bug.md) | Nối với `knownBug.ts` |
+| `.mcp.json` | [.mcp.json](../.mcp.json) | Chỉ giữ `appium-mcp`, cố định phiên bản 3.28.0. Bỏ `playwright`, `playwright-mobile` |
 | `skills-qa-automation-engineer` | [skills/book-playwright](skills/book-playwright/SKILL.md) | Khuôn test riêng của repo |

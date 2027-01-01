@@ -10,11 +10,7 @@
 | Số lần gọi tool | `select_device` 1, `appium_session_management` 2, `appium_find_element` 89, `generate_locators` 5, `appium_gesture` 8, `appium_set_value` 3, `appium_mobile_keyboard` 3 |
 | Tài khoản | Một tài khoản test `BK02_Nguyen01_…` tạo qua API, đã xoá sau khảo sát |
 
-AI gọi các tool qua một MCP client chạy bằng Node. Cấu hình để tự dùng trong Claude Code:
-
-```json
-{ "mcpServers": { "appium": { "command": "npx", "args": ["-y", "appium-mcp@3.28.0"], "env": { "ANDROID_HOME": "<thư mục Android SDK>" } } } }
-```
+AI gọi các tool qua một MCP client chạy bằng Node. File [.mcp.json](../.mcp.json) được thêm **sau** lượt khảo sát này, cùng phiên bản, để tự dùng trong Claude Code.
 
 ## Kết luận
 

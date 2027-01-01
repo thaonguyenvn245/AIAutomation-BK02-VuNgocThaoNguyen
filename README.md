@@ -62,6 +62,15 @@ Chạy được ngay với `.env` mẫu. `TEST_USER_PASSWORD` để trống thì
 
 **Đổi số luồng:** sửa `WORKERS` trong `.env` (mặc định 5), hoặc `WORKERS=2 npm test`. Riêng API không bao giờ quá 3 luồng.
 
+## Appium MCP (không bắt buộc)
+[.mcp.json](.mcp.json) khai báo Appium MCP để AI mở app và xem cây phần tử khi khảo sát. **Chạy test và CI không cần MCP.**
+
+1. Đặt `ANDROID_HOME`, bật emulator đã cài app Book.
+2. Mở Claude Code ở thư mục này và đồng ý dùng server `appium-mcp` khi được hỏi.
+3. Yêu cầu, ví dụ: "dùng appium-mcp mở app Book và liệt kê các nút ở tab User".
+
+Ảnh và cây phần tử lưu ở `reports/appium-mcp/`, không commit.
+
 ## Mở report
 ```bash
 npm run report
@@ -79,6 +88,7 @@ src/
   utils/        env.config, logger, step, TestDataGenerator, tcCatalog, knownBug, apiAssert
   tests/        api/<module> · web/<module> · mobile/<module> · e2e/<module>
 capabilities.json  Cấu hình Appium
+.mcp.json       Cấu hình Appium MCP cho Claude Code
 test-data/      JSON cho test data-driven
 docs/           Bộ TC được cấp, requirements, traceability, bugs, báo cáo
 memories/       Kiến thức dự án cho AI, bắt đầu từ MEMORY.md
