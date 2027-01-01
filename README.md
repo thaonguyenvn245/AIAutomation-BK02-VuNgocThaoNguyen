@@ -85,28 +85,19 @@ reports/        Mọi output khi chạy, không commit
 - Test Web trả dữ liệu rỗng cho các API **thống kê ở Dashboard** và bỏ ảnh bìa sách, vì chúng làm server quá tải khi chạy song song. Request của AUTH vẫn tới server thật.
 
 ## AI sinh gì, đã kiểm và sửa gì
-AI dùng: Claude Code.
 
-| Chặng | AI sinh | Đã kiểm / sửa |
-|---|---|---|
-| Kiểm kê TC | Thống kê số TC, tìm TC `@KnownBug` | Đếm lại bằng cách thứ hai; phát hiện `TC_062`, `075` thiếu tag `@KnownBug` |
-| Client API | Client, schema, test AUTH | Chạy với kỳ vọng gốc trước: 8 TC đỏ vì API đã đổi. Đối chiếu Swagger rồi mới sửa, có ghi lại kỳ vọng gốc |
-| Page Object | 7 trang và test AUTH Web | Khảo sát trang thật để lấy locator. Sửa locator lỗi trùng email ở My Profile vì đoán sai chỗ hiển thị |
-| Dọn dữ liệu | Xoá theo tiền tố bằng tài khoản A | Bản đầu sai: server chỉ cho tự xoá. Viết lại để từng tài khoản tự xoá |
-| Mã TC | Tự đặt `BK02_OWN_xx`, `BK02_E2E_01` | Trái yêu cầu đề. Đổi về TC ID gốc, thêm kiểm tra tự động |
-| Chạy song song | Chạy 5 luồng | 3 test đỏ ngẫu nhiên. Đọc trace, tìm ra Dashboard làm server quá tải, giảm tải thay vì bật retry |
-| Report | Metadata Allure | Phát hiện lộ token và mật khẩu test trong step, link bug bị đảo. Đã che và sửa |
-| Android | Screen Object, 17 TC, E2E | Khảo sát app thật trên emulator trước khi viết. Sửa: chờ tab sau khi đăng xuất, locator trùng ô tìm kiếm, ô Name đổi `hint` khi còn lỗi. Máy ngủ làm 2 test đỏ giả |
-| Review | Tự review theo rubric | Bắt được `TC_160` sai luồng và một assert có thể đạt giả ở `TC_137` |
+AI dùng: Claude Code. Cột "AI tự kiểm, sửa" là việc AI làm. Cột "Học viên" chỉ ghi việc học viên thật sự đã làm, "chưa ghi" nghĩa là chưa có.
 
-### Học viên kiểm soát AI thế nào
-
-| Việc học viên làm | Kết quả |
-|---|---|
-| Giao yêu cầu theo từng bước (kiểm kê TC, khung dự án, API, Web, E2E) | Mỗi bước có đầu ra riêng để đối chiếu |
-| Đặt mã dữ liệu `Nguyen01`/`Nguyen02`, yêu cầu liệt kê file và dòng đã đổi trước khi commit | Phát hiện cần dọn dữ liệu cho cả hai tiền tố |
-| Đối chiếu repo với cấu trúc nộp bài của giảng viên | Lộ ra nhiều mục còn thiếu, AI phải tái cấu trúc |
-| Đưa điều kiện bắt buộc, số lượng tối thiểu và thang điểm để AI đối chiếu lại | Bổ sung Android, danh sách chọn TC, review code, ghi chú bảo trì |
-| Đổi tên repo đúng quy ước `AIAutomation-<Mã đề tài>-<Họ tên>` | Link trong repo được cập nhật theo |
-
-Quyết định của học viên: chọn đề tài và phạm vi, mã `Nguyen01`/`Nguyen02`, chạy trên demo thật, giữ kỳ vọng gốc cho `TC_062`/`075`, và yêu cầu làm đủ phần Android.
+| Chặng | AI sinh | AI tự kiểm, sửa | Học viên kiểm, sửa |
+|---|---|---|---|
+| 0. Bộ kit | `CLAUDE.md`, rules, commands, skill | Viết lại theo Playwright TS và app Book, ghi ở `.claude/CUSTOMIZATION.md` | chưa ghi |
+| 1. Memories | 13 file kiến thức | Cập nhật theo lỗi gặp thật | chưa ghi |
+| 2. Chọn case | Danh sách TC chọn và loại | Đối chiếu để mọi TC trong gói đều được tính | chưa ghi |
+| 3. Framework | Client API, Page/Screen Object, fixture | Phát hiện lộ token và mật khẩu test trong report, đã che | Đối chiếu repo với cấu trúc nộp bài, phát hiện thiếu nhiều mục, yêu cầu làm lại |
+| 4. Script | Test API, Web, Android, E2E | Khảo sát trang và app thật. Đổi assert của 20 TC theo hành vi hiện hành, có ghi kỳ vọng gốc. Bỏ mã TC tự đặt | Đặt mã dữ liệu `Nguyen01`/`Nguyen02`, yêu cầu xem file và dòng đã đổi; yêu cầu làm đủ Android |
+| 5. Review code | Báo cáo review | Bắt được `TC_160` sai luồng, một assert ở `TC_137` có thể đạt giả | chưa ghi |
+| 6. Chạy, xử lý đỏ | Phân tích lỗi, bug report | Tìm ra Dashboard làm server quá tải, giảm tải thay vì bật retry. Máy ngủ làm test Android đỏ giả | chưa ghi |
+| 7. Bảo trì | Ghi chú trước/sau | Lấy từ hai thay đổi xảy ra thật | chưa ghi |
+| 8. Report, CI | Allure, GitHub Actions | Sửa link bug bị đảo, kiểm CI xanh | Đổi tên repo đúng quy ước |
+| 9. Truy vết | RTM sinh tự động | Kiểm không có REQ bị đứt. Chưa cập nhật 3 RTM module được cấp | chưa ghi |
+| 10. Trình bày | README, báo cáo | Lấy số liệu từ hai lượt chạy thật | Đưa yêu cầu và thang điểm của đề để đối chiếu lại |
