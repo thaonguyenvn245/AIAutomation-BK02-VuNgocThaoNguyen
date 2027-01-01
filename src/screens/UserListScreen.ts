@@ -14,6 +14,9 @@ export class UserListScreen extends BaseScreen {
   readonly editItem = this.byText('Edit');
   readonly deleteItem = this.byText('Delete');
   readonly filterValue = this.field('Value');
+  readonly noData = this.byText('No Data');
+  readonly deleteMessage = this.ui('textStartsWith("Confirm you want to delete user")');
+  readonly confirmDeleteButton = this.ui('resourceId("dialog-delete-action")');
 
   async open(): Promise<void> {
     await this.openTab('User');
@@ -64,6 +67,20 @@ export class UserListScreen extends BaseScreen {
   async openRowMenu(email: string): Promise<void> {
     await this.tap(this.rowMenuButton(email), { name: `nút ⋮ của ${email}` });
     await this.editItem.waitForDisplayed({ timeout: 20_000 });
+  }
+
+  async openEdit(email: string): Promise<void> {
+    await this.openRowMenu(email);
+    await this.tap(this.editItem, { name: 'mục "Edit"' });
+  }
+
+  async openDelete(email: string): Promise<void> {
+    await this.openRowMenu(email);
+    await this.tap(this.deleteItem, { name: 'mục "Delete"' });
+  }
+
+  async confirmDelete(): Promise<void> {
+    await this.tap(this.confirmDeleteButton, { name: 'nút đỏ "Delete"' });
   }
 
   async openNewUser(): Promise<void> {

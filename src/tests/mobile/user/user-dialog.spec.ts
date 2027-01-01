@@ -70,7 +70,8 @@ test.describe('Android - Add user', () => {
   for (const [label, change] of [['đúng email đã có', (email: string) => email], ['viết HOA', (email: string) => email.toUpperCase()]] as const) {
     test(...tc('BK_USER_TC_158', `Add user với email đã tồn tại bị từ chối: ${label}`), async ({ loginScreen, userListScreen, userDialog, users, data }) => {
       const existing = await openAddUser(data, loginScreen, userListScreen);
-      const duplicate = data.newUser('m_dup');
+      // Tên riêng để tìm được bản ghi thứ hai nếu app tạo nhầm.
+      const duplicate = data.newUser('m_dup', { name: `${existing.name}_dup` });
       await act('Lưu với email đã tồn tại', async () => {
         await userDialog.fill({ ...duplicate, email: change(existing.email) });
         await userDialog.save();
@@ -164,6 +165,31 @@ test.describe('Android - Update user', () => {
     await assert('Hộp thoại đóng, dòng không đổi', async () => {
       expect(await userDialog.isGone(userDialog.updateTitle, { name: 'hộp thoại Update user' })).toBe(true);
       expect(await userListScreen.nameInList(other.name).isExisting()).toBe(true);
+    });
+  });
+
+  // REQ-BK-USER-129: app báo "Error in processing request", hộp thoại vẫn mở và tên không đổi.
+  test(...tc('BK_USER_TC_152', 'Update user lưu thay đổi Name thành công trên Android'), async ({ loginScreen, userListScreen, userDialog, users, data }) => {
+    const other = await arrange('Tạo Account B, đăng nhập bằng Account A và tìm B', async () => {
+      const created = await data.createUser('m_edit', { account: 'B' });
+      await loginScreen.loginAs(await data.createUser('m_login'));
+      await userListScreen.open();
+      await userListScreen.search(created.email, created.email);
+      return created;
+    });
+    const newName = `${other.name} Edited`;
+    await act('Sửa Name, để trống hai ô mật khẩu, bấm Update', async () => {
+      await userListScreen.openEdit(other.email);
+      await userDialog.fill({ name: newName });
+      await userDialog.update();
+    });
+    const closed = await userDialog.isGone(userDialog.updateTitle, { name: 'hộp thoại Update user' });
+    const [saved] = await users.search(other.email);
+    await knownBug('REQ129', !closed && saved?.name === other.name);
+    await assert('Hộp thoại đóng, dòng hiện Name mới, server lưu Name mới', async () => {
+      expect(closed).toBe(true);
+      expect(await userListScreen.isVisible(userListScreen.nameInList(newName), { name: 'Name mới trong bảng' })).toBe(true);
+      expect(saved?.name).toBe(newName);
     });
   });
 });

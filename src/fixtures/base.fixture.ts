@@ -23,7 +23,7 @@ interface NewUserOptions extends Partial<TestUser> {
 
 /** Dựng dữ liệu cho test qua API và dọn sau test. */
 export interface TestData {
-  /** Sinh dữ liệu người dùng chưa đăng ký, và ghi nhận để dọn. */
+  /** Sinh dữ liệu người dùng chưa đăng ký, và ghi nhận để dọn. `label` chỉ ghi vào log để dò lỗi. */
   newUser(label: string, options?: NewUserOptions): TestUser;
   /** Đăng ký sẵn một tài khoản qua API. */
   createUser(label: string, options?: NewUserOptions): Promise<TestUser>;
@@ -85,8 +85,8 @@ export const test = base.extend<BaseFixtures>({
     const client = new AuthClient();
     const created: TestUser[] = [];
     const newUser: TestData['newUser'] = (label, { account = 'A', ...extra } = {}) => {
-      const username = TestDataGenerator.username(label, account);
-      const user = { name: username, email: `${username}@auto.test`.toLowerCase(), password: config.userPassword, ...extra };
+      const user = { name: TestDataGenerator.username(account), email: TestDataGenerator.email(account), password: config.userPassword, ...extra };
+      logger.info(`Dữ liệu "${label}": ${user.email}`);
       created.push(user);
       return user;
     };

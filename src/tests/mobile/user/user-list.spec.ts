@@ -1,4 +1,5 @@
 import { expect, test } from '../../../fixtures/mobile.fixture';
+import { deviation } from '../../../utils/knownBug';
 import { act, arrange, assert } from '../../../utils/step';
 import { tc } from '../../../utils/tcCatalog';
 import { TestDataGenerator } from '../../../utils/TestDataGenerator';
@@ -64,7 +65,8 @@ test.describe('Android - Danh sách User khi đã đăng nhập', () => {
 
   test(...tc('BK_USER_TC_121', 'Tìm theo email, một phần email, tên, số điện thoại; rời tab thì ô tìm kiếm trống lại'), async ({ loginScreen, userListScreen, data }) => {
     const other = await arrange('Tạo Account B có số điện thoại, đăng nhập bằng Account A', async () => {
-      const created = await data.createUser('m_other', { account: 'B', phone: TestDataGenerator.phone() });
+      // Tên riêng, vì bước tìm theo tên phải ra đúng 1 dòng.
+      const created = await data.createUser('m_other', { account: 'B', name: `${TestDataGenerator.username('B')}_search`, phone: TestDataGenerator.phone() });
       await loginScreen.loginAs(await data.createUser('m_login'));
       await userListScreen.open();
       return created;
@@ -143,6 +145,36 @@ test.describe('Android - Danh sách User khi đã đăng nhập', () => {
     await assert('Edit và Delete bấm được', async () => {
       expect(await userListScreen.editItem.isEnabled()).toBe(true);
       expect(await userListScreen.deleteItem.isEnabled()).toBe(true);
+    });
+  });
+
+  test(...tc('BK_USER_TC_153', 'Xoá người dùng sau khi xác nhận: người dùng biến mất khỏi danh sách'), async ({ loginScreen, userListScreen, users, data }) => {
+    const other = await arrange('Tạo Account B, đăng nhập bằng Account A và tìm B', async () => {
+      const created = await data.createUser('m_delete', { account: 'B' });
+      await loginScreen.loginAs(await data.createUser('m_login'));
+      await userListScreen.open();
+      await userListScreen.search(created.email, created.email);
+      return created;
+    });
+    await act('Mở ⋮ → Delete', () => userListScreen.openDelete(other.email));
+    await assert('Hộp xác nhận nêu đúng tên người sắp xoá', async () => {
+      expect(await userListScreen.getText(userListScreen.deleteMessage, { name: 'câu xác nhận' })).toBe(`Confirm you want to delete user "${other.name}".`);
+    });
+    await act('Bấm nút đỏ Delete', () => userListScreen.confirmDelete());
+    await assert('Hộp xác nhận đóng', async () => {
+      expect(await userListScreen.isGone(userListScreen.confirmDeleteButton, { name: 'hộp xác nhận' })).toBe(true);
+    });
+    const removed = await userListScreen.isVisible(userListScreen.noData, { name: '"No Data"' });
+    const found = await users.search(other.email);
+    // Server nay chỉ cho tự xoá chính mình: app báo "You can only delete your own account."
+    await deviation(!removed && found.length === 1);
+    await assert('Bảng và server không còn người dùng', async () => {
+      expect(removed).toBe(true);
+      expect(found).toEqual([]);
+    });
+    await act('Gõ lại email vào ô tìm kiếm', () => userListScreen.type(userListScreen.searchBox, other.email, { name: 'ô tìm kiếm' }));
+    await assert('Vẫn No Data', async () => {
+      expect(await userListScreen.isVisible(userListScreen.noData, { name: '"No Data"' })).toBe(true);
     });
   });
 });

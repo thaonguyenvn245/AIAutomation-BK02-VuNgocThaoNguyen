@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto';
+import { randomBytes, randomInt } from 'node:crypto';
 import path from 'node:path';
 import dotenv from 'dotenv';
 
@@ -8,11 +8,16 @@ export const REPORTS_DIR = path.join(ROOT_DIR, 'reports');
 dotenv.config({ path: path.join(ROOT_DIR, '.env'), quiet: true });
 
 // Giá trị sinh một lần ở tiến trình chính; worker và teardown kế thừa qua process.env.
-process.env.BK02_RUN_ID ||= `r${Date.now().toString(36)}`;
+process.env.BK02_RUN_ID ||= shortCode(4);
 process.env.TEST_USER_PASSWORD ||= `Auto@${randomBytes(5).toString('hex')}`;
 process.env.TEST_USER_NEW_PASSWORD ||= `Moi@${randomBytes(5).toString('hex')}`;
 
 export type AccountName = 'A' | 'B';
+
+/** Mã ngẫu nhiên gồm chữ thường và số. */
+export function shortCode(length: number): string {
+  return randomInt(36 ** length).toString(36).padStart(length, '0');
+}
 
 export const config = {
   baseURL: process.env.BK02_API_URL || 'https://book.anhtester.com',
@@ -34,19 +39,27 @@ function positiveInt(name: string, fallback: number): number {
 
 /** Tiền tố mã học viên: A là tài khoản chính, B là tài khoản phụ. */
 export function getPrefix(account: AccountName = 'A'): string {
-  const prefix = (account === 'A' ? process.env.BK02_PREFIX : process.env.BK02_PREFIX_B) || `BK02_Nguyen0${account === 'A' ? 1 : 2}_`;
+  const prefix = (account === 'A' ? process.env.BK02_PREFIX : process.env.BK02_PREFIX_B) || `Nguyen0${account === 'A' ? 1 : 2}_`;
   assertSafePrefix(prefix);
   return prefix;
 }
 
-/** Tiền tố của riêng lượt chạy này, để hai lượt chạy cùng lúc (máy và CI) không dọn nhầm của nhau. */
-export function getRunPrefix(account: AccountName = 'A'): string {
-  return `${getPrefix(account)}${process.env.BK02_RUN_ID}_`;
+/** Tên hiển thị của tài khoản test: Nguyen01_a, Nguyen02_b. Nhiều tài khoản có thể trùng tên, chỉ email là duy nhất. */
+export function getUserName(account: AccountName = 'A'): string {
+  return `${getPrefix(account)}${account.toLowerCase()}`;
 }
 
-/** Hệ thống là production dùng chung: từ chối tiền tố rỗng hoặc quá chung trước khi tìm và xoá. */
+/** Phần đầu email của riêng lượt chạy này, để hai lượt chạy cùng lúc (máy và CI) không dọn nhầm của nhau. */
+export function getRunPrefix(account: AccountName = 'A'): string {
+  return `${getUserName(account)}_${process.env.BK02_RUN_ID}`;
+}
+
+/**
+ * Hệ thống là production dùng chung: chỉ tìm và xoá theo đúng mã học viên.
+ * Dấu `_` là bắt buộc, để không đụng tài khoản cố định tên `Nguyen01`, `Nguyen02`.
+ */
 export function assertSafePrefix(prefix: string): void {
-  if (!/^BK02_\w{2,}$/.test(prefix)) {
-    throw new Error(`Prefix "${prefix}" không an toàn: phải bắt đầu bằng BK02_ và có thêm ít nhất 2 ký tự`);
+  if (!/^Nguyen0[12]_\w*$/.test(prefix)) {
+    throw new Error(`Prefix "${prefix}" không an toàn: phải bắt đầu bằng Nguyen01_ hoặc Nguyen02_`);
   }
 }

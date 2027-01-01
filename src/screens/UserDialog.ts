@@ -13,6 +13,7 @@ export class UserDialog extends BaseScreen {
   readonly password = this.field('Password');
   readonly confirmation = this.field('Password Confirmation');
   readonly saveButton = this.byText('Save');
+  readonly updateButton = this.byText('Update');
   readonly cancelButton = this.byText('Cancel');
 
   /** Điền các ô, cuộn khi cần. Ô có giá trị rỗng được bỏ qua. */
@@ -26,6 +27,11 @@ export class UserDialog extends BaseScreen {
 
   async save(): Promise<void> {
     await this.tap(this.saveButton, { name: 'nút "Save"' });
+  }
+
+  /** Nút lưu của hộp thoại Update user. */
+  async update(): Promise<void> {
+    await this.tap(this.updateButton, { name: 'nút "Update"' });
   }
 
   async cancel(): Promise<void> {

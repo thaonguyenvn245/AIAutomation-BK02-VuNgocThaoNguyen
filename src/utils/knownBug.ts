@@ -17,6 +17,7 @@ export const KNOWN_BUGS = {
   AMB30: { title: 'AMB-BK-AUTH-30: Save cấu hình báo Invalid data.', file: 'README.md' },
   AMB33: { title: 'AMB-BK-AUTH-33: web chỉ chặn Name từ 251 ký tự', file: 'README.md' },
   REQ124: { title: 'REQ-BK-USER-124: hộp thoại Add user còn lỗi của lần trước (Android)', file: 'user/mobile/BUG_user_1798740004_TC141.md' },
+  REQ129: { title: 'REQ-BK-USER-129: Update user trên Android báo Error in processing request', file: 'user/mobile/BUG_user_1798740005_TC152.md' },
 } as const;
 
 /**

@@ -1,17 +1,15 @@
 import { randomBytes, randomInt } from 'node:crypto';
-import { getRunPrefix, type AccountName } from './env.config';
+import { getRunPrefix, getUserName, shortCode, type AccountName } from './env.config';
 
-/** Sinh dữ liệu duy nhất, luôn mang mã học viên và mã lượt chạy: BK02_Nguyen01_<lượt>_<nhãn>_<ngẫu nhiên>. */
+/** Dữ liệu test luôn mang mã học viên. Tên ngắn gọn, email kèm mã chống trùng (4 ký tự đầu là mã lượt chạy). */
 export const TestDataGenerator = {
   id: (bytes = 4): string => randomBytes(bytes).toString('hex'),
 
-  username(label: string, account: AccountName = 'A'): string {
-    return `${getRunPrefix(account)}${label}_${this.id()}`;
-  },
+  /** Nguyen01_a hoặc Nguyen02_b. */
+  username: (account: AccountName = 'A'): string => getUserName(account),
 
-  email(label: string, account: AccountName = 'A'): string {
-    return `${this.username(label, account)}@auto.test`.toLowerCase();
-  },
+  /** VD nguyen01_a_k7q2x9f3a@auto.test */
+  email: (account: AccountName = 'A'): string => `${getRunPrefix(account)}${shortCode(5)}@auto.test`.toLowerCase(),
 
   phone: (): string => `09${randomInt(10_000_000, 100_000_000)}`,
 

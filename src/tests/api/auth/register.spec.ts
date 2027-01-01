@@ -46,7 +46,7 @@ test.describe('API - Đăng ký', () => {
   // F-19: thiếu `email` thì server dùng giá trị mặc định user@example.com thay vì báo thiếu field.
   // DEMO-AMB-2509 chốt AMB-BK-AUTH-03 là lỗi cần báo → @KnownBug, kỳ vọng của TC gốc giữ nguyên.
   test(...tc('BK_AUTH_TC_062', 'Thiếu email bị từ chối với lỗi thiếu field'), async ({ auth, users, data }) => {
-    const { name, password } = await arrange('Sinh tên duy nhất', () => data.newUser('noemail'));
+    const { name, password } = await arrange('Sinh tên riêng', () => data.newUser('noemail', { name: `${TestDataGenerator.username()}_noemail` }));
     const result = await act('Đăng ký không có email', () => auth.register({ name, password }));
     await knownBug('F19', result.body.msg === 'Email already exists.');
     await assert('422 báo thiếu email và không tạo tài khoản', async () => {
