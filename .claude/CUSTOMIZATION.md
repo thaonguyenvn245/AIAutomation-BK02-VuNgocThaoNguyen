@@ -1,6 +1,6 @@
 # Đã chỉnh gì so với bộ Testing Skills
 
-Bộ kit gốc phục vụ nhiều stack (Playwright, Selenium, Appium, Java, Python) với 7 rules, 43 commands và 23 skills. Repo này không chép nguyên, chỉ giữ phần dùng cho Playwright TypeScript và viết lại theo hệ thống Book.
+Bộ kit gốc phục vụ nhiều stack (Playwright, Selenium, Appium, Java, Python) với 7 rules, 44 commands và 23 skills. Repo này không chép nguyên, chỉ giữ phần dùng cho Playwright TypeScript và viết lại theo hệ thống Book.
 
 | Kit gốc | Trong repo | Thay đổi |
 |---|---|---|
