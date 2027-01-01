@@ -4,7 +4,7 @@ import { expect, test as base, type TestInfo } from '@playwright/test';
 import * as allure from 'allure-js-commons';
 import { AuthClient } from '../api/AuthClient';
 import type { LoginResult } from '../api/models/auth.model';
-import { describeBody } from '../api/models/http.model';
+import { describeBody, describeCookies } from '../api/models/http.model';
 import type { TestUser } from '../api/models/user.model';
 import { UserClient } from '../api/UserClient';
 import { deleteTestUser } from '../setup/cleanup';
@@ -73,7 +73,7 @@ export const test = base.extend<BaseFixtures>({
     if (last && testInfo.project.name === 'api') {
       // Chỉ ghi hình thái, không ghi token hay cookie vào report công khai.
       await testInfo.attach('phan_hoi_cuoi_cung', {
-        body: `${last.method} ${last.path}\nstatus: ${last.status}\nthời gian: ${last.durationMs} ms\n\n${describeBody(last.body, 2)}`,
+        body: `${last.method} ${last.path}\nstatus: ${last.status}\nthời gian: ${last.durationMs} ms\n\n${describeBody(last.body, 2)}\n\n${describeCookies(last.setCookies)}`.trimEnd(),
         contentType: 'text/plain',
       });
     }

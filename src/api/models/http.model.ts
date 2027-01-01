@@ -28,4 +28,9 @@ export function describeBody(body: unknown, indent?: number): string {
   return JSON.stringify(body, (key, value) => (/token$/i.test(key) && typeof value === 'string' ? '***' : value), indent);
 }
 
+/** Tên và cờ của từng cookie, không có giá trị: cookie chứa token mà report là công khai. */
+export function describeCookies(cookies: SetCookie[]): string {
+  return cookies.map(({ name, attributes }) => `Set-Cookie: ${name}=***; ${JSON.stringify(attributes)}`).join('\n');
+}
+
 export type RequestBody = Record<string, unknown>;

@@ -133,9 +133,11 @@ test.describe('API - Đăng nhập', () => {
     });
   }
 
-  test(...tc('BK_AUTH_TC_078', 'Cookie refetchToken có đủ cờ bảo mật'), async ({ data }) => {
-    const user = await arrange('Tạo tài khoản', () => data.createUser('a'));
-    const cookies = cookiesOf(await act('Đăng nhập', () => data.login(user)), 'refetchToken');
+  test(...tc('BK_AUTH_TC_078', 'Cookie refetchToken có đủ cờ bảo mật'), async ({ auth, data }) => {
+    const { email, password } = await arrange('Tạo tài khoản', () => data.createUser('a'));
+    const result = await act('Đăng nhập', () => auth.login({ email, password }));
+    await assert('Đăng nhập thành công', () => expect(result.status).toBe(200));
+    const cookies = cookiesOf(result, 'refetchToken');
     await assert('Một cookie, đủ HttpOnly, Secure, SameSite=Strict, Path, Max-Age', () => {
       expect(cookies).toHaveLength(1);
       expect(cookies[0]!.value).not.toBe('');
@@ -144,18 +146,21 @@ test.describe('API - Đăng nhập', () => {
     });
   });
 
-  test(...tc('BK_AUTH_TC_079', 'Cookie accessToken trùng giá trị với accessToken trong body'), async ({ data }) => {
-    const user = await arrange('Tạo tài khoản', () => data.createUser('a'));
-    const result = await act('Đăng nhập', () => data.login(user));
+  test(...tc('BK_AUTH_TC_079', 'Cookie accessToken trùng giá trị với accessToken trong body'), async ({ auth, data }) => {
+    const { email, password } = await arrange('Tạo tài khoản', () => data.createUser('a'));
+    const result = await act('Đăng nhập', () => auth.login({ email, password }));
+    await assert('Đăng nhập thành công', () => expect(result.status).toBe(200));
     await assert('Hai giá trị bằng nhau', () => {
       const same = cookiesOf(result, 'accessToken').map(({ value }) => value === result.accessToken);
       expect(same).toEqual([true]);
     });
   });
 
-  test(...tc('BK_AUTH_TC_080', 'Cookie accessToken có cờ HttpOnly, Secure, SameSite'), async ({ data }) => {
-    const user = await arrange('Tạo tài khoản', () => data.createUser('a'));
-    const attributes = cookiesOf(await act('Đăng nhập', () => data.login(user)), 'accessToken')[0]?.attributes;
+  test(...tc('BK_AUTH_TC_080', 'Cookie accessToken có cờ HttpOnly, Secure, SameSite'), async ({ auth, data }) => {
+    const { email, password } = await arrange('Tạo tài khoản', () => data.createUser('a'));
+    const result = await act('Đăng nhập', () => auth.login({ email, password }));
+    await assert('Đăng nhập thành công', () => expect(result.status).toBe(200));
+    const attributes = cookiesOf(result, 'accessToken')[0]?.attributes;
     await knownBug('F03', attributes !== undefined && !('httponly' in attributes));
     await assert('Đủ ba cờ', () => {
       expect(attributes).toMatchObject({ httponly: '', secure: '', samesite: expect.stringMatching(/^(Strict|Lax)$/i) });
