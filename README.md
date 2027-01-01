@@ -2,23 +2,31 @@
 
 [![Playwright](https://github.com/thaonguyenvn245/AIAutomation-BK02-VuNgocThaoNguyen/actions/workflows/playwright.yml/badge.svg)](https://github.com/thaonguyenvn245/AIAutomation-BK02-VuNgocThaoNguyen/actions/workflows/playwright.yml)
 
-Kiểm thử tự động API, Web và E2E cho [AnhTester Book](https://book.anhtester.com) bằng Playwright + TypeScript.
+Kiểm thử tự động API, Web, Android và E2E cho [AnhTester Book](https://book.anhtester.com): Playwright + TypeScript, Appium (WebdriverIO) cho Android.
 Đề tài **BK02** · Học viên **Vũ Ngọc Thảo Nguyên** · Mã dữ liệu `Nguyen01` (tài khoản chính), `Nguyen02` (tài khoản phụ).
 
 | Phần | Đã tự động | Ghi chú |
 |---|---|---|
 | API | 55 TC (41 High, 6 Critical) | AUTH và quyền sở hữu tài khoản ở USER |
 | Web | 49 TC (37 High, 8 Critical) | AUTH |
-| E2E | 1 kịch bản | API → Web → API. **Chưa có Android** |
-| Android | **Chưa làm** | Có [kế hoạch](docs/android-appium-plan.md) |
+| Android | 17 TC (16 High, 1 Critical) | USER |
+| E2E | 2 kịch bản | API → Web → Android, và API → Web |
+
+**Số liệu lượt chạy gần nhất (01-01-2027):** 182 test, đạt 182/182 trong khoảng 10 phút, 2 lượt liên tiếp. 3 test là lỗi dự kiến (TC 080, 131, 141). Không retry, không skip.
+
+![Report Allure](docs/images/allure-report.png)
 
 Kết quả và giới hạn: [docs/final-report.md](docs/final-report.md) · Truy vết: [REQ → TC → script → kết quả](docs/traceability/_book-api/traceability_matrix.md) · Bug: [docs/bugs](docs/bugs/_book-api/README.md)
+
+Thêm: [TC chọn và loại](docs/automation-case-selection.md) · [Review code](docs/reviews/2027-01-01-review-code.md) · [Bảo trì](docs/maintenance/2027-01-01-bao-tri.md) · [Đã chỉnh bộ Skills](.claude/CUSTOMIZATION.md)
 
 ## Cần có trước
 - Node.js 22 trở lên và npm
 - Mạng vào được `https://book.anhtester.com`
 
-Không cần Java, không cần cài Allure.
+Không cần cài Allure. API, Web, E2E không cần Java.
+
+**Android** cần thêm: Android SDK (`ANDROID_HOME`), JDK 17+, một emulator hoặc máy thật đang chạy, và APK `com.anhtester.book` đã cài (file APK nằm trong bộ kit khoá học, không nằm trong repo). Appium và UiAutomator2 đã cài sẵn trong `npm ci`.
 
 ## Cài đặt
 ```bash
@@ -31,8 +39,10 @@ Chạy được ngay với `.env` mẫu. `TEST_USER_PASSWORD` để trống thì
 ## Chạy test
 | Lệnh | Chạy |
 |---|---|
-| `npm test` | Tất cả |
+| `npm test` | API, Web, E2E (không cần thiết bị; CI chạy lệnh này) |
 | `npm run test:api` · `test:web` · `test:e2e` | Từng nhóm |
+| `npm run test:mobile` | Android và E2E ba nền tảng (cần emulator) |
+| `npm run test:all` | Tất cả |
 | `npm run test:smoke` | TC gắn `@Smoke` |
 | `npx playwright test -g TC_131` | Một TC |
 
@@ -49,10 +59,12 @@ Tạo và mở Allure từ lượt chạy gần nhất. Report HTML của Playwr
 src/
   api/          BaseClient, AuthClient, UserClient; models/ chứa schema và kiểu dữ liệu
   pages/        Page Object: BasePage và từng trang
+  screens/      Screen Object Android: BaseScreen, Login, UserList, UserDialog
   fixtures/     base.fixture (report, dữ liệu, dọn dẹp) · web.fixture (Page Object, ảnh cuối)
   setup/        global setup/teardown, dọn dữ liệu, sinh RTM
   utils/        env.config, logger, step, TestDataGenerator, tcCatalog, knownBug, apiAssert
-  tests/        api/<module> · web/<module> · e2e/<module>
+  tests/        api/<module> · web/<module> · mobile/<module> · e2e/<module>
+capabilities.json  Cấu hình Appium
 test-data/      JSON cho test data-driven
 docs/           Bộ TC được cấp, requirements, traceability, bugs, báo cáo
 memories/       Kiến thức dự án cho AI, bắt đầu từ MEMORY.md
@@ -84,5 +96,7 @@ AI dùng: Claude Code.
 | Mã TC | Tự đặt `BK02_OWN_xx`, `BK02_E2E_01` | Trái yêu cầu đề. Đổi về TC ID gốc, thêm kiểm tra tự động |
 | Chạy song song | Chạy 5 luồng | 3 test đỏ ngẫu nhiên. Đọc trace, tìm ra Dashboard làm server quá tải, giảm tải thay vì bật retry |
 | Report | Metadata Allure | Phát hiện lộ token và mật khẩu test trong step, link bug bị đảo. Đã che và sửa |
+| Android | Screen Object, 17 TC, E2E | Khảo sát app thật trên emulator trước khi viết. Sửa: chờ tab sau khi đăng xuất, locator trùng ô tìm kiếm, ô Name đổi `hint` khi còn lỗi. Máy ngủ làm 2 test đỏ giả |
+| Review | Tự review theo rubric | Bắt được `TC_160` sai luồng và một assert có thể đạt giả ở `TC_137` |
 
-Quyết định của học viên: chọn đề tài và phạm vi, mã `Nguyen01`/`Nguyen02`, chạy trên demo thật, giữ kỳ vọng gốc cho `TC_062`/`075`, tạm gác phần Android.
+Quyết định của học viên: chọn đề tài và phạm vi, mã `Nguyen01`/`Nguyen02`, chạy trên demo thật, giữ kỳ vọng gốc cho `TC_062`/`075`, và yêu cầu làm đủ phần Android.

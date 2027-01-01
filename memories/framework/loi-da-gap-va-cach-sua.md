@@ -9,3 +9,7 @@
 | 10 TC API và 10 TC Web đỏ dù app đúng | App đổi sau khi TC được viết (19-09-2026) | `specChanged()`, danh sách ở `docs/final-report.md` |
 | `Password` khớp cả `Password Confirmation` | `getByRole` so khớp một phần | `exact: true` |
 | Không thấy lỗi trùng email ở My Profile | Lỗi hiện dưới ô, không phải thông báo nổi | Assert `emailError` |
+| Android: lượt chạy treo nhiều phút, vài test đỏ | Máy Mac ngủ do gập nắp | Để mở nắp, cắm sạc, chạy bằng `caffeinate -i` |
+| Android: không thấy tab sau khi đăng xuất | App về thẳng trang Sign in, không có thanh tab | Đăng nhập tiếp bằng `LoginScreen.submit()` |
+| Android: `strict mode violation` khi tìm theo tên | Chữ đang gõ ở ô tìm kiếm trùng tên trong bảng | Dùng `nameInList()` (chỉ `TextView`) |
+| Android: không thấy ô Name khi hộp thoại còn lỗi cũ | `hint` của ô kèm câu lỗi | Chờ nút `Save` thay vì ô Name |

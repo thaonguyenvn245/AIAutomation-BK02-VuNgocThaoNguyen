@@ -1,6 +1,6 @@
 # Ma trận truy vết BK02: REQ → TC → script → kết quả
 
-> Sinh bằng `npm run rtm` từ `reports/results.json`, không sửa tay. Lượt chạy: 01-01-2027, 2026-12-31T18:14:35.995Z, 158 test, 104 TC ID, 0 TC FAIL.
+> Sinh bằng `npm run rtm` từ `reports/results.json`, không sửa tay. Lượt chạy: 01-01-2027, 2027-01-01T00:00:28.419Z, 182 test, 121 TC ID, 0 TC FAIL.
 
 - **✅ PASS**: đạt. **🐞 Lỗi đã biết**: test đang fail đúng triệu chứng của bug đã ghi, không sửa assert.
 - **kỳ vọng đã đổi**: ứng dụng đổi hành vi sau khi TC gốc được viết. Kỳ vọng gốc ghi trong report Allure và [final-report.md](../../final-report.md).
@@ -11,16 +11,16 @@
 |---|---:|---:|---:|
 | API | 55/107 | 6/8 | 41/67 |
 | Web | 49/135 | 8/13 | 37/61 |
-| Android | 0/128 | 0/9 | 0/61 |
+| Android | 17/128 | 1/9 | 16/61 |
 
-Android chưa thực hiện.
+Android chạy trên emulator ở máy cá nhân, không chạy trên CI.
 
 ## 2. Chuỗi truy vết của TC đã tự động
 
 | REQ ID | Yêu cầu | TC ID | Nền tảng | Ưu tiên | Script | Kết quả | Bug |
 |---|---|---|---|---|---|---|---|
-| REQ-BK-AUTH-01 | Đăng ký thành công với tên + email + mật khẩu hợp lệ | [BK_AUTH_TC_059](../../testcases/_book-api/auth/api/parts/part_01_api_dang_ky_dang_nhap.md) | API | Critical | [register.spec.ts](../../../src/tests/api/auth/register.spec.ts) | ✅ PASS (2 biến thể) | — |
-| REQ-BK-AUTH-02 | Đăng ký không cần token | [BK_AUTH_TC_059](../../testcases/_book-api/auth/api/parts/part_01_api_dang_ky_dang_nhap.md) | API | Critical | [register.spec.ts](../../../src/tests/api/auth/register.spec.ts) | ✅ PASS (2 biến thể) | — |
+| REQ-BK-AUTH-01 | Đăng ký thành công với tên + email + mật khẩu hợp lệ | [BK_AUTH_TC_059](../../testcases/_book-api/auth/api/parts/part_01_api_dang_ky_dang_nhap.md) | API | Critical | [register.spec.ts](../../../src/tests/api/auth/register.spec.ts) | ✅ PASS (3 biến thể) | — |
+| REQ-BK-AUTH-02 | Đăng ký không cần token | [BK_AUTH_TC_059](../../testcases/_book-api/auth/api/parts/part_01_api_dang_ky_dang_nhap.md) | API | Critical | [register.spec.ts](../../../src/tests/api/auth/register.spec.ts) | ✅ PASS (3 biến thể) | — |
 | REQ-BK-AUTH-10 | Đăng ký nhận đủ 3 content-type khai trong spec | [BK_AUTH_TC_060](../../testcases/_book-api/auth/api/parts/part_01_api_dang_ky_dang_nhap.md) | API | Medium | [register.spec.ts](../../../src/tests/api/auth/register.spec.ts) | ✅ PASS (3 biến thể) | — |
 | REQ-BK-AUTH-04 | Thiếu `name` bị từ chối | [BK_AUTH_TC_061](../../testcases/_book-api/auth/api/parts/part_01_api_dang_ky_dang_nhap.md) | API | High | [register.spec.ts](../../../src/tests/api/auth/register.spec.ts) | ✅ PASS | — |
 | REQ-BK-AUTH-05 | Thiếu `email` bị từ chối với lỗi thiếu field | [BK_AUTH_TC_062](../../testcases/_book-api/auth/api/parts/part_01_api_dang_ky_dang_nhap.md) | API | High | [register.spec.ts](../../../src/tests/api/auth/register.spec.ts) | ✅ PASS | [F-19 (không còn tái hiện)](../../bugs/_book-api/README.md) |
@@ -74,7 +74,7 @@ Android chưa thực hiện.
 | REQ-BK-AUTH-26 | Làm mới token không cần header `Authorization` | [BK_AUTH_TC_108](../../testcases/_book-api/auth/api/parts/part_02_api_phien_ho_so.md) | API | High | [session.spec.ts](../../../src/tests/api/auth/session.spec.ts) | ✅ PASS (2 biến thể) | — |
 | REQ-BK-AUTH-49 | Màn hình Sign in có đủ ô nhập và nút | [BK_AUTH_TC_109](../../testcases/_book-api/auth/web/parts/part_01_web_dang_nhap.md) | Web | High | [login.spec.ts](../../../src/tests/web/auth/login.spec.ts) | ✅ PASS | — |
 | REQ-BK-AUTH-50 | Chưa đăng nhập, nút avatar mở Sign in | [BK_AUTH_TC_110](../../testcases/_book-api/auth/web/parts/part_01_web_dang_nhap.md) | Web | High | [login.spec.ts](../../../src/tests/web/auth/login.spec.ts) | ✅ PASS (3 biến thể) | — |
-| REQ-BK-AUTH-11 | Đăng nhập thành công | [BK_AUTH_TC_112](../../testcases/_book-api/auth/web/parts/part_01_web_dang_nhap.md) | Web | Critical | [login.spec.ts](../../../src/tests/web/auth/login.spec.ts) | ✅ PASS (2 biến thể) | — |
+| REQ-BK-AUTH-11 | Đăng nhập thành công | [BK_AUTH_TC_112](../../testcases/_book-api/auth/web/parts/part_01_web_dang_nhap.md) | Web | Critical | [login.spec.ts](../../../src/tests/web/auth/login.spec.ts) | ✅ PASS (3 biến thể) | — |
 | REQ-BK-AUTH-59 | Sau đăng nhập, Dashboard chào đúng tên | [BK_AUTH_TC_113](../../testcases/_book-api/auth/web/parts/part_01_web_dang_nhap.md) | Web | High | [login.spec.ts](../../../src/tests/web/auth/login.spec.ts) | ✅ PASS | — |
 | REQ-BK-AUTH-92 | Menu tài khoản trên web | [BK_AUTH_TC_114](../../testcases/_book-api/auth/web/parts/part_01_web_dang_nhap.md) | Web | High | [login.spec.ts](../../../src/tests/web/auth/login.spec.ts) | ✅ PASS · kỳ vọng đã đổi | — |
 | REQ-BK-AUTH-94 | Đăng xuất đưa về Sign in kèm thông báo | [BK_AUTH_TC_115](../../testcases/_book-api/auth/web/parts/part_01_web_dang_nhap.md) | Web | Critical | [login.spec.ts](../../../src/tests/web/auth/login.spec.ts) | ✅ PASS | — |
@@ -109,7 +109,7 @@ Android chưa thực hiện.
 | REQ-BK-AUTH-03 | Tài khoản vừa đăng ký đăng nhập được | [BK_AUTH_TC_171](../../testcases/_book-api/auth/web/parts/part_02_web_dang_ky.md) | Web | High | [register.spec.ts](../../../src/tests/web/auth/register.spec.ts) | ✅ PASS | — |
 | REQ-BK-AUTH-94 | Đăng xuất đưa về Sign in kèm thông báo | [BK_AUTH_TC_171](../../testcases/_book-api/auth/web/parts/part_02_web_dang_ky.md) | Web | High | [register.spec.ts](../../../src/tests/web/auth/register.spec.ts) | ✅ PASS | — |
 | REQ-BK-AUTH-101 | My Profile hiển thị dữ liệu hiện tại của tài khoản | [BK_AUTH_TC_172](../../testcases/_book-api/auth/web/parts/part_03_web_ho_so.md) | Web | High | [profile.spec.ts](../../../src/tests/web/auth/profile.spec.ts) | ✅ PASS | — |
-| REQ-BK-AUTH-103 | Cập nhật hồ sơ thành công | [BK_AUTH_TC_174](../../testcases/_book-api/auth/web/parts/part_03_web_ho_so.md) | Web | Critical | [profile.spec.ts](../../../src/tests/web/auth/profile.spec.ts) | ✅ PASS (2 biến thể) | — |
+| REQ-BK-AUTH-103 | Cập nhật hồ sơ thành công | [BK_AUTH_TC_174](../../testcases/_book-api/auth/web/parts/part_03_web_ho_so.md) | Web | Critical | [profile.spec.ts](../../../src/tests/web/auth/profile.spec.ts) | ✅ PASS (3 biến thể) | — |
 | REQ-BK-AUTH-104 | Tên mới hiển thị ở Dashboard | [BK_AUTH_TC_175](../../testcases/_book-api/auth/web/parts/part_03_web_ho_so.md) | Web | High | [profile.spec.ts](../../../src/tests/web/auth/profile.spec.ts) | ✅ PASS (2 biến thể) | — |
 | REQ-BK-AUTH-115 | Mở thẳng URL My Profile khi đã đăng nhập hiển thị My Profile | [BK_AUTH_TC_176](../../testcases/_book-api/auth/web/parts/part_03_web_ho_so.md) | Web | Medium | [profile.spec.ts](../../../src/tests/web/auth/profile.spec.ts) | ✅ PASS (2 biến thể) | [AMB-BK-AUTH-29 (không còn tái hiện)](../../bugs/_book-api/README.md) |
 | REQ-BK-AUTH-105 | My Profile: bỏ trống Name bị chặn | [BK_AUTH_TC_178](../../testcases/_book-api/auth/web/parts/part_03_web_ho_so.md) | Web | High | [profile.spec.ts](../../../src/tests/web/auth/profile.spec.ts) | ✅ PASS · kỳ vọng đã đổi (2 biến thể) | — |
@@ -132,6 +132,23 @@ Android chưa thực hiện.
 | REQ-BK-USER-95 | Gửi lại email của chính mình khác hoa/thường được chấp nhận | [BK_USER_TC_098](../../testcases/_book-api/user/api/parts/part_03_api_sua_xoa.md) | API | High | [ownership.spec.ts](../../../src/tests/api/user/ownership.spec.ts) | ✅ PASS | — |
 | REQ-BK-USER-105 | Người dùng sửa được chính mình qua API | [BK_USER_TC_101](../../testcases/_book-api/user/api/parts/part_03_api_sua_xoa.md) | API | Medium | [ownership.spec.ts](../../../src/tests/api/user/ownership.spec.ts) | ✅ PASS | — |
 | REQ-BK-USER-106 | Trường ngoài schema bị bỏ qua khi sửa | [BK_USER_TC_102](../../testcases/_book-api/user/api/parts/part_03_api_sua_xoa.md) | API | High | [ownership.spec.ts](../../../src/tests/api/user/ownership.spec.ts) | ✅ PASS | — |
+| REQ-BK-USER-20 | Đã đăng nhập có nút New user và nút ⋮ mỗi dòng | [BK_USER_TC_108](../../testcases/_book-api/user/mobile/parts/part_01_mobile_danh_sach.md) | Android | High | [user-list.spec.ts](../../../src/tests/mobile/user/user-list.spec.ts) | ✅ PASS | — |
+| REQ-BK-USER-36 | Hộp thoại Update user điền sẵn dữ liệu | [BK_USER_TC_116](../../testcases/_book-api/user/mobile/parts/part_02_mobile_them_sua_xoa.md) | Android | High | [user-dialog.spec.ts](../../../src/tests/mobile/user/user-dialog.spec.ts) | ✅ PASS (2 biến thể) | — |
+| REQ-BK-USER-08 | Tìm kiếm theo từ khoá | [BK_USER_TC_121](../../testcases/_book-api/user/mobile/parts/part_01_mobile_danh_sach.md) | Android | High | [user-list.spec.ts](../../../src/tests/mobile/user/user-list.spec.ts) | ✅ PASS (2 biến thể) | — |
+| REQ-BK-USER-15 | Điều kiện lọc tự áp dụng khi nhập Value | [BK_USER_TC_130](../../testcases/_book-api/user/mobile/parts/part_01_mobile_danh_sach.md) | Android | High | [user-list.spec.ts](../../../src/tests/mobile/user/user-list.spec.ts) | ✅ PASS (3 biến thể) | — |
+| REQ-BK-USER-26 | Add user: bỏ trống Name bị chặn | [BK_USER_TC_134](../../testcases/_book-api/user/mobile/parts/part_02_mobile_them_sua_xoa.md) | Android | High | [user-dialog.spec.ts](../../../src/tests/mobile/user/user-dialog.spec.ts) | ✅ PASS | — |
+| REQ-BK-USER-27 | Add user: bỏ trống Email bị chặn | [BK_USER_TC_135](../../testcases/_book-api/user/mobile/parts/part_02_mobile_them_sua_xoa.md) | Android | High | [user-dialog.spec.ts](../../../src/tests/mobile/user/user-dialog.spec.ts) | ✅ PASS | — |
+| REQ-BK-USER-28 | Add user: Password bắt buộc | [BK_USER_TC_136](../../testcases/_book-api/user/mobile/parts/part_02_mobile_them_sua_xoa.md) | Android | High | [user-dialog.spec.ts](../../../src/tests/mobile/user/user-dialog.spec.ts) | ✅ PASS | — |
+| REQ-BK-USER-31 | Add user: Email sai định dạng bị chặn | [BK_USER_TC_140](../../testcases/_book-api/user/mobile/parts/part_02_mobile_them_sua_xoa.md) | Android | High | [user-dialog.spec.ts](../../../src/tests/mobile/user/user-dialog.spec.ts) | ✅ PASS (4 biến thể) | — |
+| REQ-BK-USER-124 | Mở lại Add user hoặc Update user không mang lỗi cũ | [BK_USER_TC_141](../../testcases/_book-api/user/mobile/parts/part_02_mobile_them_sua_xoa.md) | Android | High | [user-dialog.spec.ts](../../../src/tests/mobile/user/user-dialog.spec.ts) | 🐞 Lỗi đã biết | [REQ-BK-USER-124 (còn lỗi)](../../bugs/_book-api/README.md) |
+| REQ-BK-USER-22 | Không sửa/xoá chính mình từ danh sách | [BK_USER_TC_144](../../testcases/_book-api/user/mobile/parts/part_01_mobile_danh_sach.md) | Android | High | [user-list.spec.ts](../../../src/tests/mobile/user/user-list.spec.ts) | ✅ PASS | — |
+| REQ-BK-USER-23 | Menu của dòng người khác cho Edit và Delete | [BK_USER_TC_145](../../testcases/_book-api/user/mobile/parts/part_01_mobile_danh_sach.md) | Android | High | [user-list.spec.ts](../../../src/tests/mobile/user/user-list.spec.ts) | ✅ PASS | — |
+| REQ-BK-USER-01 | Không cần đăng nhập vẫn xem được danh sách người dùng | [BK_USER_TC_150](../../testcases/_book-api/user/mobile/parts/part_01_mobile_danh_sach.md) | Android | High | [user-list.spec.ts](../../../src/tests/mobile/user/user-list.spec.ts) | ✅ PASS | — |
+| REQ-BK-USER-19 | Khách không có nút tạo và nút thao tác dòng | [BK_USER_TC_151](../../testcases/_book-api/user/mobile/parts/part_01_mobile_danh_sach.md) | Android | High | [user-list.spec.ts](../../../src/tests/mobile/user/user-list.spec.ts) | ✅ PASS | — |
+| REQ-BK-USER-32 | Add user: mật khẩu xác nhận phải khớp | [BK_USER_TC_157](../../testcases/_book-api/user/mobile/parts/part_02_mobile_them_sua_xoa.md) | Android | High | [user-dialog.spec.ts](../../../src/tests/mobile/user/user-dialog.spec.ts) | ✅ PASS | — |
+| REQ-BK-USER-33 | Email đã tồn tại bị từ chối khi tạo người dùng | [BK_USER_TC_158](../../testcases/_book-api/user/mobile/parts/part_02_mobile_them_sua_xoa.md) | Android | High | [user-dialog.spec.ts](../../../src/tests/mobile/user/user-dialog.spec.ts) | ✅ PASS (2 biến thể) | — |
+| REQ-BK-USER-34 | Tạo người dùng thành công | [BK_USER_TC_159](../../testcases/_book-api/user/mobile/parts/part_02_mobile_them_sua_xoa.md) | Android | Critical | [user-dialog.spec.ts](../../../src/tests/mobile/user/user-dialog.spec.ts) | ✅ PASS | — |
+| REQ-BK-USER-35 | Tài khoản vừa tạo đăng nhập được bằng mật khẩu đã đặt | [BK_USER_TC_160](../../testcases/_book-api/user/mobile/parts/part_02_mobile_them_sua_xoa.md) | Android | High | [user-dialog.spec.ts](../../../src/tests/mobile/user/user-dialog.spec.ts) | ✅ PASS | — |
 
 ## 3. Độ phủ theo REQ của module AUTH
 
