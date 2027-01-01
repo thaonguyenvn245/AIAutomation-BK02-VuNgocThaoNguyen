@@ -113,7 +113,7 @@ reports/        Mọi output khi chạy, không commit
 | Locator Android | Appium MCP | [26 locator đều đúng](docs/mobile-survey-appium-mcp.md) |
 | 21 TC lệch bản gốc | Assert theo Expected gốc | App trả khác, [chờ xác nhận](docs/reviews/2027-01-01-review-testcases.md) |
 | `@KnownBug` | Assert theo Expected gốc | TC 080, 131, 141, 152 còn lỗi, [có bug report](docs/bugs/_book-api/README.md) |
-| Dữ liệu test còn sót | `npm run cleanup -- --check` | 0 người dùng, 0 sách |
+| Dữ liệu test còn sót | `npm run cleanup -- --check` | 0 người dùng |
 | Truy vết REQ → TC → kết quả | `npm run rtm` | 123 TC, 132 cặp REQ-TC, không đứt |
 | Report Allure | `npm run report:generate` | Tạo được, có ảnh ở đầu trang |
 | Mật khẩu, token trong repo | Quét nội dung thay đổi trước khi push | Chỉ có mật khẩu mẫu nằm sẵn trong bộ TC được cấp |
