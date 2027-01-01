@@ -99,4 +99,14 @@ AI dùng: Claude Code.
 | Android | Screen Object, 17 TC, E2E | Khảo sát app thật trên emulator trước khi viết. Sửa: chờ tab sau khi đăng xuất, locator trùng ô tìm kiếm, ô Name đổi `hint` khi còn lỗi. Máy ngủ làm 2 test đỏ giả |
 | Review | Tự review theo rubric | Bắt được `TC_160` sai luồng và một assert có thể đạt giả ở `TC_137` |
 
+### Học viên kiểm soát AI thế nào
+
+| Việc học viên làm | Kết quả |
+|---|---|
+| Giao yêu cầu theo từng bước (kiểm kê TC, khung dự án, API, Web, E2E) | Mỗi bước có đầu ra riêng để đối chiếu |
+| Đặt mã dữ liệu `Nguyen01`/`Nguyen02`, yêu cầu liệt kê file và dòng đã đổi trước khi commit | Phát hiện cần dọn dữ liệu cho cả hai tiền tố |
+| Đối chiếu repo với cấu trúc nộp bài của giảng viên | Lộ ra nhiều mục còn thiếu, AI phải tái cấu trúc |
+| Đưa điều kiện bắt buộc, số lượng tối thiểu và thang điểm để AI đối chiếu lại | Bổ sung Android, danh sách chọn TC, review code, ghi chú bảo trì |
+| Đổi tên repo đúng quy ước `AIAutomation-<Mã đề tài>-<Họ tên>` | Link trong repo được cập nhật theo |
+
 Quyết định của học viên: chọn đề tài và phạm vi, mã `Nguyen01`/`Nguyen02`, chạy trên demo thật, giữ kỳ vọng gốc cho `TC_062`/`075`, và yêu cầu làm đủ phần Android.
