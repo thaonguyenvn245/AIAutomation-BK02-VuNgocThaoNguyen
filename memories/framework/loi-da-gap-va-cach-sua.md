@@ -13,3 +13,4 @@
 | Android: không thấy tab sau khi đăng xuất | App về thẳng trang Sign in, không có thanh tab | Đăng nhập tiếp bằng `LoginScreen.submit()` |
 | Android: `strict mode violation` khi tìm theo tên | Chữ đang gõ ở ô tìm kiếm trùng tên trong bảng | Dùng `nameInList()` (chỉ `TextView`) |
 | Android: không thấy ô Name khi hộp thoại còn lỗi cũ | `hint` của ô kèm câu lỗi | Chờ nút `Save` thay vì ô Name |
+| Android: thỉnh thoảng app kẹt ở màn hình khởi động, `Không thấy thẻ "Book management sign in"`, test treo tới hết giờ | Fixture xoá dữ liệu khi app đang mở. Khoảng 1 giây sau Android mới dọn màn hình cũ (logcat: `Destroy timeout of remove-task, attempt to kill`) và giết nhầm tiến trình vừa mở | `resetApp()`: đóng app, chờ `getCurrentPackage()` khác app, rồi mới xoá và mở. Đo qua Appium: trước 5/5 lần có nguy cơ, sau 0/8 |

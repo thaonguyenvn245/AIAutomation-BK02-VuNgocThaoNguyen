@@ -25,6 +25,17 @@ function serverReady(): Promise<boolean> {
   return fetch(`http://${SERVER.hostname}:${SERVER.port}/status`).then(({ ok }) => ok, () => false);
 }
 
+/**
+ * Xoá dữ liệu rồi mở app. Phải chờ màn hình cũ đóng hẳn trước khi xoá: nếu không, khoảng 1 giây sau Android
+ * mới dọn màn hình cũ và giết nhầm tiến trình vừa mở, app kẹt ở màn hình khởi động.
+ */
+async function resetApp(driver: Driver): Promise<void> {
+  await driver.execute('mobile: terminateApp', { appId: APP_ID });
+  await driver.waitUntil(async () => (await driver.getCurrentPackage()) !== APP_ID, { timeout: 10_000, interval: 100, timeoutMsg: 'App chưa đóng hẳn' });
+  await driver.execute('mobile: clearApp', { appId: APP_ID });
+  await driver.execute('mobile: activateApp', { appId: APP_ID });
+}
+
 export const test = base.extend<MobileFixtures, { appiumServer: void }>({
   /** Dùng lại server Appium đang chạy, nếu chưa có thì tự khởi động bản cài trong project. */
   appiumServer: [
@@ -49,8 +60,7 @@ export const test = base.extend<MobileFixtures, { appiumServer: void }>({
         logLevel: 'error',
         capabilities: { ...capabilities.android, ...(config.androidUdid && { 'appium:udid': config.androidUdid }) } as WebdriverIO.Capabilities,
       });
-      await session.execute('mobile: clearApp', { appId: APP_ID });
-      await session.execute('mobile: activateApp', { appId: APP_ID });
+      await resetApp(session);
       return session;
     });
     try {
