@@ -7,6 +7,7 @@ import { splitRow, TC_FILES, tcCatalog, type TestCase } from '../utils/tcCatalog
  * npm run rtm: nối REQ → TC → script → kết quả của lượt chạy gần nhất (reports/results.json).
  * - Ghi docs/traceability/_book-api/traceability_matrix.md
  * - Thêm hoặc cập nhật cột cuối "Automation Script" trong bộ TC gốc, không đụng các cột khác.
+ * - Cập nhật cột automation của RTM module được cấp (AUTH, USER) và mục đối soát trong index TC.
  */
 const COLUMN = 'Automation Script';
 const RTM = 'docs/traceability/_book-api/traceability_matrix.md';
@@ -52,7 +53,7 @@ function readOutcomes(): { outcomes: Map<string, Outcome>; startedAt: Date; tota
           else if (run.expectedStatus === 'failed') outcome.expectedFail++;
           else outcome.passed++;
           for (const { type, description = '' } of run.annotations) {
-            if (type === 'spec-changed') outcome.changed = true;
+            if (type === 'deviation') outcome.changed = true;
             if (type.startsWith('known-bug')) outcome.bugs.add(`${description.split(':')[0]} ${type === 'known-bug' ? '(còn lỗi)' : '(không còn tái hiện)'}`);
           }
           outcomes.set(id, outcome);
@@ -67,8 +68,9 @@ function readOutcomes(): { outcomes: Map<string, Outcome>; startedAt: Date; tota
 
 function resultOf({ failed, expectedFail, skipped, passed, changed }: Outcome): string {
   const runs = failed + expectedFail + skipped + passed;
-  const suffix = `${changed ? ' · kỳ vọng đã đổi' : ''}${runs > 1 ? ` (${runs} biến thể)` : ''}`;
+  const suffix = runs > 1 ? ` (${runs} biến thể)` : '';
   if (failed) return `❌ FAIL${suffix}`;
+  if (changed) return `⚠️ Lệch TC gốc${suffix}`;
   if (expectedFail) return `🐞 Lỗi đã biết${suffix}`;
   return `${skipped ? '⏭️ SKIP' : '✅ PASS'}${suffix}`;
 }
@@ -151,7 +153,7 @@ function writeMatrix(outcomes: Map<string, Outcome>, startedAt: Date, total: num
 > Sinh bằng \`npm run rtm\` từ \`reports/results.json\`, không sửa tay. Lượt chạy: ${day}, ${startedAt.toISOString()}, ${total} test, ${automated.length} TC ID, ${failed} TC FAIL.
 
 - **✅ PASS**: đạt. **🐞 Lỗi đã biết**: test đang fail đúng triệu chứng của bug đã ghi, không sửa assert.
-- **kỳ vọng đã đổi**: ứng dụng đổi hành vi sau khi TC gốc được viết. Kỳ vọng gốc ghi trong report Allure và [final-report.md](../../final-report.md).
+- **⚠️ Lệch TC gốc**: app trả khác Expected của TC. Assert giữ đúng Expected gốc, test được tính là lỗi dự kiến, không tính vào pass rate. Chi tiết: [báo cáo review](../../reviews/2027-01-01-review-testcases.md).
 
 ## 1. Độ phủ theo nền tảng (module AUTH và USER)
 
@@ -178,7 +180,94 @@ ${coverage.join('\n')}
   process.stdout.write(`RTM: ${automated.length} TC, ${rows.length} cặp REQ-TC, ${failed} FAIL\n`);
 }
 
+const MODULES = ['AUTH', 'USER'] as const;
+const BLOCK_START = '<!-- BK02:BEGIN, sinh bằng npm run rtm -->';
+const BLOCK_END = '<!-- BK02:END -->';
+const RTM_HEADER = '| REQ ID | Yêu cầu | Nền tảng | TC IDs | Trạng thái |';
+const TODO_HEADER = '| TC ID | Nền tảng | Priority | Automation dự kiến | Ghi chú |';
+
+const bar = (done: number, total: number) => '▰'.repeat(Math.floor((done / total) * 10)).padEnd(10, '▱');
+
+/** Thay phần đầu của ô trạng thái, giữ ghi chú đi sau như "· REQ đã sửa". */
+const withState = (cell: string, state: string) => cell.replace(/^(✅ Đã automate|🟣 Automate một phần( \(\d+\/\d+ TC\))?|🟡 Thủ công)/, state);
+
+/** RTM module được cấp: cập nhật trạng thái từng REQ, thêm cột script và kết quả lần chạy cuối. */
+function updateModuleMatrix(module: (typeof MODULES)[number], outcomes: Map<string, Outcome>, day: string): void {
+  const key = module.toLowerCase();
+  const file = `docs/traceability/_book-api/${key}/traceability_matrix_${key}.md`;
+  const target = path.join(ROOT_DIR, file);
+  const cases = [...tcCatalog.values()].filter((testCase) => testCase.module === module);
+  const done = cases.filter(({ id }) => outcomes.has(id)).length;
+  const cell = (id: string) => {
+    const outcome = outcomes.get(id)!;
+    const spec = specPath(outcome.file);
+    return `[${id.replace(/^BK_[A-Z]+_/, '')}](${path.posix.relative(path.posix.dirname(file), spec)}) ${resultOf(outcome)}`;
+  };
+  const reqs = { all: 0, some: 0, none: 0 };
+  let table: 'rtm' | 'todo' | undefined;
+  const lines = readFileSync(target, 'utf8').split('\n').map((line) => {
+    if (line.startsWith(RTM_HEADER)) table = 'rtm';
+    else if (line.startsWith(TODO_HEADER)) table = 'todo';
+    else if (!line.startsWith('|')) table = undefined;
+    if (line.startsWith(RTM_HEADER)) return `${RTM_HEADER} Automation: script và kết quả lần chạy cuối |`;
+    if (line.startsWith(TODO_HEADER)) return `${TODO_HEADER} Automation thực tế |`;
+    if (table && /^\|[-| :]+\|$/.test(line)) return '|---|---|---|---|---|---|';
+    if (!table) return line;
+    const cells = splitRow(line).slice(0, 5);
+    if (table === 'todo') return `| ${cells.join(' | ')} | ${outcomes.has(cells[0]!) ? cell(cells[0]!) : 'Chưa'} |`;
+    const ids = cells[3]!.match(/BK_\w+?_TC_\d+/g) ?? [];
+    const own = ids.filter((id) => outcomes.has(id));
+    const state = own.length === 0 ? 'none' : own.length === ids.length ? 'all' : 'some';
+    reqs[state]++;
+    cells[4] = withState(cells[4]!, { none: '🟡 Thủ công', all: '✅ Đã automate', some: `🟣 Automate một phần (${own.length}/${ids.length} TC)` }[state]);
+    return `| ${cells.join(' | ')} | ${own.map(cell).join('<br>') || '—'} |`;
+  });
+  const percent = Math.round((done / cases.length) * 100);
+  const text = lines
+    .join('\n')
+    .replace(/\*\*\d+\/\d+ TC có script automation\*\* · \*\*[^*]+\*\*/, `**${done}/${cases.length} TC có script automation** · **lần chạy cuối ${day}**`)
+    .replace(/^\| Automation Coverage \|.*$/m, `| Automation Coverage | \`${bar(done, cases.length)}\` | **${done}/${cases.length}** TC (${percent}%) |`)
+    .replace(/(\| ✅ Đã automate \|.*\n\|[-:| ]+\|\n\| )\d+ \| \d+ \| \d+/, `$1${reqs.all} | ${reqs.some} | ${reqs.none}`)
+    .replace(/Automation: [^·|]+· Checklist: ([^·|]+)· Kết quả chạy: [^·|]+·/, `Automation: \`src/tests/\` · Checklist: $1· Kết quả chạy: \`reports/results.json\`, ${day} ·`)
+    .replace(' — chưa nối được vì TC chưa chạy', ', nối ở cột kết quả')
+    .replace(/^1\. ▶️ .*$/m, `1. ▶️ **${cases.length - done} TC chưa có script**, chưa chạy trong gói BK02. Lý do loại: [automation-case-selection.md](../../../automation-case-selection.md)`)
+    .replace(/^2\. 🟡 .*$/m, '2. 🟡 **Xử lý TC lệch bản gốc:** [báo cáo review](../../../reviews/2027-01-01-review-testcases.md)')
+    .replace(/^## 4\. .*$/m, '## 4. Trạng thái automate của từng TC')
+    .replace(/— chưa có script automation/, '— mã TC được kiểm khi nạp test');
+  writeFileSync(target, text);
+}
+
+/** Ghi kết quả chọn và chạy của gói vào mục "Đối soát cột Automation" trong index TC. Nội dung gốc giữ nguyên. */
+function updateIndex(module: (typeof MODULES)[number], outcomes: Map<string, Outcome>, day: string): void {
+  const target = path.join(ROOT_DIR, `docs/testcases/_book-api/${module.toLowerCase()}/TEST_CASES_${module}_SUMMARY.md`);
+  const rows = ['Android', 'API', 'Web'].map((platform) => {
+    const all = [...tcCatalog.values()].filter((testCase) => testCase.module === module && testCase.platform === platform);
+    const results = all.flatMap(({ id }) => outcomes.get(id) ?? []).map(resultOf);
+    const count = (icon: string) => results.filter((result) => result.startsWith(icon)).length;
+    return `| ${platform} | ${all.length} | ${results.length} | ${all.length - results.length} | ${count('✅')} | ${count('⚠️')} | ${count('🐞')} | ${count('❌')} |`;
+  });
+  const block = `${BLOCK_START}
+### Đối soát gói BK02 (lần chạy ${day})
+
+| Nền tảng | Tổng TC | Đã tự động | Không chọn | ✅ PASS | ⚠️ Lệch TC gốc | 🐞 Lỗi đã biết | ❌ FAIL |
+|---|---:|---:|---:|---:|---:|---:|---:|
+${rows.join('\n')}
+
+Lý do không chọn: [automation-case-selection.md](../../../automation-case-selection.md). TC lệch: [báo cáo review](../../../reviews/2027-01-01-review-testcases.md).
+${BLOCK_END}
+`;
+  const source = readFileSync(target, 'utf8');
+  const old = new RegExp(`${BLOCK_START}[\\s\\S]*?${BLOCK_END}\\n`);
+  const next = old.test(source) ? source.replace(old, () => block) : source.replace(/(\n## Đối soát cột Automation\n\n)/, (heading) => `${heading}${block}\n`);
+  if (!next.includes(BLOCK_START)) throw new Error(`Không thấy mục "Đối soát cột Automation" trong index ${module}`);
+  writeFileSync(target, next);
+}
+
 const { outcomes, startedAt, total } = readOutcomes();
 const day = startedAt.toLocaleDateString('en-GB', { timeZone: 'Asia/Ho_Chi_Minh' }).replaceAll('/', '-');
 writeMatrix(outcomes, startedAt, total, day);
 updateTestCaseFiles(outcomes, day);
+for (const module of MODULES) {
+  updateModuleMatrix(module, outcomes, day);
+  updateIndex(module, outcomes, day);
+}

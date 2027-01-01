@@ -588,6 +588,18 @@ Phủ một phần: **Active → (đã xoá)** TC_153 · **Active → Inactive**
 
 ## Đối soát cột Automation
 
+<!-- BK02:BEGIN, sinh bằng npm run rtm -->
+### Đối soát gói BK02 (lần chạy 01-01-2027)
+
+| Nền tảng | Tổng TC | Đã tự động | Không chọn | ✅ PASS | ⚠️ Lệch TC gốc | 🐞 Lỗi đã biết | ❌ FAIL |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Android | 53 | 17 | 36 | 16 | 0 | 1 | 0 |
+| API | 57 | 5 | 52 | 3 | 2 | 0 | 0 |
+| Web | 50 | 0 | 50 | 0 | 0 | 0 | 0 |
+
+Lý do không chọn: [automation-case-selection.md](../../../automation-case-selection.md). TC lệch: [báo cáo review](../../../reviews/2027-01-01-review-testcases.md).
+<!-- BK02:END -->
+
 | Nền tảng | Yes | Partial | No | ⏸️ Hoãn |
 |---|---|---|---|---|
 | Web | 49 | 1 | 0 | 14 (`@NeedsVerify` — nằm trong Yes / Partial) |
