@@ -121,16 +121,16 @@ reports/        Mọi output khi chạy, không commit
 
 ## AI sinh gì, đã kiểm và sửa gì
 
-| Chặng | AI sinh | AI tự kiểm, sửa | Học viên giao việc, quyết định |
+| Chặng | AI sinh | AI kiểm, sửa | Học viên kiểm, sửa, quyết định |
 |---|---|---|---|
-| 0. Bộ kit | `CLAUDE.md`, rules, commands, skill | Viết lại theo Playwright TS và app Book, ghi ở `.claude/CUSTOMIZATION.md` | Gửi yêu cầu chặng này của đề, yêu cầu bổ sung phần thiếu |
-| 1. Memories | 13 file kiến thức | Cập nhật theo lỗi gặp thật | Gửi yêu cầu chặng này của đề, yêu cầu bổ sung phần thiếu |
-| 2. Chọn case | Danh sách TC chọn và loại | Đối chiếu để mọi TC trong gói đều được tính | Yêu cầu làm sau khi hỏi mức điểm từng chặng |
-| 3. Framework | Client API, Page/Screen Object, fixture | Phát hiện lộ token và mật khẩu test trong report, đã che | Đối chiếu repo với cấu trúc nộp bài, phát hiện thiếu nhiều mục, yêu cầu làm lại |
-| 4. Script | Test API, Web, Android, E2E | Khảo sát trang và app thật, kiểm lại locator Android bằng Appium MCP sau khi viết script. Bỏ mã TC tự đặt. Từng đổi assert của 20 TC theo app, sau đó trả về Expected gốc | Đặt mã `Nguyen01`/`Nguyen02`, yêu cầu xem dòng đã đổi, yêu cầu làm Android, yêu cầu bổ sung Appium MCP nếu đề có ghi, **yêu cầu trả 20 TC về Expected gốc theo quy định của đề** |
-| 5. Review code | Báo cáo review | Bắt được `TC_160` sai luồng, một assert ở `TC_137` có thể đạt giả | Yêu cầu làm chặng này sau khi hỏi mức điểm |
-| 6. Chạy, xử lý đỏ | Phân tích lỗi, bug report | Tìm ra Dashboard làm server quá tải, giảm tải thay vì bật retry. Máy ngủ làm test Android đỏ giả. Sửa lỗi chập chờn khi mở app Android (`resetApp()`) | Hỏi lý do lượt chạy lâu |
-| 7. Bảo trì | Ghi chú trước/sau | Lấy từ hai thay đổi xảy ra thật | Yêu cầu làm chặng này sau khi hỏi mức điểm |
-| 8. Report, CI | Allure, GitHub Actions | Sửa link bug bị đảo, kiểm CI xanh | Tạo repo trên GitHub, đổi tên đúng quy ước, yêu cầu push |
+| 0. Bộ kit | `CLAUDE.md`, rules, commands, skill | Viết lại theo Playwright TS và app Book, ghi ở `.claude/CUSTOMIZATION.md` | Gửi yêu cầu của đề, đối chiếu và yêu cầu bổ sung phần thiếu |
+| 1. Memories | 13 file kiến thức | Cập nhật theo lỗi gặp thật | Gửi yêu cầu của đề, đối chiếu và yêu cầu bổ sung phần thiếu |
+| 2. Chọn case | Danh sách TC chọn và loại | Đối chiếu để mọi TC trong gói đều được tính | Đối chiếu thang điểm từng chặng, yêu cầu làm phần chọn và loại TC |
+| 3. Framework | Client API, Page/Screen Object, fixture | Phát hiện lộ token và mật khẩu test trong report, đã che | Đối chiếu repo với cấu trúc nộp bài của đề, yêu cầu bổ sung các mục thiếu |
+| 4. Script | Test API, Web, Android, E2E | Khảo sát trang và app thật, kiểm lại locator Android bằng Appium MCP sau khi viết script. Bỏ mã TC tự đặt. Từng đổi assert của 20 TC theo app, sau đó trả về Expected gốc | Chọn mã dữ liệu `Nguyen01`/`Nguyen02`, yêu cầu liệt kê file và dòng đã đổi trước khi commit. Yêu cầu làm Android và Appium MCP theo đề. **Yêu cầu trả 20 TC về Expected gốc theo quy định của đề** |
+| 5. Review code | Báo cáo review | Bắt được `TC_160` sai luồng, một assert ở `TC_137` có thể đạt giả | Đối chiếu thang điểm, yêu cầu làm chặng review |
+| 6. Chạy, xử lý đỏ | Phân tích lỗi, bug report | Tìm ra Dashboard làm server quá tải, giảm tải thay vì bật retry. Máy ngủ làm test Android đỏ giả. Sửa lỗi chập chờn khi mở app Android (`resetApp()`) | **Tự chạy lại `npm test`** lúc 09:32: 158 test, 0 đỏ ngoài dự kiến. Hỏi lý do lượt chạy lâu |
+| 7. Bảo trì | Ghi chú trước/sau | Lấy từ hai thay đổi xảy ra thật | Đối chiếu thang điểm, yêu cầu làm phần bảo trì |
+| 8. Report, CI | Allure, GitHub Actions | Sửa link bug bị đảo, kiểm CI xanh | Tạo repo, đổi tên đúng quy ước. **Tự mở report Allure** bằng `npm run report`. Đặt email tài khoản vào GitHub Secrets và **tự chạy workflow trên GitHub Actions**, [lượt #10 xanh](https://github.com/thaonguyenvn245/AIAutomation-BK02-VuNgocThaoNguyen/actions/runs/53078590526) |
 | 9. Truy vết | RTM sinh tự động, cột Automation Script | Kiểm không có REQ bị đứt, không đổi cột gốc. Đã cập nhật RTM module AUTH và USER; BOOK ngoài gói | Đối chiếu yêu cầu chuỗi truy vết của đề |
-| 10. Trình bày | README, báo cáo | Lấy số liệu từ hai lượt chạy thật | Đưa yêu cầu và thang điểm của đề để đối chiếu lại |
+| 10. Trình bày | README, báo cáo | Lấy số liệu từ hai lượt chạy thật | Đối chiếu bài với yêu cầu và thang điểm của đề, **tự sửa README trên GitHub** |
