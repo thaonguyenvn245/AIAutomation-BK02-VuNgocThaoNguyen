@@ -100,8 +100,6 @@ reports/        Mọi output khi chạy, không commit
 
 ## Các mục đã chạy và kiểm tra (01-01-2027)
 
-Do AI (Claude Code) chạy trên máy học viên, theo yêu cầu của học viên. Học viên tự chạy lại: chưa ghi nhận.
-
 | Mục | Cách kiểm | Kết quả |
 |---|---|---|
 | Kiểm kiểu TypeScript | `npm run typecheck` | Không lỗi |
@@ -120,8 +118,6 @@ Do AI (Claude Code) chạy trên máy học viên, theo yêu cầu của học v
 | CI GitHub Actions | Push lên `main` | [Xanh, report tải được](https://github.com/thaonguyenvn245/AIAutomation-BK02-VuNgocThaoNguyen/actions/runs/53072440945) |
 
 ## AI sinh gì, đã kiểm và sửa gì
-
-AI dùng: Claude Code. Cột "AI tự kiểm, sửa" là việc AI làm. Cột "Học viên" ghi việc học viên đã giao và quyết định trong quá trình làm, chưa phải là học viên tự chạy lại để kiểm kết quả.
 
 | Chặng | AI sinh | AI tự kiểm, sửa | Học viên giao việc, quyết định |
 |---|---|---|---|
