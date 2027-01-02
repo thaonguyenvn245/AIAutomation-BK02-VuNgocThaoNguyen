@@ -6,7 +6,7 @@ Số liệu lấy từ các lượt chạy thật trên máy ngày 01-01-2027, A
 
 Cả bộ (`npm run test:all`: API, Web, E2E, Android) chạy 2 lượt liên tiếp. RTM và report Allure lấy từ lượt 2.
 
-| Lượt | Bắt đầu (+07) | Nhóm | Test | Đạt | Lệch TC gốc | Lỗi đã biết | Đỏ ngoài dự kiến | Thời gian cả lượt |
+| Lượt | Bắt đầu (+07) | Nhóm | Total | PASS | FAIL (Expected Mismatch) | FAIL (Known Bug) | FAIL (Unexpected) | Thời gian cả lượt |
 |---|---|---|---:|---:|---:|---:|---:|---|
 | 1 | 21:58 | API · Web · E2E | 158 | 129 | 27 | 2 | 0 | 11,0 phút |
 | 1 | 21:58 | Android | 26 | 23 | 1 | 2 | 0 | |
@@ -15,9 +15,10 @@ Cả bộ (`npm run test:all`: API, Web, E2E, Android) chạy 2 lượt liên ti
 
 Chạy cùng lúc tối đa 5 luồng, riêng API 3, Android 1.
 
-- **Học viên chạy lại** `npm test` lúc 09:32 (không gồm Android): 158 test trong 1,5 phút, số đạt, lệch và lỗi đã biết giống phần API, Web, E2E ở trên.
-- **Pass rate:** 152/152 test, không tính lỗi dự kiến. Trên toàn bộ: 152/184 test, 98/123 TC đạt đúng Expected gốc.
-- **Lỗi dự kiến:** test đang fail đúng triệu chứng đã ghi, assert giữ nguyên. Gồm lỗi đã biết (TC_080, TC_131, TC_141, TC_152) và 21 TC lệch ở mục 4.
+- **Học viên chạy lại** `npm test` lúc 09:32 (không gồm Android): 158 test trong 1,5 phút, số PASS và từng loại FAIL giống phần API, Web, E2E ở trên.
+- **Pass rate:** 152/184 test (83%), 98/123 TC (80%). Nếu loại các FAIL đã xác định nguyên nhân: 152/152 test.
+- **BLOCKED:** 0. **SKIPPED:** 0.
+- **FAIL đã xác định nguyên nhân (Expected Failure):** 32 test, gồm Known Bug (TC_080, TC_131, TC_141, TC_152) và 21 TC Expected Mismatch ở mục 4. Assert giữ nguyên. Playwright và Allure hiện các test này là "passed" vì chúng fail đúng như đã khai báo.
 - Không retry, không skip.
 
 **Lượt Android đỏ trước đó:** lúc 08:01 và 08:13, hai lượt có test đỏ hoặc treo ở bước mở app (`BK_USER_TC_130`, `134`, `140`, `159`). Nguyên nhân là framework xoá dữ liệu khi app chưa đóng hẳn, Android giết nhầm tiến trình vừa mở. Đã sửa ở `resetApp()` trong [mobile.fixture.ts](../src/fixtures/mobile.fixture.ts), không đổi assert. Các lượt trong bảng chạy sau khi sửa. Chi tiết: [lỗi đã gặp](../memories/framework/loi-da-gap-va-cach-sua.md).
@@ -39,12 +40,19 @@ Chạy cùng lúc tối đa 5 luồng, riêng API 3, Android 1.
 
 ## 3. TC `@KnownBug`
 
-- **Còn lỗi:** `BK_USER_TC_152` ([bug](bugs/_book-api/user/mobile/BUG_user_1798740005_TC152.md), Android), `BK_USER_TC_141` ([bug](bugs/_book-api/user/mobile/BUG_user_1798740004_TC141.md), Android), `BK_AUTH_TC_080` ([bug](bugs/_book-api/auth/api/BUG_auth_1798740001_TC080.md)) và `BK_AUTH_TC_131` ([bug](bugs/_book-api/auth/web/BUG_auth_1798740002_TC131.md)).
-- **Không còn tái hiện, test đạt thật:** `062`, `075` (F-19, [bug](bugs/_book-api/auth/api/BUG_auth_1798740003_TC062.md)), `090`, `098`, `099`, `102`, `103`, `104`, `154`, `176`, `183`, `190`. Xem [danh mục bug](bugs/_book-api/README.md).
+- **Open, Test Result FAIL:** `BK_USER_TC_152` ([bug](bugs/_book-api/user/mobile/BUG_user_1798740005_TC152.md), Android), `BK_USER_TC_141` ([bug](bugs/_book-api/user/mobile/BUG_user_1798740004_TC141.md), Android), `BK_AUTH_TC_080` ([bug](bugs/_book-api/auth/api/BUG_auth_1798740001_TC080.md)) và `BK_AUTH_TC_131` ([bug](bugs/_book-api/auth/web/BUG_auth_1798740002_TC131.md)).
+- **Verified, Test Result PASS:** `062`, `075` (F-19, [bug](bugs/_book-api/auth/api/BUG_auth_1798740003_TC062.md)), `090`, `098`, `099`, `102`, `103`, `104`, `154`, `176`, `183`, `190`. Xem [danh mục bug](bugs/_book-api/README.md).
 
-## 4. TC lệch bản gốc
+| Bug | Severity | Priority | Status |
+|---|---|---|---|
+| TC_152: Update user không lưu (Android) | Critical | High (P1) | Open |
+| TC_080: cookie `accessToken` thiếu cờ bảo mật | Major | Medium (P2) | Open |
+| TC_141: Add user còn hiện lỗi cũ (Android) | Minor | Medium (P2) | Open |
+| TC_131: mất query sau đăng nhập | Minor | Low (P3) | Open |
 
-21 TC giữ đúng Expected gốc nhưng app trả khác, vì ứng dụng đã đổi sau khi bộ TC được viết. Các TC này **không đạt**: test được đánh dấu lỗi dự kiến và không tính vào pass rate. Từng TC, Expected gốc và hành vi hiện nay: [báo cáo review](reviews/2027-01-01-review-testcases.md). Cần người phụ trách bộ TC xác nhận.
+## 4. TC Expected Mismatch
+
+21 TC giữ đúng Expected gốc nhưng app trả khác, vì ứng dụng đã đổi sau khi bộ TC được viết. Test Result của các TC này là **FAIL**, nhưng chưa log bug vì chưa kết luận là TC cũ hay bug (Need More Info). Từng TC, Expected gốc và hành vi hiện nay: [báo cáo review](reviews/2027-01-01-review-testcases.md). Cần người phụ trách bộ TC xác nhận.
 
 Ở những TC này, phần sau assertion bị lệch không được kiểm. Rõ nhất là `BK_AUTH_TC_145`.
 

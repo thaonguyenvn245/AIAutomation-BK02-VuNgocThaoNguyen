@@ -54,7 +54,7 @@ function readOutcomes(): { outcomes: Map<string, Outcome>; startedAt: Date; tota
           else outcome.passed++;
           for (const { type, description = '' } of run.annotations) {
             if (type === 'deviation') outcome.changed = true;
-            if (type.startsWith('known-bug')) outcome.bugs.add(`${description.split(':')[0]} ${type === 'known-bug' ? '(còn lỗi)' : '(không còn tái hiện)'}`);
+            if (type.startsWith('known-bug')) outcome.bugs.add(`${description.split(':')[0]} ${type === 'known-bug' ? '(Open)' : '(Verified)'}`);
           }
           outcomes.set(id, outcome);
         }
@@ -69,10 +69,10 @@ function readOutcomes(): { outcomes: Map<string, Outcome>; startedAt: Date; tota
 function resultOf({ failed, expectedFail, skipped, passed, changed }: Outcome): string {
   const runs = failed + expectedFail + skipped + passed;
   const suffix = runs > 1 ? ` (${runs} biến thể)` : '';
-  if (failed) return `❌ FAIL${suffix}`;
-  if (changed) return `⚠️ Lệch TC gốc${suffix}`;
-  if (expectedFail) return `🐞 Lỗi đã biết${suffix}`;
-  return `${skipped ? '⏭️ SKIP' : '✅ PASS'}${suffix}`;
+  if (failed) return `❌ FAIL (Unexpected)${suffix}`;
+  if (changed) return `⚠️ FAIL (Expected Mismatch)${suffix}`;
+  if (expectedFail) return `🐞 FAIL (Known Bug)${suffix}`;
+  return `${skipped ? '⏭️ SKIPPED' : '✅ PASS'}${suffix}`;
 }
 
 const specPath = (file: string) => `src/tests/${file.replace(/^.*src\/tests\//, '')}`;
@@ -150,10 +150,11 @@ function writeMatrix(outcomes: Map<string, Outcome>, startedAt: Date, total: num
   const failed = tests.filter((outcome) => outcome.failed).length;
   const text = `# Ma trận truy vết BK02: REQ → TC → script → kết quả
 
-> Sinh bằng \`npm run rtm\` từ \`reports/results.json\`, không sửa tay. Lượt chạy: ${day}, ${startedAt.toISOString()}, ${total} test, ${automated.length} TC ID, ${failed} TC FAIL.
+> Sinh bằng \`npm run rtm\` từ \`reports/results.json\`, không sửa tay. Lượt chạy: ${day}, ${startedAt.toISOString()}, ${total} test, ${automated.length} TC ID, ${failed} TC FAIL ngoài dự kiến.
 
-- **✅ PASS**: đạt. **🐞 Lỗi đã biết**: test đang fail đúng triệu chứng của bug đã ghi, không sửa assert.
-- **⚠️ Lệch TC gốc**: app trả khác Expected của TC. Assert giữ đúng Expected gốc, test được tính là lỗi dự kiến, không tính vào pass rate. Chi tiết: [báo cáo review](../../reviews/2027-01-01-review-testcases.md).
+- **✅ PASS**: Actual Result khớp Expected Result.
+- **🐞 FAIL (Known Bug)**: fail đúng triệu chứng của bug đang Open, không sửa assert.
+- **⚠️ FAIL (Expected Mismatch)**: app trả khác Expected của TC gốc, chờ xác nhận là TC cũ hay bug. Assert giữ đúng Expected gốc. Chi tiết: [báo cáo review](../../reviews/2027-01-01-review-testcases.md).
 
 ## 1. Độ phủ theo nền tảng (module AUTH và USER)
 
@@ -165,7 +166,7 @@ Android chạy trên emulator ở máy cá nhân, không chạy trên CI.
 
 ## 2. Chuỗi truy vết của TC đã tự động
 
-| REQ ID | Yêu cầu | TC ID | Nền tảng | Ưu tiên | Script | Kết quả | Bug |
+| REQ ID | Yêu cầu | TC ID | Nền tảng | Priority | Script | Test Result | Bug |
 |---|---|---|---|---|---|---|---|
 ${rows.join('\n')}
 
@@ -249,7 +250,7 @@ function updateIndex(module: (typeof MODULES)[number], outcomes: Map<string, Out
   const block = `${BLOCK_START}
 ### Đối soát gói BK02 (lần chạy ${day})
 
-| Nền tảng | Tổng TC | Đã tự động | Không chọn | ✅ PASS | ⚠️ Lệch TC gốc | 🐞 Lỗi đã biết | ❌ FAIL |
+| Nền tảng | Tổng TC | Đã tự động | Không chọn | ✅ PASS | ⚠️ FAIL (Expected Mismatch) | 🐞 FAIL (Known Bug) | ❌ FAIL (Unexpected) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 ${rows.join('\n')}
 

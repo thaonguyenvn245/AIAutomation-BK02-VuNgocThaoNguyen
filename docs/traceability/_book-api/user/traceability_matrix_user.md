@@ -102,7 +102,7 @@
 | REQ-BK-USER-33 | Email đã tồn tại bị từ chối khi tạo người dùng | Web · API · Android | BK_USER_TC_040, BK_USER_TC_064, BK_USER_TC_158 | 🟣 Automate một phần (1/3 TC) | [TC_158](../../../../src/tests/mobile/user/user-dialog.spec.ts) ✅ PASS (2 biến thể) |
 | REQ-BK-USER-34 | Tạo người dùng thành công | Web · Android | BK_USER_TC_009, BK_USER_TC_046, BK_USER_TC_047, BK_USER_TC_048, BK_USER_TC_049, BK_USER_TC_159 | 🟣 Automate một phần (1/6 TC) | [TC_159](../../../../src/tests/mobile/user/user-dialog.spec.ts) ✅ PASS |
 | REQ-BK-USER-35 | Tài khoản vừa tạo đăng nhập được bằng mật khẩu đã đặt | Web · API · Android | BK_USER_TC_011, BK_USER_TC_057, BK_USER_TC_160 | 🟣 Automate một phần (1/3 TC) | [TC_160](../../../../src/tests/mobile/user/user-dialog.spec.ts) ✅ PASS |
-| REQ-BK-USER-124 | Mở lại Add user hoặc Update user không mang lỗi cũ | Android | BK_USER_TC_141 | ✅ Đã automate | [TC_141](../../../../src/tests/mobile/user/user-dialog.spec.ts) 🐞 Lỗi đã biết |
+| REQ-BK-USER-124 | Mở lại Add user hoặc Update user không mang lỗi cũ | Android | BK_USER_TC_141 | ✅ Đã automate | [TC_141](../../../../src/tests/mobile/user/user-dialog.spec.ts) 🐞 FAIL (Known Bug) |
 | REQ-BK-USER-126 | Dữ liệu Add user giữ nguyên khi app xuống nền | Android | BK_USER_TC_148 | 🟡 Thủ công | — |
 | REQ-BK-USER-127 | Bàn phím không che ô đang nhập và nút Save của Add user | Android | BK_USER_TC_149 | 🟡 Thủ công | — |
 | REQ-BK-USER-131 | Xoay ngang khi đang mở Add user: dữ liệu giữ nguyên, hộp thoại chia 2 cột | Android | BK_USER_TC_156 | 🟡 Thủ công | — |
@@ -118,7 +118,7 @@
 | REQ-BK-USER-38 | Để trống mật khẩu khi cập nhật thì mật khẩu không đổi | Web · API | BK_USER_TC_041, BK_USER_TC_072 | 🟡 Thủ công | — |
 | REQ-BK-USER-39 | Tắt Active for login đánh dấu người dùng Inactive | Web | BK_USER_TC_042, BK_USER_TC_049 | 🟡 Thủ công | — |
 | REQ-BK-USER-40 | Bật lại Active for login cho đăng nhập lại | Web | BK_USER_TC_043, BK_USER_TC_049 | 🟡 Thủ công | — |
-| REQ-BK-USER-129 | Update user trên Android lưu thành công | Android | BK_USER_TC_152, BK_USER_TC_155 | 🟣 Automate một phần (1/2 TC) | [TC_152](../../../../src/tests/mobile/user/user-dialog.spec.ts) 🐞 Lỗi đã biết |
+| REQ-BK-USER-129 | Update user trên Android lưu thành công | Android | BK_USER_TC_152, BK_USER_TC_155 | 🟣 Automate một phần (1/2 TC) | [TC_152](../../../../src/tests/mobile/user/user-dialog.spec.ts) 🐞 FAIL (Known Bug) |
 
 ### 3.6. Xoá người dùng (STORY-BK-USER-06)
 
@@ -127,7 +127,7 @@
 | REQ ID | Yêu cầu | Nền tảng | TC IDs | Trạng thái | Automation: script và kết quả lần chạy cuối |
 |---|---|---|---|---|---|
 | REQ-BK-USER-41 | Xoá cần xác nhận | Web · Android | BK_USER_TC_014, BK_USER_TC_044, BK_USER_TC_117 | 🟡 Thủ công | — |
-| REQ-BK-USER-42 | Xác nhận xoá gỡ người dùng khỏi danh sách | Web · Android | BK_USER_TC_015, BK_USER_TC_049, BK_USER_TC_153 | 🟣 Automate một phần (1/3 TC) | [TC_153](../../../../src/tests/mobile/user/user-list.spec.ts) ⚠️ Lệch TC gốc |
+| REQ-BK-USER-42 | Xác nhận xoá gỡ người dùng khỏi danh sách | Web · Android | BK_USER_TC_015, BK_USER_TC_049, BK_USER_TC_153 | 🟣 Automate một phần (1/3 TC) | [TC_153](../../../../src/tests/mobile/user/user-list.spec.ts) ⚠️ FAIL (Expected Mismatch) |
 
 ### 3.7. Danh sách · tìm kiếm · sắp xếp · phân trang — API (STORY-BK-USER-07)
 
@@ -221,7 +221,7 @@
 | REQ-BK-USER-101 | `phone` · `address` · `avatarUrl` cập nhật được | API | BK_USER_TC_100 | 🟡 Thủ công | — |
 | REQ-BK-USER-102 | Sửa người dùng khi không có / sai token bị từ chối | API | BK_USER_TC_074 | 🟡 Thủ công | — |
 | REQ-BK-USER-103 | Sửa `id` không tồn tại trả 404 | API | BK_USER_TC_075 | 🟡 Thủ công | — |
-| REQ-BK-USER-104 | Người dùng đã đăng nhập sửa được người dùng khác | API | BK_USER_TC_076 | ✅ Đã automate | [TC_076](../../../../src/tests/api/user/ownership.spec.ts) ⚠️ Lệch TC gốc |
+| REQ-BK-USER-104 | Người dùng đã đăng nhập sửa được người dùng khác | API | BK_USER_TC_076 | ✅ Đã automate | [TC_076](../../../../src/tests/api/user/ownership.spec.ts) ⚠️ FAIL (Expected Mismatch) |
 | REQ-BK-USER-105 | Người dùng sửa được chính mình qua API | API | BK_USER_TC_101 | ✅ Đã automate | [TC_101](../../../../src/tests/api/user/ownership.spec.ts) ✅ PASS |
 | REQ-BK-USER-106 | Trường ngoài schema bị bỏ qua khi sửa | API | BK_USER_TC_102 | ✅ Đã automate | [TC_102](../../../../src/tests/api/user/ownership.spec.ts) ✅ PASS |
 | REQ-BK-USER-107 | Sửa người dùng nhận đủ 3 content-type | API | BK_USER_TC_103 | 🟡 Thủ công | — |
@@ -238,7 +238,7 @@
 | REQ-BK-USER-111 | Xoá người dùng khi không có / sai token bị từ chối | API | BK_USER_TC_079 | 🟡 Thủ công | — |
 | REQ-BK-USER-112 | Xoá `id` không tồn tại, và xoá lần thứ hai, trả 404 | API | BK_USER_TC_080 | 🟡 Thủ công | — |
 | REQ-BK-USER-113 | Xoá người dùng xoá luôn refresh token của họ | API | BK_USER_TC_106 | 🟡 Thủ công | — |
-| REQ-BK-USER-114 | Người dùng đã đăng nhập xoá được người dùng khác | API | BK_USER_TC_081 | ✅ Đã automate | [TC_081](../../../../src/tests/api/user/ownership.spec.ts) ⚠️ Lệch TC gốc |
+| REQ-BK-USER-114 | Người dùng đã đăng nhập xoá được người dùng khác | API | BK_USER_TC_081 | ✅ Đã automate | [TC_081](../../../../src/tests/api/user/ownership.spec.ts) ⚠️ FAIL (Expected Mismatch) |
 
 ### 3.12. Quy ước chung của module — API (STORY-BK-USER-12)
 
@@ -269,8 +269,8 @@
 | BK_USER_TC_051 | API | Critical | Yes | — | Chưa |
 | BK_USER_TC_057 | API | Critical | Yes | — | Chưa |
 | BK_USER_TC_117 | Android | Critical | Yes | — | Chưa |
-| BK_USER_TC_152 | Android | Critical | Yes | `@KnownBug` | [TC_152](../../../../src/tests/mobile/user/user-dialog.spec.ts) 🐞 Lỗi đã biết |
-| BK_USER_TC_153 | Android | Critical | Yes | — | [TC_153](../../../../src/tests/mobile/user/user-list.spec.ts) ⚠️ Lệch TC gốc |
+| BK_USER_TC_152 | Android | Critical | Yes | `@KnownBug` | [TC_152](../../../../src/tests/mobile/user/user-dialog.spec.ts) 🐞 FAIL (Known Bug) |
+| BK_USER_TC_153 | Android | Critical | Yes | — | [TC_153](../../../../src/tests/mobile/user/user-list.spec.ts) ⚠️ FAIL (Expected Mismatch) |
 | BK_USER_TC_159 | Android | Critical | Yes | `@NeedsVerify` | [TC_159](../../../../src/tests/mobile/user/user-dialog.spec.ts) ✅ PASS |
 | BK_USER_TC_001 | Web | High | Yes | — | Chưa |
 | BK_USER_TC_002 | Web | High | Yes | — | Chưa |
@@ -312,10 +312,10 @@
 | BK_USER_TC_072 | API | High | Yes | — | Chưa |
 | BK_USER_TC_073 | API | High | Yes | — | Chưa |
 | BK_USER_TC_074 | API | High | Yes | — | Chưa |
-| BK_USER_TC_076 | API | High | Yes | — | [TC_076](../../../../src/tests/api/user/ownership.spec.ts) ⚠️ Lệch TC gốc |
+| BK_USER_TC_076 | API | High | Yes | — | [TC_076](../../../../src/tests/api/user/ownership.spec.ts) ⚠️ FAIL (Expected Mismatch) |
 | BK_USER_TC_078 | API | High | Yes | — | Chưa |
 | BK_USER_TC_079 | API | High | Yes | — | Chưa |
-| BK_USER_TC_081 | API | High | Yes | — | [TC_081](../../../../src/tests/api/user/ownership.spec.ts) ⚠️ Lệch TC gốc |
+| BK_USER_TC_081 | API | High | Yes | — | [TC_081](../../../../src/tests/api/user/ownership.spec.ts) ⚠️ FAIL (Expected Mismatch) |
 | BK_USER_TC_084 | API | High | Yes | — | Chưa |
 | BK_USER_TC_089 | API | High | Yes | `@KnownBug` | Chưa |
 | BK_USER_TC_092 | API | High | Yes | `@KnownBug` | Chưa |
@@ -339,7 +339,7 @@
 | BK_USER_TC_138 | Android | High | Yes | — | Chưa |
 | BK_USER_TC_139 | Android | High | Yes | `@KnownBug` | Chưa |
 | BK_USER_TC_140 | Android | High | Yes | `@NeedsVerify` | [TC_140](../../../../src/tests/mobile/user/user-dialog.spec.ts) ✅ PASS (4 biến thể) |
-| BK_USER_TC_141 | Android | High | Yes | `@KnownBug` | [TC_141](../../../../src/tests/mobile/user/user-dialog.spec.ts) 🐞 Lỗi đã biết |
+| BK_USER_TC_141 | Android | High | Yes | `@KnownBug` | [TC_141](../../../../src/tests/mobile/user/user-dialog.spec.ts) 🐞 FAIL (Known Bug) |
 | BK_USER_TC_144 | Android | High | Yes | — | [TC_144](../../../../src/tests/mobile/user/user-list.spec.ts) ✅ PASS |
 | BK_USER_TC_145 | Android | High | Yes | — | [TC_145](../../../../src/tests/mobile/user/user-list.spec.ts) ✅ PASS |
 | BK_USER_TC_146 | Android | High | Yes | `@NeedsVerify` | Chưa |

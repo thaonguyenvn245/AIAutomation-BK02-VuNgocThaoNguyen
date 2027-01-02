@@ -697,7 +697,7 @@ Cột Mobile của 29 REQ này nằm ở bảng *REQ chỉ Android* bên dưới
 <!-- BK02:BEGIN, sinh bằng npm run rtm -->
 ### Đối soát gói BK02 (lần chạy 01-01-2027)
 
-| Nền tảng | Tổng TC | Đã tự động | Không chọn | ✅ PASS | ⚠️ Lệch TC gốc | 🐞 Lỗi đã biết | ❌ FAIL |
+| Nền tảng | Tổng TC | Đã tự động | Không chọn | ✅ PASS | ⚠️ FAIL (Expected Mismatch) | 🐞 FAIL (Known Bug) | ❌ FAIL (Unexpected) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Android | 75 | 0 | 75 | 0 | 0 | 0 | 0 |
 | API | 50 | 50 | 0 | 41 | 8 | 1 | 0 |

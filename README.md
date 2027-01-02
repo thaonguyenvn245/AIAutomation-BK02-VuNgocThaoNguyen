@@ -15,21 +15,28 @@ Lượt chạy đủ bộ gần nhất là tối 01-01-2027, chạy hai lần li
 | | Test | TC |
 |---|---:|---:|
 | Tổng | 184 | 123 |
-| Đạt đúng Expected gốc | 152 | 98 |
-| App trả khác Expected gốc | 28 | 21 |
-| Lỗi đã biết (`@KnownBug`), app vẫn chưa sửa | 4 | 4 |
-| Đỏ ngoài dự kiến, chập chờn, bỏ qua | 0 | 0 |
+| PASS | 152 | 98 |
+| FAIL (Expected Mismatch): app trả khác Expected gốc | 28 | 21 |
+| FAIL (Known Bug): lỗi đã biết, app chưa sửa | 4 | 4 |
+| FAIL (Unexpected), BLOCKED, SKIPPED | 0 | 0 |
 
-Không tính các lỗi dự kiến thì pass rate là 152/152 (100%). Tính hết thì là 152/184 (83%).
+Pass rate là 152/184 (83%). Nếu loại 32 test FAIL đã biết rõ nguyên nhân thì là 152/152 (100%).
 
-Hai dòng ở giữa cần giải thích thêm:
+Hai loại FAIL cần giải thích thêm:
 
-- **21 TC lệch:** app đã thay đổi so với lúc bộ TC được viết, ví dụ trả mã lỗi khác. Bài giữ nguyên Expected gốc, không sửa cho test xanh, và đang chờ giáo viên xác nhận. Danh sách ở [báo cáo review](docs/reviews/2027-01-01-review-testcases.md).
-- **4 lỗi đã biết:** TC 080, 131, 141 và 152. Mỗi lỗi có [bug report](docs/bugs/_book-api/README.md) riêng.
+- **21 TC Expected Mismatch:** app đã thay đổi so với lúc bộ TC được viết, ví dụ trả mã lỗi khác. Bài giữ nguyên Expected gốc, không sửa cho test xanh, chưa log bug vì cần giáo viên xác nhận là TC cũ hay bug thật. Danh sách ở [báo cáo review](docs/reviews/2027-01-01-review-testcases.md).
+- **4 Known Bug**, mỗi lỗi có [bug report](docs/bugs/_book-api/README.md) riêng:
+
+| TC | Lỗi | Severity | Priority | Status |
+|---|---|---|---|---|
+| 152 | Android: sửa user báo lỗi, không lưu | Critical | High (P1) | Open |
+| 080 | API: cookie `accessToken` thiếu cờ bảo mật | Major | Medium (P2) | Open |
+| 141 | Android: mở lại Add user vẫn hiện lỗi cũ | Minor | Medium (P2) | Open |
+| 131 | Web: đăng nhập xong mất một phần URL | Minor | Low (P3) | Open |
 
 ![Report Allure](docs/images/allure-report.png)
 
-Allure tính cả lỗi dự kiến là "Passed", nên con số 184 trong ảnh có gồm 32 test chưa đạt Expected gốc ở bảng trên.
+Allure tính cả test fail đúng như đã khai báo là "Passed", nên con số 184 trong ảnh có gồm 32 test FAIL ở bảng trên.
 
 Số TC theo từng phần:
 
@@ -141,10 +148,10 @@ Mở Claude Code ở thư mục này, đồng ý dùng server khi được hỏi
 
 | Kiểm gì | Kết quả |
 |---|---|
-| Mình tự chạy `npm test`, 09:32 ngày 01-01-2027 | 158 test trong 1,5 phút: 129 đạt, 27 lệch TC gốc, 2 lỗi đã biết, không có test đỏ ngoài dự kiến |
+| Mình tự chạy `npm test`, 09:32 ngày 01-01-2027 | 158 test trong 1,5 phút: 129 PASS, 27 FAIL (Expected Mismatch), 2 FAIL (Known Bug), 0 FAIL (Unexpected) |
 | Mình tự mở report bằng `npm run report`, 09:35 | Mở được |
-| API, web và E2E API → Web, AI chạy 2 lượt liền | 82 + 75 + 1 test, không có test đỏ ngoài dự kiến |
-| Android và E2E ba nền tảng, AI chạy 2 lượt liền trên emulator Android 14 | 26 test, không có test đỏ ngoài dự kiến |
+| API, web và E2E API → Web, AI chạy 2 lượt liền | 82 + 75 + 1 test, 0 FAIL (Unexpected) |
+| Android và E2E ba nền tảng, AI chạy 2 lượt liền trên emulator Android 14 | 26 test, 0 FAIL (Unexpected) |
 | App Android thỉnh thoảng kẹt lúc mở | Đã sửa. Trước khi sửa 5/5 lần có nguy cơ, sau khi sửa 0/8 |
 | Locator Android, kiểm lại bằng Appium MCP | [26 locator đều đúng](docs/mobile-survey-appium-mcp.md) |
 | Truy vết (`npm run rtm`) | 123 TC, 132 cặp REQ–TC, không đứt chỗ nào |
