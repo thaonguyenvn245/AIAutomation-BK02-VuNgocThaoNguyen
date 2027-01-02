@@ -10,22 +10,22 @@ Code và tài liệu chủ yếu do Claude Code viết. Mình đưa yêu cầu, 
 
 ## Kết quả
 
-Lượt chạy đủ bộ gần nhất là tối 01-01-2027, chạy hai lần liền và ra kết quả giống nhau.
+Lượt chạy đủ bộ gần nhất là tối 02-01-2027. Trước đó, tối 01-01-2027 đã chạy đủ bộ hai lần liền, số PASS và FAIL đều giống nhau.
 
 | | Test | TC |
 |---|---:|---:|
 | Tổng | 184 | 123 |
 | PASS | 152 | 98 |
-| FAIL (Pending Review): app trả khác Expected gốc | 28 | 21 |
-| FAIL (Known Issue): lỗi đã biết, app chưa sửa | 4 | 4 |
+| FAIL (Outdated TC): Expected gốc đã cũ so với app | 27 | 20 |
+| FAIL (Known Issue): lỗi đã có bug report, app chưa sửa | 5 | 5 |
 | FAIL (Unexpected), BLOCKED, SKIPPED | 0 | 0 |
 
 Pass rate là 152/184 (83%). Nếu loại 32 test FAIL đã ghi nhận ở trên thì là 152/152 (100%).
 
 Hai loại FAIL cần giải thích thêm:
 
-- **21 TC Pending Review:** app đã thay đổi so với lúc bộ TC được viết, ví dụ trả mã lỗi khác. Bài giữ nguyên Expected gốc, không sửa cho test xanh, chưa log bug vì cần giáo viên xác nhận là TC cũ hay bug thật. Danh sách ở [báo cáo review](docs/reviews/2027-01-01-review-testcases.md).
-- **4 Known Issue**, mỗi lỗi có [bug report](docs/bugs/_book-api/README.md) riêng:
+- **20 TC Outdated:** app đã thay đổi so với lúc bộ TC được viết, ví dụ trả mã lỗi khác. Mình giữ nguyên Expected gốc theo yêu cầu của đề, không sửa cho test xanh. Từng TC đều có căn cứ, chủ yếu từ Swagger, ghi ở [báo cáo review](docs/reviews/2027-01-01-review-testcases.md).
+- **5 Known Issue**, mỗi lỗi có [bug report](docs/bugs/_book-api/README.md) riêng:
 
 | TC | Lỗi | Severity | Priority | Status |
 |---|---|---|---|---|
@@ -33,6 +33,7 @@ Hai loại FAIL cần giải thích thêm:
 | 080 | API: cookie `accessToken` thiếu cờ bảo mật | Major | Medium (P2) | Open |
 | 141 | Android: mở lại Add user vẫn hiện lỗi cũ | Minor | Medium (P2) | Open |
 | 131 | Web: đăng nhập xong mất một phần URL | Minor | Low (P3) | Open |
+| 188 | Web: trùng email ở My Profile báo sai câu đã quy định | Trivial | Low (P3) | New |
 
 Ảnh màn hình của cả 26 test Android: [evidence Android](docs/evidence/android/README.md). Evidence của API và web nằm trong `reports` tải từ tab Actions.
 
@@ -150,7 +151,7 @@ Mở Claude Code ở thư mục này, đồng ý dùng server khi được hỏi
 
 | Kiểm gì | Kết quả |
 |---|---|
-| Mình tự chạy `npm test`, 09:32 ngày 01-01-2027 | 158 test trong 1,5 phút: 129 PASS, 27 FAIL (Pending Review), 2 FAIL (Known Issue), 0 FAIL (Unexpected) |
+| Mình tự chạy `npm test`, 09:32 ngày 01-01-2027 | 158 test trong 1,5 phút: 129 PASS, 29 FAIL đã ghi nhận, 0 FAIL (Unexpected) |
 | Mình tự mở report bằng `npm run report`, 09:35 | Mở được |
 | API, web và E2E API → Web, AI chạy 2 lượt liền | 82 + 75 + 1 test, 0 FAIL (Unexpected) |
 | Android và E2E ba nền tảng, AI chạy 2 lượt liền trên emulator Android 14 | 26 test, 0 FAIL (Unexpected) |

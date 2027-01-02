@@ -2,7 +2,7 @@
 
 Ảnh màn hình cuối của 26 test Android, do framework tự chụp trong lượt chạy đủ bộ thứ hai, bắt đầu 22:09 ngày 01-01-2027 (máy ảo Android 14, app Book 1.0). Ảnh để ở đây vì CI không chạy Android.
 
-- **Kết quả:** 23 PASS, 2 FAIL (Known Issue), 1 FAIL (Pending Review).
+- **Kết quả:** 23 PASS, 2 FAIL (Known Issue), 1 FAIL (Outdated TC).
 - Tài khoản trong ảnh là tài khoản test tự tạo, đã xoá sau khi chạy.
 - Evidence của API, Web và E2E API → Web: tải artifact `reports` ở [tab Actions](https://github.com/thaonguyenvn245/AIAutomation-BK02-VuNgocThaoNguyen/actions), giữ 30 ngày.
 
@@ -28,7 +28,7 @@
 | `BK_USER_TC_150` | Khách chưa đăng nhập vẫn xem được danh sách người dùng | PASS | [TC_150.png](TC_150.png) |  |
 | `BK_USER_TC_151` | Khách không thấy nút New user và nút ⋮ | PASS | [TC_151.png](TC_151.png) |  |
 | `BK_USER_TC_152` | Update user lưu thay đổi Name thành công trên Android | FAIL (Known Issue) | [TC_152.png](TC_152.png) | [Bug report](../../bugs/_book-api/user/mobile/BUG_user_1798740005_TC152.md) |
-| `BK_USER_TC_153` | Xoá người dùng sau khi xác nhận: người dùng biến mất khỏi danh sách | FAIL (Pending Review) | [TC_153.png](TC_153.png) | [Báo cáo review](../../reviews/2027-01-01-review-testcases.md) |
+| `BK_USER_TC_153` | Xoá người dùng sau khi xác nhận: người dùng biến mất khỏi danh sách | FAIL (Outdated TC) | [TC_153.png](TC_153.png) | [Báo cáo review](../../reviews/2027-01-01-review-testcases.md) |
 | `BK_USER_TC_157` | Add user: mật khẩu xác nhận khác mật khẩu bị chặn | PASS | [TC_157.png](TC_157.png) |  |
 | `BK_USER_TC_158` | Add user với email đã tồn tại bị từ chối: đúng email đã có | PASS | [TC_158_1.png](TC_158_1.png) |  |
 | `BK_USER_TC_158` | Add user với email đã tồn tại bị từ chối: viết HOA | PASS | [TC_158_2.png](TC_158_2.png) |  |

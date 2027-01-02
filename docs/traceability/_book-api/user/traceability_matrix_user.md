@@ -1,13 +1,13 @@
 # Ma Trận Truy Vết (RTM) — Người dùng (`USER`) · hệ thống Book
 
-> **Tóm tắt:** 131/131 REQ đã có TC (100%) · **24/160 TC có script automation** · **lần chạy cuối 01-01-2027** · 15 TC `@KnownBug` chờ Dev sửa lỗi
+> **Tóm tắt:** 131/131 REQ đã có TC (100%) · **24/160 TC có script automation** · **lần chạy cuối 02-01-2027** · 15 TC `@KnownBug` chờ Dev sửa lỗi
 
 | Thông tin | Nội dung |
 |---|---|
 | Ngày sinh | 20-10-2026 10:48 |
 | Phạm vi | Module `USER` · Web · API · Android |
 | Mốc git | `ed6525b` — TC/REQ sửa sau mốc này thì RTM đã cũ |
-| Nguồn đã quét | REQ: `requirements/_book-api/user/` (131 REQ) · TC: 6 file ở `testcases/_book-api/user/` (160 TC) · Automation: `src/tests/` · Checklist: chưa có (cột ẩn) · Kết quả chạy: `reports/results.json`, 01-01-2027 · Bug: `docs/bugs/_book-api/README.md`, nối ở cột kết quả |
+| Nguồn đã quét | REQ: `requirements/_book-api/user/` (131 REQ) · TC: 6 file ở `testcases/_book-api/user/` (160 TC) · Automation: `src/tests/` · Checklist: chưa có (cột ẩn) · Kết quả chạy: `reports/results.json`, 02-01-2027 · Bug: `docs/bugs/_book-api/README.md`, nối ở cột kết quả |
 | Tổng hợp | [../traceability_matrix.md](../traceability_matrix.md) — ⬛ module ngoài tầm nhìn của RTM nằm ở đó |
 
 ## 1. Tổng quan
@@ -127,7 +127,7 @@
 | REQ ID | Yêu cầu | Nền tảng | TC IDs | Trạng thái | Automation: script và kết quả lần chạy cuối |
 |---|---|---|---|---|---|
 | REQ-BK-USER-41 | Xoá cần xác nhận | Web · Android | BK_USER_TC_014, BK_USER_TC_044, BK_USER_TC_117 | 🟡 Thủ công | — |
-| REQ-BK-USER-42 | Xác nhận xoá gỡ người dùng khỏi danh sách | Web · Android | BK_USER_TC_015, BK_USER_TC_049, BK_USER_TC_153 | 🟣 Automate một phần (1/3 TC) | [TC_153](../../../../src/tests/mobile/user/user-list.spec.ts) ⚠️ FAIL (Pending Review) |
+| REQ-BK-USER-42 | Xác nhận xoá gỡ người dùng khỏi danh sách | Web · Android | BK_USER_TC_015, BK_USER_TC_049, BK_USER_TC_153 | 🟣 Automate một phần (1/3 TC) | [TC_153](../../../../src/tests/mobile/user/user-list.spec.ts) ⚠️ FAIL (Outdated TC) |
 
 ### 3.7. Danh sách · tìm kiếm · sắp xếp · phân trang — API (STORY-BK-USER-07)
 
@@ -221,7 +221,7 @@
 | REQ-BK-USER-101 | `phone` · `address` · `avatarUrl` cập nhật được | API | BK_USER_TC_100 | 🟡 Thủ công | — |
 | REQ-BK-USER-102 | Sửa người dùng khi không có / sai token bị từ chối | API | BK_USER_TC_074 | 🟡 Thủ công | — |
 | REQ-BK-USER-103 | Sửa `id` không tồn tại trả 404 | API | BK_USER_TC_075 | 🟡 Thủ công | — |
-| REQ-BK-USER-104 | Người dùng đã đăng nhập sửa được người dùng khác | API | BK_USER_TC_076 | ✅ Đã automate | [TC_076](../../../../src/tests/api/user/ownership.spec.ts) ⚠️ FAIL (Pending Review) |
+| REQ-BK-USER-104 | Người dùng đã đăng nhập sửa được người dùng khác | API | BK_USER_TC_076 | ✅ Đã automate | [TC_076](../../../../src/tests/api/user/ownership.spec.ts) ⚠️ FAIL (Outdated TC) |
 | REQ-BK-USER-105 | Người dùng sửa được chính mình qua API | API | BK_USER_TC_101 | ✅ Đã automate | [TC_101](../../../../src/tests/api/user/ownership.spec.ts) ✅ PASS |
 | REQ-BK-USER-106 | Trường ngoài schema bị bỏ qua khi sửa | API | BK_USER_TC_102 | ✅ Đã automate | [TC_102](../../../../src/tests/api/user/ownership.spec.ts) ✅ PASS |
 | REQ-BK-USER-107 | Sửa người dùng nhận đủ 3 content-type | API | BK_USER_TC_103 | 🟡 Thủ công | — |
@@ -238,7 +238,7 @@
 | REQ-BK-USER-111 | Xoá người dùng khi không có / sai token bị từ chối | API | BK_USER_TC_079 | 🟡 Thủ công | — |
 | REQ-BK-USER-112 | Xoá `id` không tồn tại, và xoá lần thứ hai, trả 404 | API | BK_USER_TC_080 | 🟡 Thủ công | — |
 | REQ-BK-USER-113 | Xoá người dùng xoá luôn refresh token của họ | API | BK_USER_TC_106 | 🟡 Thủ công | — |
-| REQ-BK-USER-114 | Người dùng đã đăng nhập xoá được người dùng khác | API | BK_USER_TC_081 | ✅ Đã automate | [TC_081](../../../../src/tests/api/user/ownership.spec.ts) ⚠️ FAIL (Pending Review) |
+| REQ-BK-USER-114 | Người dùng đã đăng nhập xoá được người dùng khác | API | BK_USER_TC_081 | ✅ Đã automate | [TC_081](../../../../src/tests/api/user/ownership.spec.ts) ⚠️ FAIL (Outdated TC) |
 
 ### 3.12. Quy ước chung của module — API (STORY-BK-USER-12)
 
@@ -270,7 +270,7 @@
 | BK_USER_TC_057 | API | Critical | Yes | — | Chưa |
 | BK_USER_TC_117 | Android | Critical | Yes | — | Chưa |
 | BK_USER_TC_152 | Android | Critical | Yes | `@KnownBug` | [TC_152](../../../../src/tests/mobile/user/user-dialog.spec.ts) 🐞 FAIL (Known Issue) |
-| BK_USER_TC_153 | Android | Critical | Yes | — | [TC_153](../../../../src/tests/mobile/user/user-list.spec.ts) ⚠️ FAIL (Pending Review) |
+| BK_USER_TC_153 | Android | Critical | Yes | — | [TC_153](../../../../src/tests/mobile/user/user-list.spec.ts) ⚠️ FAIL (Outdated TC) |
 | BK_USER_TC_159 | Android | Critical | Yes | `@NeedsVerify` | [TC_159](../../../../src/tests/mobile/user/user-dialog.spec.ts) ✅ PASS |
 | BK_USER_TC_001 | Web | High | Yes | — | Chưa |
 | BK_USER_TC_002 | Web | High | Yes | — | Chưa |
@@ -312,10 +312,10 @@
 | BK_USER_TC_072 | API | High | Yes | — | Chưa |
 | BK_USER_TC_073 | API | High | Yes | — | Chưa |
 | BK_USER_TC_074 | API | High | Yes | — | Chưa |
-| BK_USER_TC_076 | API | High | Yes | — | [TC_076](../../../../src/tests/api/user/ownership.spec.ts) ⚠️ FAIL (Pending Review) |
+| BK_USER_TC_076 | API | High | Yes | — | [TC_076](../../../../src/tests/api/user/ownership.spec.ts) ⚠️ FAIL (Outdated TC) |
 | BK_USER_TC_078 | API | High | Yes | — | Chưa |
 | BK_USER_TC_079 | API | High | Yes | — | Chưa |
-| BK_USER_TC_081 | API | High | Yes | — | [TC_081](../../../../src/tests/api/user/ownership.spec.ts) ⚠️ FAIL (Pending Review) |
+| BK_USER_TC_081 | API | High | Yes | — | [TC_081](../../../../src/tests/api/user/ownership.spec.ts) ⚠️ FAIL (Outdated TC) |
 | BK_USER_TC_084 | API | High | Yes | — | Chưa |
 | BK_USER_TC_089 | API | High | Yes | `@KnownBug` | Chưa |
 | BK_USER_TC_092 | API | High | Yes | `@KnownBug` | Chưa |

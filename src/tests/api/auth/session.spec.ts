@@ -188,7 +188,7 @@ test.describe('API - Thông tin người dùng', () => {
       results.push(await act(`Đọc hồ sơ với ${label}`, () => auth.me({ token })));
     }
     await assert('Mọi biến thể 401, không trả dữ liệu', () => results.forEach((result) => expectResponse(result, 401, MessageSchema)));
-    await deviation(results.every((result) => result.body.msg !== 'Unauthorized'));
+    await deviation(results.every((result) => result.body.msg === 'Invalid or expired token'));
     await assert('msg là Unauthorized', () => results.forEach((result) => expect(result.body.msg).toBe('Unauthorized')));
   });
 
@@ -210,7 +210,7 @@ test.describe('API - Thông tin người dùng', () => {
       return auth.me({ token: accessToken });
     });
     await assert('401', () => expectResponse(result, 401, MessageSchema));
-    await deviation(result.body.msg !== 'User no longer exists');
+    await deviation(result.body.msg === 'Token has been revoked. Please login again.');
     await assert('msg là User no longer exists', () => expect(result.body.msg).toBe('User no longer exists'));
   });
 });

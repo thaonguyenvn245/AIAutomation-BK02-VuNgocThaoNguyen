@@ -695,13 +695,13 @@ Cột Mobile của 29 REQ này nằm ở bảng *REQ chỉ Android* bên dưới
 ## Đối soát cột Automation
 
 <!-- BK02:BEGIN, sinh bằng npm run rtm -->
-### Đối soát gói BK02 (lần chạy 01-01-2027)
+### Đối soát gói BK02 (lần chạy 02-01-2027)
 
-| Nền tảng | Tổng TC | Đã tự động | Không chọn | ✅ PASS | ⚠️ FAIL (Pending Review) | 🐞 FAIL (Known Issue) | ❌ FAIL (Unexpected) |
+| Nền tảng | Tổng TC | Đã tự động | Không chọn | ✅ PASS | ⚠️ FAIL (Outdated TC) | 🐞 FAIL (Known Issue) | ❌ FAIL (Unexpected) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Android | 75 | 0 | 75 | 0 | 0 | 0 | 0 |
 | API | 50 | 50 | 0 | 41 | 8 | 1 | 0 |
-| Web | 85 | 49 | 36 | 38 | 10 | 1 | 0 |
+| Web | 85 | 49 | 36 | 38 | 9 | 2 | 0 |
 
 Lý do không chọn: [automation-case-selection.md](../../../automation-case-selection.md). TC lệch: [báo cáo review](../../../reviews/2027-01-01-review-testcases.md).
 <!-- BK02:END -->

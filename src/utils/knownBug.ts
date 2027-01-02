@@ -16,6 +16,7 @@ export const KNOWN_BUGS = {
   AMB29: { title: 'AMB-BK-AUTH-29: mở thẳng My Profile bị đẩy về Sign in', file: 'README.md' },
   AMB30: { title: 'AMB-BK-AUTH-30: Save cấu hình báo Invalid data.', file: 'README.md' },
   AMB33: { title: 'AMB-BK-AUTH-33: web chỉ chặn Name từ 251 ký tự', file: 'README.md' },
+  REQ120: { title: 'REQ-BK-AUTH-120: My Profile báo "Email is already in use." thay vì "Email already exists."', file: 'auth/web/BUG_auth_1798900098_TC188.md', status: 'New' },
   REQ124: { title: 'REQ-BK-USER-124: hộp thoại Add user còn lỗi của lần trước (Android)', file: 'user/mobile/BUG_user_1798740004_TC141.md' },
   REQ129: { title: 'REQ-BK-USER-129: Update user trên Android báo Error in processing request', file: 'user/mobile/BUG_user_1798740005_TC152.md' },
 } as const;
@@ -27,9 +28,9 @@ export const KNOWN_BUGS = {
  * - Hỏng theo kiểu khác: test FAIL như thường, không bị che.
  */
 export async function knownBug(key: keyof typeof KNOWN_BUGS, reproduced: boolean): Promise<void> {
-  const { title, file } = KNOWN_BUGS[key];
+  const { title, file, status = 'Open' }: { title: string; file: string; status?: string } = KNOWN_BUGS[key];
   await allure.issue(`${REPO_URL}/blob/main/${BUG_DIR}/${file}`, title);
-  test.info().annotations.push({ type: reproduced ? 'known-bug' : 'known-bug-fixed', description: title });
+  test.info().annotations.push({ type: reproduced ? 'known-bug' : 'known-bug-fixed', description: `${title} [${reproduced ? status : 'Verified'}]` });
   logger.warn(`${reproduced ? 'Còn tái hiện' : 'Không còn tái hiện'}: ${title}`);
   test.fail(reproduced, title);
 }

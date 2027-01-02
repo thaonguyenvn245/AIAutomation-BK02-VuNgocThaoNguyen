@@ -2,7 +2,7 @@
 
 Chỉ gồm bug do lượt chạy của dự án này xác nhận. Quy ước file: `<module>/<nền tảng>/BUG_<module>_<timestamp>_<TC>.md`.
 
-## Bug có Status Open
+## Bug chưa sửa (Status Open, New)
 
 | Mã bug | Nền tảng | Tóm tắt | Severity | Priority | Status | TC / REQ |
 |---|---|---|---|---|---|---|
@@ -10,6 +10,7 @@ Chỉ gồm bug do lượt chạy của dự án này xác nhận. Quy ước fi
 | [BUG_auth_1798740001_TC080](auth/api/BUG_auth_1798740001_TC080.md) | API | F-03: cookie `accessToken` thiếu cờ bảo mật | Major | Medium (P2) | Open | `BK_AUTH_TC_080` · `REQ-BK-AUTH-22` |
 | [BUG_user_1798740004_TC141](user/mobile/BUG_user_1798740004_TC141.md) | Android | Mở lại Add user vẫn hiện lỗi của lần trước | Minor | Medium (P2) | Open | `BK_USER_TC_141` · `REQ-BK-USER-124` |
 | [BUG_auth_1798740002_TC131](auth/web/BUG_auth_1798740002_TC131.md) | Web | `AMB-BK-AUTH-25`: mất query của URL sau đăng nhập | Minor | Low (P3) | Open | `BK_AUTH_TC_131` · `REQ-BK-AUTH-97` |
+| [BUG_auth_1798900098_TC188](auth/web/BUG_auth_1798900098_TC188.md) | Web | My Profile báo `Email is already in use.` thay vì `Email already exists.` | Trivial | Low (P3) | New | `BK_AUTH_TC_188` · `REQ-BK-AUTH-120` |
 
 ## Known Issue đã retest, Status Verified
 
@@ -62,11 +63,11 @@ Chưa chuyển sang Closed vì việc đóng bug do người phụ trách quyế
 
 | Test Result | Nghĩa |
 |---|---|
-| FAIL (Known Issue) | Fail vì bug đã có bug report và đang Open. Trong bộ TC, các TC này mang tag gốc `@KnownBug` |
-| FAIL (Pending Review) | Actual Result khác Expected Result, chờ xác nhận là TC cũ hay bug |
+| FAIL (Known Issue) | Fail vì bug đã có bug report, Status New hoặc Open |
+| FAIL (Outdated TC) | Expected của TC gốc đã cũ so với app, có căn cứ. Không phải bug |
 | FAIL (Unexpected) | Fail chưa rõ nguyên nhân, phải phân tích |
 
-Severity và Priority của TC 080, 131, 141 do AI đề xuất, cần người phụ trách xác nhận. TC 152 lấy theo bug có sẵn trong bộ kit.
+Severity và Priority của TC 080, 131, 141, 188 do AI đề xuất, cần người phụ trách xác nhận. TC 152 lấy theo bug có sẵn trong bộ kit.
 
 ## Quan sát chưa đủ căn cứ để mở bug
 

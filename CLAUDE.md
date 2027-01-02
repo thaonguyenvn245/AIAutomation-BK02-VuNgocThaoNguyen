@@ -20,7 +20,7 @@ Playwright + TypeScript cho API, Web; Appium (WebdriverIO) cho Android; E2E ba n
 ## Luật bắt buộc
 1. Mỗi test gắn TC ID có thật bằng `tc('BK_…', 'tiêu đề')`. Không tự đặt mã, không sửa nội dung TC gốc.
 2. Không sửa assert để test xanh. TC `@KnownBug` dùng `knownBug()` và có file trong `docs/bugs/_book-api/`.
-3. App trả khác Expected gốc: vẫn assert đúng Expected gốc, đánh dấu bằng `deviation()` và ghi vào `docs/reviews/2027-01-01-review-testcases.md`.
+3. App trả khác Expected gốc: vẫn assert đúng Expected gốc, đánh dấu bằng `deviation()` và ghi căn cứ vào `docs/reviews/2027-01-01-review-testcases.md`. Nếu app trái requirement thì là bug: dùng `knownBug()`.
 4. Chỉ tạo, sửa, xoá dữ liệu mang `Nguyen01_` (A) hoặc `Nguyen02_` (B). Không đụng hai tài khoản cố định `Nguyen01`, `Nguyen02` và `user@example.com`.
 5. Không hard sleep, không retry test, không skip mà không ghi lý do.
 6. Không ghi mật khẩu, token vào code, log, report hay `memories/`. Giá trị nằm ở `.env`.

@@ -122,7 +122,7 @@ test.describe('Web - My Profile', () => {
       await dashboardPage.openAccountMenu();
     });
     await assert('Menu vẫn hiện email cũ', () => expect(dashboardPage.accountText(mine.email)).toBeVisible());
-    await deviation(message === 'Email is already in use.');
+    await knownBug('REQ120', message === 'Email is already in use.');
     await assert('Thông báo là Email already exists.', () => expect(message).toBe('Email already exists.'));
   });
 

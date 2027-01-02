@@ -41,15 +41,13 @@ test.describe('Web - Đăng ký', () => {
   });
 
   test(...tc('BK_AUTH_TC_145', 'Đăng ký đầy đủ mọi ô, địa chỉ tách lại đúng ở My Profile'), async ({ data, registerPage, loginPage, profilePage }) => {
-    // TC gốc chọn Division `Cao Bằng`. Danh sách hiện nay là `Tỉnh Cao Bằng`.
-    const division = 'Cao Bằng';
-    await arrange('Mở Sign up và danh sách Division', async () => {
+    // TC gốc chọn Division `Cao Bằng`. Danh sách hiện nay là `Tỉnh Cao Bằng`: chạy hết luồng với tên đang có,
+    // rồi mới so tên với Expected gốc ở cuối test.
+    const division = await arrange('Mở Sign up và đọc tên Division của Cao Bằng', async () => {
       await registerPage.open();
-      await registerPage.type(registerPage.division, division, { name: 'ô "Division"' });
-      await registerPage.divisionOption(/Cao Bằng/).waitFor();
+      await registerPage.type(registerPage.division, 'Cao Bằng', { name: 'ô "Division"' });
+      return registerPage.getText(registerPage.divisionOption(/Cao Bằng/), { name: 'lựa chọn Division' });
     });
-    await deviation((await registerPage.divisionOption(division).count()) === 0);
-    await assert('Có lựa chọn Cao Bằng', () => expect(registerPage.divisionOption(division)).toBeVisible({ timeout: 3_000 }));
 
     const user = data.newUser('full', { phone: address.phone });
     await arrange('Mở Sign up và điền đủ mọi ô', async () => {
@@ -72,6 +70,8 @@ test.describe('Web - Đăng ký', () => {
       await expect(profilePage.address).toHaveValue(address.street);
       await expect(profilePage.phone).toHaveValue(address.phone);
     });
+    await deviation(division === 'Tỉnh Cao Bằng');
+    await assert('Division là Cao Bằng', () => expect(division).toBe('Cao Bằng'));
   });
 
   test(...tc('BK_AUTH_TC_146', 'Tài khoản vừa đăng ký đăng nhập được ngay'), async ({ page, data, registerPage, loginPage, dashboardPage }) => {
