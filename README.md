@@ -2,149 +2,168 @@
 
 [![Playwright](https://github.com/thaonguyenvn245/AIAutomation-BK02-VuNgocThaoNguyen/actions/workflows/playwright.yml/badge.svg)](https://github.com/thaonguyenvn245/AIAutomation-BK02-VuNgocThaoNguyen/actions/workflows/playwright.yml)
 
-Kiểm thử tự động API, Web, Android và E2E cho [AnhTester Book](https://book.anhtester.com): Playwright + TypeScript, Appium (WebdriverIO) cho Android.
-Đề tài **BK02** · Học viên **Vũ Ngọc Thảo Nguyên** · Mã dữ liệu `Nguyen01` (tài khoản chính), `Nguyen02` (tài khoản phụ).
+Đây là bài cuối khoá AI Automation của mình, **Vũ Ngọc Thảo Nguyên**, đề tài **BK02**: viết test tự động cho trang [AnhTester Book](https://book.anhtester.com).
 
-| Phần | Đã tự động | Ghi chú |
-|---|---|---|
-| API | 55 TC (41 High, 6 Critical) | AUTH và quyền sở hữu tài khoản ở USER |
-| Web | 49 TC (37 High, 8 Critical) | AUTH |
-| Android | 19 TC (16 High, 3 Critical) | USER |
-| E2E | 2 kịch bản | API → Web → Android, và API → Web |
+Bài tập trung vào phần tài khoản: đăng ký, đăng nhập, hồ sơ, đổi mật khẩu trên API và web, cộng thêm phần quản lý người dùng trên app Android. API và web dùng Playwright với TypeScript, Android dùng Appium.
 
-**Số liệu lượt chạy gần nhất (01-01-2027), 2 lượt liên tiếp cho kết quả như nhau:**
+Code và tài liệu chủ yếu do Claude Code viết. Mình đưa yêu cầu, đối chiếu với đề, quyết định chỗ nào phải sửa và tự chạy lại. Từng chặng ai làm gì, mình ghi ở [cuối trang](#ai-làm-gì-mình-làm-gì).
+
+## Kết quả
+
+Lượt chạy đủ bộ gần nhất là tối 01-01-2027, chạy hai lần liền và ra kết quả giống nhau.
 
 | | Test | TC |
 |---|---:|---:|
 | Tổng | 184 | 123 |
 | Đạt đúng Expected gốc | 152 | 98 |
-| App lệch Expected gốc, chờ xác nhận ([danh sách](docs/reviews/2027-01-01-review-testcases.md)) | 28 | 21 |
-| `@KnownBug` còn lỗi (TC 080, 131, 141, 152) | 4 | 4 |
-| Đỏ ngoài dự kiến, chập chờn, skip | 0 | 0 |
+| App trả khác Expected gốc | 28 | 21 |
+| Lỗi đã biết (`@KnownBug`), app vẫn chưa sửa | 4 | 4 |
+| Đỏ ngoài dự kiến, chập chờn, bỏ qua | 0 | 0 |
 
-**Pass rate: 152/152 (100%)** khi không tính lỗi dự kiến. Tính trên toàn bộ test: 152/184 (83%). Thời gian: API, Web, E2E khoảng 2–3 phút; cả bộ có Android khoảng 11 phút.
+Không tính các lỗi dự kiến thì pass rate là 152/152 (100%). Tính hết thì là 152/184 (83%).
+
+Hai dòng ở giữa cần giải thích thêm:
+
+- **21 TC lệch:** app đã thay đổi so với lúc bộ TC được viết, ví dụ trả mã lỗi khác. Bài giữ nguyên Expected gốc, không sửa cho test xanh, và đang chờ giáo viên xác nhận. Danh sách ở [báo cáo review](docs/reviews/2027-01-01-review-testcases.md).
+- **4 lỗi đã biết:** TC 080, 131, 141 và 152. Mỗi lỗi có [bug report](docs/bugs/_book-api/README.md) riêng.
 
 ![Report Allure](docs/images/allure-report.png)
 
-Ảnh của lượt chạy đủ bộ lúc 22:09 (`npm run test:all`). Allure đếm cả lỗi dự kiến là "Passed", nên số 184 trong ảnh gồm 32 test không đạt Expected gốc ở bảng trên.
+Allure tính cả lỗi dự kiến là "Passed", nên con số 184 trong ảnh có gồm 32 test chưa đạt Expected gốc ở bảng trên.
 
-Kết quả và giới hạn: [docs/final-report.md](docs/final-report.md) · Truy vết: [REQ → TC → script → kết quả](docs/traceability/_book-api/traceability_matrix.md) · Bug: [docs/bugs](docs/bugs/_book-api/README.md)
+Số TC theo từng phần:
 
-RTM module: [AUTH](docs/traceability/_book-api/auth/traceability_matrix_auth.md) · [USER](docs/traceability/_book-api/user/traceability_matrix_user.md)
+| Phần | Số TC | Nội dung |
+|---|---|---|
+| API | 55 (41 High, 6 Critical) | AUTH, thêm vài TC về quyền sửa, xoá tài khoản |
+| Web | 49 (37 High, 8 Critical) | AUTH |
+| Android | 19 (16 High, 3 Critical) | USER |
+| E2E | 2 kịch bản | API → Web → Android, và API → Web |
 
-Thêm: [TC chọn và loại](docs/automation-case-selection.md) · [Review bộ TC: 21 TC lệch bản gốc](docs/reviews/2027-01-01-review-testcases.md) · [Khảo sát Appium MCP](docs/mobile-survey-appium-mcp.md) · [Review code](docs/reviews/2027-01-01-review-code.md) · [Bảo trì](docs/maintenance/2027-01-01-bao-tri.md) · [Đã chỉnh bộ Skills](.claude/CUSTOMIZATION.md)
+## Chạy thử
 
-## Cần có trước
-- Node.js 22 trở lên và npm
-- Mạng vào được `https://book.anhtester.com`
+Máy cần có Node.js 22 trở lên và vào được `https://book.anhtester.com`. Không phải cài Allure.
 
-Không cần cài Allure. API, Web, E2E không cần Java.
-
-**Android** cần thêm: Android SDK (`ANDROID_HOME`), JDK 17+, một emulator hoặc máy thật đang chạy, và APK `com.anhtester.book` đã cài (file APK nằm trong bộ kit khoá học, không nằm trong repo). Appium và UiAutomator2 đã cài sẵn trong `npm ci`.
-
-## Cài đặt
 ```bash
 npm ci
 npx playwright install chromium
 cp .env.example .env
+npm test
 ```
-Chạy được ngay với `.env` mẫu. `TEST_USER_PASSWORD` để trống thì mỗi lượt tự sinh mật khẩu cho tài khoản test. Nên điền một giá trị (ít nhất 6 ký tự, có chữ hoa và chữ thường) để dọn được dữ liệu nếu lượt chạy bị ngắt giữa chừng.
 
-## Chạy test
-| Lệnh | Chạy |
+`npm test` chạy API, web và E2E, mất khoảng 2–3 phút. File `.env` để nguyên như mẫu là chạy được, lúc đó mỗi lượt tự sinh mật khẩu cho tài khoản test. Nên điền `TEST_USER_PASSWORD` và `TEST_USER_NEW_PASSWORD`, để lỡ lượt chạy bị ngắt giữa chừng thì vẫn dọn được dữ liệu. Hai mật khẩu này phải **khác nhau**, ít nhất 6 ký tự, có chữ hoa và chữ thường.
+
+Các lệnh khác:
+
+| Muốn chạy | Lệnh |
 |---|---|
-| `npm test` | API, Web, E2E (không cần thiết bị; CI chạy lệnh này) |
-| `npm run test:api` · `test:web` · `test:e2e` | Từng nhóm |
-| `npm run test:mobile` | Android và E2E ba nền tảng (cần emulator) |
-| `npm run test:all` | Tất cả |
-| `npm run test:smoke` | TC gắn `@Smoke` |
-| `npx playwright test -g TC_131` | Một TC |
+| Từng nhóm | `npm run test:api`, `npm run test:web`, `npm run test:e2e` |
+| Android và E2E ba nền tảng | `npm run test:mobile` |
+| Tất cả, khoảng 11 phút | `npm run test:all` |
+| Chỉ TC `@Smoke` | `npm run test:smoke` |
+| Một TC | `npx playwright test -g TC_131` |
 
-**Đổi số luồng:** sửa `WORKERS` trong `.env` (mặc định 5), hoặc `WORKERS=2 npm test`. Riêng API không bao giờ quá 3 luồng.
+**Đổi số luồng:** sửa `WORKERS` trong `.env`, mặc định là 5. Cũng có thể gõ thẳng `WORKERS=2 npm test`. Riêng API không bao giờ quá 3 luồng vì server dùng chung.
 
-## MCP cho AI khảo sát (không bắt buộc)
-[.mcp.json](.mcp.json) khai báo hai server để AI xem giao diện thật khi viết hoặc sửa test. **Chạy test và CI không cần MCP.**
+**Chạy Android** thì cần thêm Android SDK (`ANDROID_HOME`), JDK 17 trở lên, một emulator hoặc máy thật đang bật và đã cài app Book. File APK có trong bộ kit khoá học, không để trong repo. Appium đã có sẵn sau `npm ci`.
 
-| Server | Dùng cho | Cần có |
-|---|---|---|
-| `playwright` | Web | Google Chrome |
-| `appium-mcp` | App Android | `ANDROID_HOME`, emulator đang bật và đã cài app Book |
+## Xem report
 
-1. Mở Claude Code ở thư mục này và đồng ý dùng server khi được hỏi.
-2. Yêu cầu, ví dụ: "dùng playwright mcp mở trang Sign in và liệt kê các ô nhập", hoặc "dùng appium-mcp mở app Book và liệt kê các nút ở tab User".
-
-Output lưu ở `reports/playwright-mcp/` và `reports/appium-mcp/`, không commit.
-
-## Mở report
 ```bash
 npm run report
 ```
-Tạo và mở Allure từ lượt chạy gần nhất. Report HTML của Playwright: `npm run report:html`. Trên GitHub: tab Actions → chọn lượt chạy → tải artifact `reports`.
 
-## Cấu trúc
+Lệnh này tạo report Allure từ lượt chạy gần nhất rồi mở trên trình duyệt. Muốn xem report của Playwright thì chạy `npm run report:html`.
+
+Trên GitHub, vào tab Actions, chọn một lượt chạy rồi tải `reports` ở cuối trang. CI chạy API, web và E2E khi push, khi có pull request, khi bấm chạy tay và mỗi sáng thứ Hai. Android chỉ chạy trên máy cá nhân.
+
+## Trong repo có gì
+
 ```
 src/
-  api/          BaseClient, AuthClient, UserClient; models/ chứa schema và kiểu dữ liệu
-  pages/        Page Object: BasePage và từng trang
-  screens/      Screen Object Android: BaseScreen, Login, UserList, UserDialog
-  fixtures/     base.fixture (report, dữ liệu, dọn dẹp) · web.fixture (Page Object, ảnh cuối)
-  setup/        global setup/teardown, dọn dữ liệu, sinh RTM
-  utils/        env.config, logger, step, TestDataGenerator, tcCatalog, knownBug, apiAssert
-  tests/        api/<module> · web/<module> · mobile/<module> · e2e/<module>
-capabilities.json  Cấu hình Appium
-.mcp.json       Cấu hình Playwright MCP và Appium MCP cho Claude Code
-test-data/      JSON cho test data-driven
-docs/           Bộ TC được cấp, requirements, traceability, bugs, báo cáo
-memories/       Kiến thức dự án cho AI, bắt đầu từ MEMORY.md
-.claude/        Rules, commands và skill đã viết theo stack này
-reports/        Mọi output khi chạy, không commit
+  api/          gọi API, kèm schema để kiểm response
+  pages/        Page Object, mỗi trang web một file
+  screens/      Screen Object, mỗi màn hình Android một file
+  fixtures/     chuẩn bị dữ liệu, chụp ảnh cuối test, dọn dẹp
+  setup/        dọn dữ liệu sót, sinh bảng truy vết
+  utils/        đọc .env, ghi log, sinh dữ liệu, đánh dấu lỗi đã biết
+  tests/        api · web · mobile · e2e
+test-data/      dữ liệu JSON cho các test chạy nhiều trường hợp
+docs/           bộ TC được cấp, yêu cầu, bảng truy vết, bug, báo cáo
+memories/       kiến thức dự án cho AI, bắt đầu từ MEMORY.md
+.claude/        rules, commands và skill đã chỉnh cho dự án
+capabilities.json  cấu hình Appium
+.mcp.json       cấu hình MCP, xem bên dưới
+reports/        kết quả chạy, không commit
 ```
 
-## Quy ước
-- Mỗi test gắn TC ID gốc qua `tc()`. Mã không có trong bộ TC sẽ báo lỗi ngay khi nạp.
-- Locator chỉ nằm trong Page Object, theo thứ tự `getByRole` → `getByLabel` → `getByTestId`.
-- Mỗi test gồm các bước Arrange / Act / Assert, tên tiếng Việt.
-- Không hard sleep, không retry, không dùng chung tài khoản giữa các test.
-- Dữ liệu test mang tên `Nguyen01_a` (tài khoản A) hoặc `Nguyen02_b` (tài khoản B). Email kèm mã chống trùng, VD `nguyen01_a_k7q2x9f3a@auto.test`. Dữ liệu được xoá sau từng test.
-- Lỗi đã biết: `knownBug()` giữ nguyên assert, chỉ đánh dấu lỗi dự kiến khi đúng triệu chứng, và gắn link bug.
+Tài liệu nên xem:
 
-## Tôn trọng demo dùng chung
-- Chỉ tạo, sửa, xoá tài khoản do chính test tạo. Kiểm dữ liệu sót: `npm run cleanup -- --check`.
-- Test Web trả dữ liệu rỗng cho các API **thống kê ở Dashboard** và bỏ ảnh bìa sách, vì chúng làm server quá tải khi chạy song song. Request của AUTH vẫn tới server thật.
+- [Báo cáo tổng kết](docs/final-report.md): kết quả chi tiết và những gì còn hạn chế
+- [TC nào được chọn, TC nào bị loại và vì sao](docs/automation-case-selection.md)
+- [Bảng truy vết từ yêu cầu đến kết quả](docs/traceability/_book-api/traceability_matrix.md), tách riêng cho [AUTH](docs/traceability/_book-api/auth/traceability_matrix_auth.md) và [USER](docs/traceability/_book-api/user/traceability_matrix_user.md)
+- [Review code](docs/reviews/2027-01-01-review-code.md) và [ghi chú bảo trì](docs/maintenance/2027-01-01-bao-tri.md)
+- [Khảo sát app Android bằng Appium MCP](docs/mobile-survey-appium-mcp.md)
+- [Đã chỉnh gì so với bộ kit gốc](.claude/CUSTOMIZATION.md)
 
-## Các mục đã chạy và kiểm tra (01-01-2027)
+## Vài quy ước khi viết test
 
-| Mục | Cách kiểm | Kết quả |
+- Mỗi test gắn với mã TC gốc. Gõ sai mã là báo lỗi ngay, chưa kịp chạy.
+- Test không chứa locator. Locator nằm trong Page Object, ưu tiên `getByRole`, rồi `getByLabel`, rồi `getByTestId`.
+- Mỗi test chia ba bước: chuẩn bị, thao tác, kiểm tra. Tên bước viết tiếng Việt để đọc report cho dễ.
+- Không chờ cứng theo giây, không tự chạy lại test đỏ.
+- Gặp lỗi đã biết thì giữ nguyên kỳ vọng, chỉ đánh dấu bằng `knownBug()` và gắn link bug.
+
+## Dữ liệu test
+
+Trang Book là hệ thống dùng chung, nên bài chỉ đụng vào dữ liệu do chính nó tạo ra.
+
+Mỗi test tự đăng ký tài khoản riêng rồi xoá khi xong. Tài khoản chính tên `Nguyen01_a`, tài khoản phụ tên `Nguyen02_b`, email có thêm mã phía sau để không trùng, ví dụ `nguyen01_a_k7q2x9f3a@auto.test`. Hai tài khoản cố định `Nguyen01` và `Nguyen02` của mình không bị test đụng tới.
+
+Muốn kiểm xem còn sót gì không:
+
+```bash
+npm run cleanup -- --check
+```
+
+Có một chỗ không gọi server thật: các con số thống kê ở Dashboard được trả về rỗng và ảnh bìa sách không được tải. Khi chạy song song, mấy phần này làm server quá tải. Các request đăng ký, đăng nhập, hồ sơ vẫn tới server thật.
+
+## MCP (không bắt buộc)
+
+[.mcp.json](.mcp.json) khai báo hai công cụ để AI nhìn được giao diện thật khi viết hoặc sửa test. Chạy test và CI thì không cần.
+
+- `playwright` cho web, cần Google Chrome.
+- `appium-mcp` cho Android, cần `ANDROID_HOME` và emulator đang bật, đã cài app Book.
+
+Mở Claude Code ở thư mục này, đồng ý dùng server khi được hỏi, rồi nhắn chẳng hạn: "dùng playwright mcp mở trang Sign in và liệt kê các ô nhập".
+
+## Đã kiểm những gì
+
+| Kiểm gì | Kết quả |
+|---|---|
+| Mình tự chạy `npm test`, 09:32 ngày 01-01-2027 | 158 test trong 1,5 phút: 129 đạt, 27 lệch TC gốc, 2 lỗi đã biết, không có test đỏ ngoài dự kiến |
+| Mình tự mở report bằng `npm run report`, 09:35 | Mở được |
+| API, web và E2E API → Web, AI chạy 2 lượt liền | 82 + 75 + 1 test, không có test đỏ ngoài dự kiến |
+| Android và E2E ba nền tảng, AI chạy 2 lượt liền trên emulator Android 14 | 26 test, không có test đỏ ngoài dự kiến |
+| App Android thỉnh thoảng kẹt lúc mở | Đã sửa. Trước khi sửa 5/5 lần có nguy cơ, sau khi sửa 0/8 |
+| Locator Android, kiểm lại bằng Appium MCP | [26 locator đều đúng](docs/mobile-survey-appium-mcp.md) |
+| Truy vết (`npm run rtm`) | 123 TC, 132 cặp REQ–TC, không đứt chỗ nào |
+| Dữ liệu sót trên demo | 0 người dùng |
+| Mật khẩu, token trong repo | Chỉ có mật khẩu mẫu nằm sẵn trong bộ TC được cấp |
+| CI | [Lượt #21 xanh](https://github.com/thaonguyenvn245/AIAutomation-BK02-VuNgocThaoNguyen/actions/runs/53171554457), tải được report |
+
+## AI làm gì, mình làm gì
+
+| Chặng | AI làm | Mình làm |
 |---|---|---|
-| **Học viên tự chạy lại** API, Web, E2E | `npm test`, 01-01-2027 09:32 | 158 test trong 1,5 phút: 129 đạt đúng Expected gốc, 27 lệch TC gốc, 2 lỗi đã biết, 0 đỏ ngoài dự kiến |
-| **Học viên tự mở report** | `npm run report`, 01-01-2027 09:35 | Report Allure tạo và mở được |
-| Kiểm kiểu TypeScript | `npm run typecheck` | Không lỗi |
-| API (55 TC) | `npm test`, 2 lượt liên tiếp, 3 luồng | 82 test, không có test đỏ ngoài dự kiến |
-| Web (49 TC) | `npm test`, 2 lượt liên tiếp | 75 test, không có test đỏ ngoài dự kiến |
-| E2E API → Web | `npm test`, 2 lượt liên tiếp | 1 test, đạt |
-| Android (19 TC) và E2E ba nền tảng | `npm run test:mobile`, 2 lượt liên tiếp trên emulator Android 14 | 26 test, không có test đỏ ngoài dự kiến |
-| Lỗi chập chờn khi mở app Android | So cách mở app cũ và mới qua Appium, đếm trong logcat | Trước 5/5 lần có nguy cơ, sau 0/8. Hai lượt chạy sau đó không gặp |
-| Locator Android | Appium MCP | [26 locator đều đúng](docs/mobile-survey-appium-mcp.md) |
-| 21 TC lệch bản gốc | Assert theo Expected gốc | App trả khác, [chờ xác nhận](docs/reviews/2027-01-01-review-testcases.md) |
-| `@KnownBug` | Assert theo Expected gốc | TC 080, 131, 141, 152 còn lỗi, [có bug report](docs/bugs/_book-api/README.md) |
-| Dữ liệu test còn sót | `npm run cleanup -- --check` | 0 người dùng |
-| Truy vết REQ → TC → kết quả | `npm run rtm` | 123 TC, 132 cặp REQ-TC, không đứt |
-| Report Allure | `npm run report:generate` | Tạo được, có ảnh ở đầu trang |
-| Mật khẩu, token trong repo | Quét nội dung thay đổi trước khi push | Chỉ có mật khẩu mẫu nằm sẵn trong bộ TC được cấp |
-| CI GitHub Actions | Push lên `main` | [Xanh, report tải được](https://github.com/thaonguyenvn245/AIAutomation-BK02-VuNgocThaoNguyen/actions/runs/53072440945) |
-
-## AI sinh gì, đã kiểm và sửa gì
-
-| Chặng | AI sinh | AI kiểm, sửa | Học viên kiểm, sửa, quyết định |
-|---|---|---|---|
-| 0. Bộ kit | `CLAUDE.md`, rules, commands, skill | Viết lại theo Playwright TS và app Book, ghi ở `.claude/CUSTOMIZATION.md` | Gửi yêu cầu của đề, đối chiếu và yêu cầu bổ sung phần thiếu |
-| 1. Memories | 13 file kiến thức | Cập nhật theo lỗi gặp thật | Gửi yêu cầu của đề, đối chiếu và yêu cầu bổ sung phần thiếu |
-| 2. Chọn case | Danh sách TC chọn và loại | Đối chiếu để mọi TC trong gói đều được tính | Đối chiếu thang điểm từng chặng, yêu cầu làm phần chọn và loại TC |
-| 3. Framework | Client API, Page/Screen Object, fixture | Phát hiện lộ token và mật khẩu test trong report, đã che | Đối chiếu repo với cấu trúc nộp bài của đề, yêu cầu bổ sung các mục thiếu |
-| 4. Script | Test API, Web, Android, E2E | Khảo sát trang và app thật, kiểm lại locator Android bằng Appium MCP sau khi viết script. Bỏ mã TC tự đặt. Từng đổi assert của 20 TC theo app, sau đó trả về Expected gốc | Chọn mã dữ liệu `Nguyen01`/`Nguyen02`, yêu cầu liệt kê file và dòng đã đổi trước khi commit. Yêu cầu làm Android và Appium MCP theo đề. **Yêu cầu trả 20 TC về Expected gốc theo quy định của đề** |
-| 5. Review code | Báo cáo review | Bắt được `TC_160` sai luồng, một assert ở `TC_137` có thể đạt giả | Đối chiếu thang điểm, yêu cầu làm chặng review |
-| 6. Chạy, xử lý đỏ | Phân tích lỗi, bug report | Tìm ra Dashboard làm server quá tải, giảm tải thay vì bật retry. Máy ngủ làm test Android đỏ giả. Sửa lỗi chập chờn khi mở app Android (`resetApp()`) | **Tự chạy lại `npm test`** lúc 09:32: 158 test, 0 đỏ ngoài dự kiến. Hỏi lý do lượt chạy lâu |
-| 7. Bảo trì | Ghi chú trước/sau | Lấy từ hai thay đổi xảy ra thật | Đối chiếu thang điểm, yêu cầu làm phần bảo trì |
-| 8. Report, CI | Allure, GitHub Actions | Sửa link bug bị đảo, kiểm CI xanh | Tạo repo, đổi tên đúng quy ước. **Tự mở report Allure** bằng `npm run report`. Đặt email tài khoản vào GitHub Secrets và **tự chạy workflow trên GitHub Actions**, [lượt #10 xanh](https://github.com/thaonguyenvn245/AIAutomation-BK02-VuNgocThaoNguyen/actions/runs/53078590526) |
-| 9. Truy vết | RTM sinh tự động, cột Automation Script | Kiểm không có REQ bị đứt, không đổi cột gốc. Đã cập nhật RTM module AUTH và USER; BOOK ngoài gói | Đối chiếu yêu cầu chuỗi truy vết của đề |
-| 10. Trình bày | README, báo cáo | Lấy số liệu từ hai lượt chạy thật | Đối chiếu bài với yêu cầu và thang điểm của đề, **tự sửa README trên GitHub** |
+| 0. Bộ kit | Viết lại `CLAUDE.md`, rules, commands và skill theo Playwright và app Book | Gửi yêu cầu của đề, đối chiếu rồi yêu cầu bổ sung phần thiếu |
+| 1. Memories | Viết 13 file kiến thức, cập nhật khi gặp lỗi mới | Gửi yêu cầu của đề, đối chiếu rồi yêu cầu bổ sung phần thiếu |
+| 2. Chọn TC | Lập danh sách TC chọn và loại, kèm lý do | Đối chiếu thang điểm, yêu cầu làm phần này. Sau đó yêu cầu thêm TC 152 và 153 |
+| 3. Framework | Viết phần gọi API, Page Object, Screen Object, fixture. Che token và mật khẩu bị lộ trong report | So repo với cấu trúc đề yêu cầu, yêu cầu bổ sung các mục thiếu |
+| 4. Viết test | Viết test API, web, Android, E2E. Có lúc đổi kỳ vọng của 20 TC theo app, sau phải trả lại | **Yêu cầu trả 20 TC đó về Expected gốc** theo quy định của đề. Chọn cách đặt tên dữ liệu `Nguyen01_a`, `Nguyen02_b`. Yêu cầu làm Android và Appium MCP |
+| 5. Review code | Viết báo cáo review. Sửa `TC_160` sai luồng và một chỗ ở `TC_137` có thể đạt giả | Đối chiếu thang điểm, yêu cầu làm chặng này |
+| 6. Chạy và xử lý test đỏ | Tìm nguyên nhân, viết bug report. Giảm tải cho server thay vì bật chạy lại, sửa lỗi app Android kẹt lúc mở | **Tự chạy lại `npm test`**. Hỏi lý do khi lượt chạy lâu bất thường |
+| 7. Bảo trì | Ghi trước và sau của hai thay đổi có thật | Đối chiếu thang điểm, yêu cầu làm chặng này |
+| 8. Report, CI | Cấu hình Allure và GitHub Actions | Tạo repo, **tự mở report**, đặt GitHub Secrets và **tự chạy CI**. [Lượt #20](https://github.com/thaonguyenvn245/AIAutomation-BK02-VuNgocThaoNguyen/actions/runs/53170416004) đỏ sau khi thêm mật khẩu test, đổi lại secrets thì [lượt #21](https://github.com/thaonguyenvn245/AIAutomation-BK02-VuNgocThaoNguyen/actions/runs/53171554457) xanh |
+| 9. Truy vết | Sinh bảng truy vết và cột Automation, không đổi nội dung TC gốc | Đối chiếu với yêu cầu của đề |
+| 10. Trình bày | Viết README và báo cáo từ số liệu chạy thật | Đối chiếu bài với đề và thang điểm, sửa README trên GitHub, yêu cầu viết lại cho dễ đọc |
