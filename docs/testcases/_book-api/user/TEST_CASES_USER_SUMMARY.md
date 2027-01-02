@@ -591,7 +591,7 @@ Phủ một phần: **Active → (đã xoá)** TC_153 · **Active → Inactive**
 <!-- BK02:BEGIN, sinh bằng npm run rtm -->
 ### Đối soát gói BK02 (lần chạy 01-01-2027)
 
-| Nền tảng | Tổng TC | Đã tự động | Không chọn | ✅ PASS | ⚠️ FAIL (Expected Mismatch) | 🐞 FAIL (Known Bug) | ❌ FAIL (Unexpected) |
+| Nền tảng | Tổng TC | Đã tự động | Không chọn | ✅ PASS | ⚠️ FAIL (Pending Review) | 🐞 FAIL (Known Issue) | ❌ FAIL (Unexpected) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Android | 53 | 19 | 34 | 16 | 1 | 2 | 0 |
 | API | 57 | 5 | 52 | 3 | 2 | 0 | 0 |

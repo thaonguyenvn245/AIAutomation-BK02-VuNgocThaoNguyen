@@ -16,16 +16,16 @@ Lượt chạy đủ bộ gần nhất là tối 01-01-2027, chạy hai lần li
 |---|---:|---:|
 | Tổng | 184 | 123 |
 | PASS | 152 | 98 |
-| FAIL (Expected Mismatch): app trả khác Expected gốc | 28 | 21 |
-| FAIL (Known Bug): lỗi đã biết, app chưa sửa | 4 | 4 |
+| FAIL (Pending Review): app trả khác Expected gốc | 28 | 21 |
+| FAIL (Known Issue): lỗi đã biết, app chưa sửa | 4 | 4 |
 | FAIL (Unexpected), BLOCKED, SKIPPED | 0 | 0 |
 
-Pass rate là 152/184 (83%). Nếu loại 32 test FAIL đã biết rõ nguyên nhân thì là 152/152 (100%).
+Pass rate là 152/184 (83%). Nếu loại 32 test FAIL đã ghi nhận ở trên thì là 152/152 (100%).
 
 Hai loại FAIL cần giải thích thêm:
 
-- **21 TC Expected Mismatch:** app đã thay đổi so với lúc bộ TC được viết, ví dụ trả mã lỗi khác. Bài giữ nguyên Expected gốc, không sửa cho test xanh, chưa log bug vì cần giáo viên xác nhận là TC cũ hay bug thật. Danh sách ở [báo cáo review](docs/reviews/2027-01-01-review-testcases.md).
-- **4 Known Bug**, mỗi lỗi có [bug report](docs/bugs/_book-api/README.md) riêng:
+- **21 TC Pending Review:** app đã thay đổi so với lúc bộ TC được viết, ví dụ trả mã lỗi khác. Bài giữ nguyên Expected gốc, không sửa cho test xanh, chưa log bug vì cần giáo viên xác nhận là TC cũ hay bug thật. Danh sách ở [báo cáo review](docs/reviews/2027-01-01-review-testcases.md).
+- **4 Known Issue**, mỗi lỗi có [bug report](docs/bugs/_book-api/README.md) riêng:
 
 | TC | Lỗi | Severity | Priority | Status |
 |---|---|---|---|---|
@@ -34,9 +34,9 @@ Hai loại FAIL cần giải thích thêm:
 | 141 | Android: mở lại Add user vẫn hiện lỗi cũ | Minor | Medium (P2) | Open |
 | 131 | Web: đăng nhập xong mất một phần URL | Minor | Low (P3) | Open |
 
-![Report Allure](docs/images/allure-report.png)
+![Allure Report](docs/images/allure-report.png)
 
-Allure tính cả test fail đúng như đã khai báo là "Passed", nên con số 184 trong ảnh có gồm 32 test FAIL ở bảng trên.
+Allure Report tính cả test fail đúng như đã khai báo là "Passed", nên con số 184 trong ảnh có gồm 32 test FAIL ở bảng trên.
 
 Số TC theo từng phần:
 
@@ -49,7 +49,7 @@ Số TC theo từng phần:
 
 ## Chạy thử
 
-Máy cần có Node.js 22 trở lên và vào được `https://book.anhtester.com`. Không phải cài Allure.
+Máy cần có Node.js 22 trở lên và vào được `https://book.anhtester.com`. Không phải cài Allure Report.
 
 ```bash
 npm ci
@@ -80,7 +80,7 @@ Các lệnh khác:
 npm run report
 ```
 
-Lệnh này tạo report Allure từ lượt chạy gần nhất rồi mở trên trình duyệt. Muốn xem report của Playwright thì chạy `npm run report:html`.
+Lệnh này tạo Allure Report từ lượt chạy gần nhất rồi mở trên trình duyệt. Muốn xem report của Playwright thì chạy `npm run report:html`.
 
 Trên GitHub, vào tab Actions, chọn một lượt chạy rồi tải `reports` ở cuối trang. CI chạy API, web và E2E khi push, khi có pull request, khi bấm chạy tay và mỗi sáng thứ Hai. Android chỉ chạy trên máy cá nhân.
 
@@ -148,7 +148,7 @@ Mở Claude Code ở thư mục này, đồng ý dùng server khi được hỏi
 
 | Kiểm gì | Kết quả |
 |---|---|
-| Mình tự chạy `npm test`, 09:32 ngày 01-01-2027 | 158 test trong 1,5 phút: 129 PASS, 27 FAIL (Expected Mismatch), 2 FAIL (Known Bug), 0 FAIL (Unexpected) |
+| Mình tự chạy `npm test`, 09:32 ngày 01-01-2027 | 158 test trong 1,5 phút: 129 PASS, 27 FAIL (Pending Review), 2 FAIL (Known Issue), 0 FAIL (Unexpected) |
 | Mình tự mở report bằng `npm run report`, 09:35 | Mở được |
 | API, web và E2E API → Web, AI chạy 2 lượt liền | 82 + 75 + 1 test, 0 FAIL (Unexpected) |
 | Android và E2E ba nền tảng, AI chạy 2 lượt liền trên emulator Android 14 | 26 test, 0 FAIL (Unexpected) |
@@ -171,6 +171,6 @@ Mở Claude Code ở thư mục này, đồng ý dùng server khi được hỏi
 | 5. Review code | Viết báo cáo review. Sửa `TC_160` sai luồng và một chỗ ở `TC_137` có thể đạt giả | Đối chiếu thang điểm, yêu cầu làm chặng này |
 | 6. Chạy và xử lý test đỏ | Tìm nguyên nhân, viết bug report. Giảm tải cho server thay vì bật chạy lại, sửa lỗi app Android kẹt lúc mở | **Tự chạy lại `npm test`**. Hỏi lý do khi lượt chạy lâu bất thường |
 | 7. Bảo trì | Ghi trước và sau của hai thay đổi có thật | Đối chiếu thang điểm, yêu cầu làm chặng này |
-| 8. Report, CI | Cấu hình Allure và GitHub Actions | Tạo repo, **tự mở report**, đặt GitHub Secrets và **tự chạy CI**. [Lượt #20](https://github.com/thaonguyenvn245/AIAutomation-BK02-VuNgocThaoNguyen/actions/runs/53170416004) đỏ sau khi thêm mật khẩu test, đổi lại secrets thì [lượt #21](https://github.com/thaonguyenvn245/AIAutomation-BK02-VuNgocThaoNguyen/actions/runs/53171554457) xanh |
+| 8. Report, CI | Cấu hình Allure Report và GitHub Actions | Tạo repo, **tự mở report**, đặt GitHub Secrets và **tự chạy CI**. [Lượt #20](https://github.com/thaonguyenvn245/AIAutomation-BK02-VuNgocThaoNguyen/actions/runs/53170416004) đỏ sau khi thêm mật khẩu test, đổi lại secrets thì [lượt #21](https://github.com/thaonguyenvn245/AIAutomation-BK02-VuNgocThaoNguyen/actions/runs/53171554457) xanh |
 | 9. Truy vết | Sinh bảng truy vết và cột Automation, không đổi nội dung TC gốc | Đối chiếu với yêu cầu của đề |
 | 10. Trình bày | Viết README và báo cáo từ số liệu chạy thật | Đối chiếu bài với đề và thang điểm, sửa README trên GitHub, yêu cầu viết lại cho dễ đọc |

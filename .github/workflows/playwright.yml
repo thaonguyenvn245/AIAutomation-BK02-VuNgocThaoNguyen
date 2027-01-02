@@ -47,7 +47,7 @@ jobs:
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - run: npx playwright install --with-deps chromium
       - run: npm test
-      - name: Tạo report Allure
+      - name: Tạo Allure Report
         if: ${{ !cancelled() }}
         run: npm run report:generate
       - uses: actions/upload-artifact@v7

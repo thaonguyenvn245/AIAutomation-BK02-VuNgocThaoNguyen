@@ -70,8 +70,8 @@ function resultOf({ failed, expectedFail, skipped, passed, changed }: Outcome): 
   const runs = failed + expectedFail + skipped + passed;
   const suffix = runs > 1 ? ` (${runs} biến thể)` : '';
   if (failed) return `❌ FAIL (Unexpected)${suffix}`;
-  if (changed) return `⚠️ FAIL (Expected Mismatch)${suffix}`;
-  if (expectedFail) return `🐞 FAIL (Known Bug)${suffix}`;
+  if (changed) return `⚠️ FAIL (Pending Review)${suffix}`;
+  if (expectedFail) return `🐞 FAIL (Known Issue)${suffix}`;
   return `${skipped ? '⏭️ SKIPPED' : '✅ PASS'}${suffix}`;
 }
 
@@ -153,8 +153,8 @@ function writeMatrix(outcomes: Map<string, Outcome>, startedAt: Date, total: num
 > Sinh bằng \`npm run rtm\` từ \`reports/results.json\`, không sửa tay. Lượt chạy: ${day}, ${startedAt.toISOString()}, ${total} test, ${automated.length} TC ID, ${failed} TC FAIL ngoài dự kiến.
 
 - **✅ PASS**: Actual Result khớp Expected Result.
-- **🐞 FAIL (Known Bug)**: fail đúng triệu chứng của bug đang Open, không sửa assert.
-- **⚠️ FAIL (Expected Mismatch)**: app trả khác Expected của TC gốc, chờ xác nhận là TC cũ hay bug. Assert giữ đúng Expected gốc. Chi tiết: [báo cáo review](../../reviews/2027-01-01-review-testcases.md).
+- **🐞 FAIL (Known Issue)**: fail đúng triệu chứng của bug đang Open, không sửa assert.
+- **⚠️ FAIL (Pending Review)**: app trả khác Expected của TC gốc, chờ xác nhận là TC cũ hay bug. Assert giữ đúng Expected gốc. Chi tiết: [báo cáo review](../../reviews/2027-01-01-review-testcases.md).
 
 ## 1. Độ phủ theo nền tảng (module AUTH và USER)
 
@@ -250,7 +250,7 @@ function updateIndex(module: (typeof MODULES)[number], outcomes: Map<string, Out
   const block = `${BLOCK_START}
 ### Đối soát gói BK02 (lần chạy ${day})
 
-| Nền tảng | Tổng TC | Đã tự động | Không chọn | ✅ PASS | ⚠️ FAIL (Expected Mismatch) | 🐞 FAIL (Known Bug) | ❌ FAIL (Unexpected) |
+| Nền tảng | Tổng TC | Đã tự động | Không chọn | ✅ PASS | ⚠️ FAIL (Pending Review) | 🐞 FAIL (Known Issue) | ❌ FAIL (Unexpected) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 ${rows.join('\n')}
 

@@ -4,9 +4,9 @@ Số liệu lấy từ các lượt chạy thật trên máy ngày 01-01-2027, A
 
 ## 1. Hai lượt chạy liên tiếp
 
-Cả bộ (`npm run test:all`: API, Web, E2E, Android) chạy 2 lượt liên tiếp. RTM và report Allure lấy từ lượt 2.
+Cả bộ (`npm run test:all`: API, Web, E2E, Android) chạy 2 lượt liên tiếp. RTM và Allure Report lấy từ lượt 2.
 
-| Lượt | Bắt đầu (+07) | Nhóm | Total | PASS | FAIL (Expected Mismatch) | FAIL (Known Bug) | FAIL (Unexpected) | Thời gian cả lượt |
+| Lượt | Bắt đầu (+07) | Nhóm | Total | PASS | FAIL (Pending Review) | FAIL (Known Issue) | FAIL (Unexpected) | Thời gian cả lượt |
 |---|---|---|---:|---:|---:|---:|---:|---|
 | 1 | 21:58 | API · Web · E2E | 158 | 129 | 27 | 2 | 0 | 11,0 phút |
 | 1 | 21:58 | Android | 26 | 23 | 1 | 2 | 0 | |
@@ -16,9 +16,9 @@ Cả bộ (`npm run test:all`: API, Web, E2E, Android) chạy 2 lượt liên ti
 Chạy cùng lúc tối đa 5 luồng, riêng API 3, Android 1.
 
 - **Học viên chạy lại** `npm test` lúc 09:32 (không gồm Android): 158 test trong 1,5 phút, số PASS và từng loại FAIL giống phần API, Web, E2E ở trên.
-- **Pass rate:** 152/184 test (83%), 98/123 TC (80%). Nếu loại các FAIL đã xác định nguyên nhân: 152/152 test.
+- **Pass rate:** 152/184 test (83%), 98/123 TC (80%). Nếu loại các FAIL đã ghi nhận: 152/152 test.
 - **BLOCKED:** 0. **SKIPPED:** 0.
-- **FAIL đã xác định nguyên nhân (Expected Failure):** 32 test, gồm Known Bug (TC_080, TC_131, TC_141, TC_152) và 21 TC Expected Mismatch ở mục 4. Assert giữ nguyên. Playwright và Allure hiện các test này là "passed" vì chúng fail đúng như đã khai báo.
+- **FAIL đã ghi nhận (Expected Failure):** 32 test, gồm Known Issue (TC_080, TC_131, TC_141, TC_152) và 21 TC Pending Review ở mục 4. Assert giữ nguyên. Playwright và Allure Report hiện các test này là "passed" vì chúng fail đúng như đã khai báo.
 - Không retry, không skip.
 
 **Lượt Android đỏ trước đó:** lúc 08:01 và 08:13, hai lượt có test đỏ hoặc treo ở bước mở app (`BK_USER_TC_130`, `134`, `140`, `159`). Nguyên nhân là framework xoá dữ liệu khi app chưa đóng hẳn, Android giết nhầm tiến trình vừa mở. Đã sửa ở `resetApp()` trong [mobile.fixture.ts](../src/fixtures/mobile.fixture.ts), không đổi assert. Các lượt trong bảng chạy sau khi sửa. Chi tiết: [lỗi đã gặp](../memories/framework/loi-da-gap-va-cach-sua.md).
@@ -50,7 +50,7 @@ Chạy cùng lúc tối đa 5 luồng, riêng API 3, Android 1.
 | TC_141: Add user còn hiện lỗi cũ (Android) | Minor | Medium (P2) | Open |
 | TC_131: mất query sau đăng nhập | Minor | Low (P3) | Open |
 
-## 4. TC Expected Mismatch
+## 4. TC Pending Review
 
 21 TC giữ đúng Expected gốc nhưng app trả khác, vì ứng dụng đã đổi sau khi bộ TC được viết. Test Result của các TC này là **FAIL**, nhưng chưa log bug vì chưa kết luận là TC cũ hay bug (Need More Info). Từng TC, Expected gốc và hành vi hiện nay: [báo cáo review](reviews/2027-01-01-review-testcases.md). Cần người phụ trách bộ TC xác nhận.
 

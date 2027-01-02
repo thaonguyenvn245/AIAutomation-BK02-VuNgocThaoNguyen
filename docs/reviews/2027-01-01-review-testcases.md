@@ -1,6 +1,6 @@
 # Review bộ TC: chỗ app lệch Expected của TC gốc (01-01-2027)
 
-Theo đề: **không sửa Expected của bộ TC được cấp, không sửa assert cho xanh**. Các TC dưới đây được tự động hoá đúng Expected gốc. App trả khác nên **Test Result là FAIL (Expected Mismatch)**, chưa log bug vì cần thêm thông tin (**Need More Info**). Trong code, test được khai báo Expected Failure bằng `deviation()` (`src/utils/knownBug.ts`). Nếu app trả đúng Expected gốc thì test đạt thật; trả một kiểu khác nữa thì test đỏ.
+Theo đề: **không sửa Expected của bộ TC được cấp, không sửa assert cho xanh**. Các TC dưới đây được tự động hoá đúng Expected gốc. App trả khác nên **Test Result là FAIL (Pending Review)**, chưa log bug vì cần thêm thông tin (**Need More Info**). Trong code, test được khai báo Expected Failure bằng `deviation()` (`src/utils/knownBug.ts`). Nếu app trả đúng Expected gốc thì test đạt thật; trả một kiểu khác nữa thì test đỏ.
 
 - **Priority** lấy từ TC gốc.
 - **Outdated TC**: Expected có vẻ đã cũ so với app. **Need Clarification**: cần người phụ trách chốt hành vi đúng.
@@ -40,4 +40,4 @@ TC `@KnownBug` đang Open (`BK_AUTH_TC_080`, `131`, `BK_USER_TC_141`, `152`) xem
 
 ![Chỉ xoá được tài khoản của chính mình](evidence/TC153_chi_xoa_duoc_chinh_minh.png)
 
-Ảnh của các TC Web và response của các TC API nằm trong report Allure của từng lượt chạy.
+Ảnh của các TC Web và response của các TC API nằm trong Allure Report của từng lượt chạy.

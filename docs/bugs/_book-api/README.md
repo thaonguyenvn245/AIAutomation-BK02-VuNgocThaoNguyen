@@ -11,7 +11,7 @@ Chỉ gồm bug do lượt chạy của dự án này xác nhận. Quy ước fi
 | [BUG_user_1798740004_TC141](user/mobile/BUG_user_1798740004_TC141.md) | Android | Mở lại Add user vẫn hiện lỗi của lần trước | Minor | Medium (P2) | Open | `BK_USER_TC_141` · `REQ-BK-USER-124` |
 | [BUG_auth_1798740002_TC131](auth/web/BUG_auth_1798740002_TC131.md) | Web | `AMB-BK-AUTH-25`: mất query của URL sau đăng nhập | Minor | Low (P3) | Open | `BK_AUTH_TC_131` · `REQ-BK-AUTH-97` |
 
-## Known Bug đã retest, Status Verified
+## Known Issue đã retest, Status Verified
 
 Các TC này gắn `@KnownBug` trong bộ TC được cấp. Khi chạy lại ngày 01-01-2027, app trả đúng Expected nên test PASS.
 
@@ -58,7 +58,13 @@ Chưa chuyển sang Closed vì việc đóng bug do người phụ trách quyế
 | Medium (P2) | Sửa ở sprint sau |
 | Low (P3) | Sửa khi có thời gian |
 
-**Test Result:** PASS · FAIL · BLOCKED · SKIPPED. Đây là kết quả của test case, không phải Status của bug.
+**Test Result:** PASS · FAIL · BLOCKED · SKIPPED. Đây là kết quả của test case, không phải Status của bug. Test FAIL ghi kèm lý do:
+
+| Test Result | Nghĩa |
+|---|---|
+| FAIL (Known Issue) | Fail vì bug đã có bug report và đang Open. Trong bộ TC, các TC này mang tag gốc `@KnownBug` |
+| FAIL (Pending Review) | Actual Result khác Expected Result, chờ xác nhận là TC cũ hay bug |
+| FAIL (Unexpected) | Fail chưa rõ nguyên nhân, phải phân tích |
 
 Severity và Priority của TC 080, 131, 141 do AI đề xuất, cần người phụ trách xác nhận. TC 152 lấy theo bug có sẵn trong bộ kit.
 

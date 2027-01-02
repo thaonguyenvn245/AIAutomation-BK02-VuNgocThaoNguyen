@@ -13,7 +13,7 @@ Playwright + TypeScript cho API, Web; Appium (WebdriverIO) cho Android; E2E ba n
 | Tất cả | `npm run test:all` |
 | Một nhóm | `npm run test:api` · `test:web` · `test:e2e` · `test:smoke` |
 | Kiểm kiểu | `npm run typecheck` |
-| Mở Allure | `npm run report` |
+| Mở Allure Report | `npm run report` |
 | Cập nhật RTM và cột Automation Script | `npm run rtm` (sau `npm run test:all`) |
 | Kiểm / dọn dữ liệu sót | `npm run cleanup -- --check` · `npm run cleanup` |
 
