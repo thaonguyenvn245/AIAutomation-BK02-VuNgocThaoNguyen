@@ -34,6 +34,8 @@ Hai loại FAIL cần giải thích thêm:
 | 141 | Android: mở lại Add user vẫn hiện lỗi cũ | Minor | Medium (P2) | Open |
 | 131 | Web: đăng nhập xong mất một phần URL | Minor | Low (P3) | Open |
 
+Ảnh màn hình của cả 26 test Android: [evidence Android](docs/evidence/android/README.md). Evidence của API và web nằm trong `reports` tải từ tab Actions.
+
 ![Allure Report](docs/images/allure-report.png)
 
 Allure Report tính cả test fail đúng như đã khai báo là "Passed", nên con số 184 trong ảnh có gồm 32 test FAIL ở bảng trên.

@@ -59,7 +59,7 @@ Chạy cùng lúc tối đa 5 luồng, riêng API 3, Android 1.
 ## 5. Giới hạn
 
 - Module BOOK ngoài phạm vi. TC chọn và loại: [automation-case-selection.md](automation-case-selection.md).
-- Android chỉ chạy trên một emulator (Android 14, 1080×2400) ở máy cá nhân, không chạy trên CI. Máy gập nắp thì lượt chạy hỏng.
+- Android chỉ chạy trên một emulator (Android 14, 1080×2400) ở máy cá nhân, không chạy trên CI. Ảnh của 26 test: [evidence Android](evidence/android/README.md). Máy gập nắp thì lượt chạy hỏng.
 - `BK_AUTH_TC_134`, `BK_USER_TC_155` (tài khoản bị khoá) chưa làm vì sẽ để lại tài khoản không xoá được trên demo.
 - `BK_USER_TC_141` mới kiểm phần Add user, chưa kiểm phần mở Update user sau đó.
 - `BK_USER_TC_098` mới tự động hoá biến thể trùng email người khác.
